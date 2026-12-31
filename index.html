@@ -17,7 +17,7 @@
 <style>
   :root {
     --fg:#1a1a18; --muted:#6d6b65; --bg:#f6f5f1; --panel:#ffffff; --line:#e7e4dc; --soft:#efede7;
-    --blue:#2f6fde; --green:#23955a; --orange:#e0782a; --red:#d0443f; --gray:#9b9a94; --renfo:#b5559c; --teal:#218577;
+    --blue:#2f6fde; --green:#23955a; --orange:#e0782a; --red:#d0443f; --gray:#9b9a94; --renfo:#b5559c; --teal:#218577; --c-cy:#0b84a5; --c-in:#4b57d1; --c-te:#96612c; --c-vi:#7d4bd0; --c-ro:#d6336c; --c-ja:#b07a00;
     --grad: linear-gradient(135deg, #2f6fde 0%, #2a9d8f 60%, #23955a 100%);
     --r: 20px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
@@ -26,7 +26,7 @@
   }
   @media (prefers-color-scheme: dark) {
     :root { --fg:#f2f0ea; --muted:#a3a099; --bg:#151513; --panel:#21201d; --line:#34332e; --soft:#2a2925;
-      --blue:#6b9cf0; --green:#4cc184; --orange:#f0a556; --red:#ef6b66; --gray:#77766f; --renfo:#d27cbd; --teal:#4dbfb0; --shadow: none; }
+      --blue:#6b9cf0; --green:#4cc184; --orange:#f0a556; --red:#ef6b66; --gray:#77766f; --renfo:#d27cbd; --teal:#4dbfb0; --c-cy:#45b8d8; --c-in:#8f99f7; --c-te:#cf9a63; --c-vi:#b18cf2; --c-ro:#f2739d; --c-ja:#e3b341; --shadow: none; }
   }
   * { box-sizing: border-box; }
   html, body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--sans); -webkit-text-size-adjust:100%; }
@@ -217,6 +217,27 @@
   .act2 { border: 0; border-radius: 14px; padding: 13px 14px; font-weight: 700; font-size: 15px; background: var(--soft); width: 100%; }
   .act2.p { background: var(--blue); color: #fff; }
   .col { display: flex; flex-direction: column; gap: 14px; }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stu { border: 1px solid color-mix(in srgb, var(--k) 28%, var(--line)); background: color-mix(in srgb, var(--k) 9%, var(--panel)); border-radius: 20px; padding: 13px; text-align: left; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .stu.large { grid-column: 1 / -1; } .stu:active { transform: scale(.98); }
+  .dt { display: flex; align-items: center; gap: 8px; font-size: 14px; } .dt b { flex: 1; min-width: 0; line-height: 1.15; } .dt .ch { color: var(--muted); font-size: 18px; }
+  .ic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; background: color-mix(in srgb, var(--k) 24%, var(--panel)); flex: none; }
+  .gv { font-family: var(--round); font-weight: 700; font-size: 25px; line-height: 1.15; } .gv small { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .stu .muted { font-size: 12px; } .mini { width: 100%; height: 40px; margin-top: auto; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; } .compteur, .anneau { width: 100%; max-width: 170px; justify-self: center; } .anneau { max-width: 126px; }
+  .anneau text { font-size: 12px; fill: var(--muted); } .anneau .gros { font-size: 23px; font-weight: 700; fill: var(--fg); font-family: var(--round); }
+  .pzl { display: grid; gap: 5px; font-size: 14px; } .pzl div { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; } .pzl i { width: 12px; height: 12px; border-radius: 4px; }
+  .ret { border: 0; background: none; padding: 10px 2px; text-align: left; font-weight: 600; color: var(--blue); align-self: flex-start; }
+  .dh { border-radius: 24px; padding: 18px; background: color-mix(in srgb, var(--k) 15%, var(--panel)); border: 1px solid color-mix(in srgb, var(--k) 30%, var(--line)); } .dh .dt { font-size: 17px; }
+  .dv { font-family: var(--round); font-weight: 700; font-size: 44px; line-height: 1.1; margin-top: 10px; } .dv small { font-size: 18px; color: var(--muted); } .ds { font-size: 14px; color: var(--muted); }
+  .zcols { display: flex; gap: 4px; height: 210px; } .zcols button { flex: 1; border: 0; background: none; padding: 4px 1px; display: flex; flex-direction: column; gap: 4px; font-size: 9.5px; color: var(--muted); min-width: 0; border-radius: 8px; } .zcols button.on { background: var(--soft); color: var(--fg); font-weight: 700; }
+  .zp { flex: 1; width: 100%; max-width: 30px; margin: 0 auto; display: flex; flex-direction: column; gap: 2px; } .zp i { border-radius: 3px; min-height: 2px; }
+  .damier { display: grid; grid-template-columns: 52px repeat(7, 1fr); gap: 4px; margin-top: 8px; } .damier .h { font-size: 11px; color: var(--muted); text-align: center; align-self: center; } .damier .g { text-align: left; }
+  .damier button { border: 0; border-radius: 9px; background: var(--soft); color: #fff; font-size: 13px; font-weight: 700; height: 36px; padding: 0; } .damier .fut { opacity: .35; }
+  .fbtn { text-align: center; cursor: pointer; } .fbtn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .lig { display: grid; grid-template-columns: 1fr 140px; align-items: center; gap: 10px; font-size: 15px; }
+  #photo img, #grande img { width: 100%; max-height: 45vh; object-fit: contain; border-radius: 14px; margin: 10px 0; background: var(--soft); } #grande img { max-height: 70vh; } dialog { max-height: calc(100vh - 40px); overflow-y: auto; }
+  .vig { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--soft); } .meal.ph { grid-template-columns: 56px 1fr auto; } .pact { grid-column: 1 / -1; }
   .stack { display: flex; flex-direction: column; gap: 10px; }
   .field { font: inherit; font-size: 16px; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 100%; min-width: 0; }
   .g-t { font-weight: 700; font-size: 16px; }
@@ -244,7 +265,7 @@
   .mac { margin-top: 12px; } .mac .l { display: flex; justify-content: space-between; font-size: 14px; } .mac .l span { color: var(--muted); font-variant-numeric: tabular-nums; }
   .mac .wbar { margin-top: 5px; height: 8px; }
   .meal { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .meal:last-child { border: 0; }
-  .meal button { border: 0; background: var(--soft); width: 44px; height: 44px; border-radius: 50%; }
+  .meal > button { border: 0; background: var(--soft); width: 44px; height: 44px; border-radius: 50%; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   button.chip { border: 0; color: #fff; min-height: 36px; }
   .fiche-c { text-align: left; font-size: 15px; line-height: 1.45; width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
@@ -355,10 +376,11 @@
     <div class="seg" id="seg-stats"><button data-v="courbes">Statistiques</button><button data-v="badges">Badges</button></div>
     <div class="col" id="v-courbes">
       <div class="seg trois" id="seg-per"><button data-v="4">4 semaines</button><button data-v="8">8 semaines</button><button data-v="0">Tout</button></div>
-      <div class="tiles" id="st-tuiles"></div>
-      <div class="col" id="st-graphs"></div>
-      <details class="card fold"><summary>Voir tous les chiffres</summary><div class="tab-w" id="st-table"></div></details>
-      <p class="muted">Touche ou glisse le doigt sur un graphique pour lire chaque valeur. Une sortie isolée ne veut pas dire grand-chose : chaleur, côtes, fatigue et maladie font bouger ces chiffres. Regarde la tendance sur plusieurs semaines.</p>
+      <div class="col" id="st-vue"></div>
+      <div class="col" id="st-plus">
+        <details class="card fold"><summary>Voir tous les chiffres</summary><div class="tab-w" id="st-table"></div></details>
+        <p class="muted">Touche une tuile pour ouvrir son graphique. Regarde la tendance sur plusieurs semaines : une sortie isolée ne veut pas dire grand-chose.</p>
+      </div>
     </div>
     <div class="col" id="v-badges" hidden>
       <p class="muted">Ils récompensent la régularité et l'endurance, pas la vitesse.</p>
@@ -371,6 +393,10 @@
       <div class="mhead"><button id="n-prev" aria-label="Jour précédent">‹</button><b id="n-titre"></b><button id="n-next" aria-label="Jour suivant">›</button></div>
       <div class="muted" id="n-type" style="text-align:center;margin-top:4px"></div>
       <div id="n-macros"></div>
+    </div>
+    <div class="grid2">
+      <label class="act2 p fbtn">📷 Photographier<input type="file" id="ph-prendre" accept="image/*" capture="environment"></label>
+      <label class="act2 fbtn">🖼️ Importer<input type="file" id="ph-choisir" accept="image/*"></label>
     </div>
     <div class="label">Repas</div>
     <div class="card" id="n-repas"></div>
@@ -388,17 +414,17 @@
         <button class="act2 p">Ajouter</button>
       </form>
     </div>
-    <p class="muted">Les repas que tu envoies en photo à Claude apparaissent ici tout seuls (📷), après sa mise à jour. N'ajoute à la main que ceux que tu ne lui envoies pas. Les valeurs sont des estimations, à environ 15 % près.</p>
+    <p class="muted">Une photo ajoutée ici reste sur ton téléphone tant que tu ne l'envoies pas. Colle-la ou partage-la dans la conversation « Suivi nutrition quotidien » : Claude l'estime, et les valeurs arrivent ici à la place de « À estimer ». Les valeurs sont des estimations, à environ 15 % près.</p>
   </section>
 
   <section class="page" id="p-reglages" hidden>
     <div class="label">Sauvegarde</div>
     <div class="card stack">
-      <div class="muted">Tes coches, ressentis, verres d'eau et repas ajoutés à la main sont gardés sur ce téléphone seulement. Une sauvegarde te permet de tout retrouver si tu changes de téléphone ou si tu supprimes l'appli.</div>
+      <div class="muted">Tes coches, ressentis, mesures du corps, verres d'eau et repas ajoutés à la main sont gardés sur ce téléphone seulement. Une sauvegarde te permet de tout retrouver si tu changes de téléphone ou si tu supprimes l'appli.</div>
       <div id="sv-etat" class="muted"></div>
       <button class="act2 p" id="sv-fichier">Enregistrer un fichier</button>
       <button class="act2" id="sv-copier">Copier la sauvegarde</button>
-      <div class="muted">Garde-la dans Fichiers ou Notes. Elle n'est pas chiffrée, mais elle ne contient pas ton code d'accès.</div>
+      <div class="muted">Garde-la dans Fichiers ou Notes. Elle n'est pas chiffrée, mais elle ne contient pas ton code d'accès. Les photos de repas n'y sont pas.</div>
     </div>
     <div class="label">Restauration</div>
     <div class="card stack">
@@ -407,10 +433,10 @@
       <label class="act2" style="text-align:center;cursor:pointer">Choisir un fichier<input type="file" id="sv-choix" accept=".json,application/json,text/plain" style="position:absolute;opacity:0;width:1px;height:1px"></label>
       <div class="muted">La restauration complète ce qu'il y a déjà, elle n'efface rien.</div>
     </div>
-    <div class="label">Ressentis</div>
+    <div class="label">Partager avec Claude</div>
     <div class="card stack">
-      <div class="muted">Claude ne voit pas ce que tu notes dans l'appli. Copie tes 7 derniers jours et colle-les dans la conversation pour qu'il en tienne compte dans ton programme.</div>
-      <button class="act2" id="rs-copier">Copier mes ressentis</button>
+      <div class="muted">Claude ne voit pas ce que tu notes dans l'appli. Copie tes ressentis et tes mesures des 7 derniers jours et colle-les dans la conversation pour qu'il en tienne compte dans ton programme.</div>
+      <button class="act2" id="rs-copier">Copier pour Claude</button>
     </div>
   </section>
 
@@ -426,6 +452,18 @@
 </nav>
 
 <dialog id="fiche"><h3 id="fi-t"></h3><div class="muted" id="fi-r"></div><div class="fiche-c" id="fi-c"></div><button class="act2" id="fi-x">Fermer</button></dialog>
+<dialog id="mesure"><h3>Nouvelle mesure</h3><div class="muted">Remplis seulement ce que tu as.</div><form id="ms-form" class="stack" style="margin-top:12px">
+  <label class="lig">Date<input class="field" id="ms-date" type="date"></label>
+  <label class="lig">Poids (kg)<input class="field" id="ms-poids" inputmode="decimal" autocomplete="off"></label>
+  <label class="lig">Tour de taille (cm)<input class="field" id="ms-taille" inputmode="decimal" autocomplete="off"></label>
+  <label class="lig">Sommeil (ex. 7h30)<input class="field" id="ms-sommeil_h" autocomplete="off"></label>
+  <label class="lig">VFC (ms)<input class="field" id="ms-vfc" inputmode="numeric" autocomplete="off"></label>
+  <label class="lig">FC de repos (bpm)<input class="field" id="ms-fc_repos" inputmode="numeric" autocomplete="off"></label>
+  <div class="grid2"><button type="button" class="act2" id="ms-x">Annuler</button><button class="act2 p">Enregistrer</button></div></form></dialog>
+<dialog id="photo"><h3>Mon repas</h3><img id="ph-img" alt="Photo du repas"><div class="opts tri" id="ph-moments"></div>
+  <input class="field" id="ph-note" placeholder="Précision (ex. 150 g de riz, sauce)" aria-label="Précision" maxlength="200" style="margin:10px 0">
+  <div class="stack"><button class="act2 p" id="ph-envoyer">Enregistrer et envoyer à Claude</button><div class="grid2"><button class="act2" id="ph-x">Annuler</button><button class="act2" id="ph-garder">Enregistrer</button></div></div></dialog>
+<dialog id="grande"><img id="gp-img" alt="Photo du repas en grand"><button class="act2" onclick="document.getElementById('grande').close()">Fermer</button></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <div class="timer" id="timer" hidden>
@@ -446,7 +484,7 @@
 // ===== Réglages =====
 const Z = [[0,144,1],[145,159,2],[160,172,3],[173,185,4],[186,999,5]]; // zones FC (FC max 197)
 const EAU_OBJ = 10; // verres de 250 ml = 2,5 L
-let EVENEMENTS = [], PRENOM = '', NUT = { objectifs: {}, journal: [] }, ACT = []; // viennent du coffre chiffré
+let EVENEMENTS = [], PRENOM = '', NUT = { objectifs: {}, journal: [] }, ACT = [], CORPS = {}; // viennent du coffre chiffré
 
 // ===== Outils =====
 const $ = (id) => document.getElementById(id);
@@ -693,47 +731,77 @@ $('fiche').onclick = (e) => { if (e.target === $('fiche')) $('fiche').close(); }
 // ===== Statistiques =====
 const NS = 'http://www.w3.org/2000/svg';
 const sv = (t, a, x) => { const e = document.createElementNS(NS, t); Object.entries(a).forEach(([k, v]) => k === 'fill' || k === 'stroke' ? e.style[k] = v : e.setAttribute(k, v)); if (x != null) e.textContent = x; return e; };
-// o : titre, data [{d, v, n(ote), c(ouleur)}], bar, fmt, inv(ersé), bande [a, b, nom], ref [v, nom], lect(d) texte à gauche, info
+const lisse = (D, n) => D.map((p, i) => { const L = D.slice(Math.max(0, i - n + 1), i + 1).filter((q) => q.v != null); return p.v == null || L.length < 2 ? null : moy(L.map((q) => q.v)); });
+let NID = 0;
+// o : data [{d, v, n(ote), c(ouleur)}], type bar|aire|ligne|tige, col, fmt, axe, u, inv, bande [a, b], ref [v, nom], mm (moyenne mobile), min, max, nom, info
 function graph(o) {
-  const card = el('div', 'card graph'), rd = el('div', 'g-r'), g1 = el('span'), g2 = el('b'); rd.append(g1, g2);
-  card.append(el('div', 'g-t', o.titre), rd);
-  const D = o.data, vals = D.filter((x) => x.v != null).map((x) => x.v);
-  if (!vals.length) { rd.remove(); card.append(el('p', 'muted', 'Pas de donnée sur cette période.')); return card; }
-  const W = Math.min(560, document.documentElement.clientWidth - 32) - 34, H = 150, L = 38, R = 8, t = 8, B = 20;
-  let lo = o.bar ? 0 : Math.min(...vals, ...(o.bande ? [o.bande[0]] : [])), hi = Math.max(...vals, ...(o.bande ? [o.bande[1]] : []), ...(o.ref ? [o.ref[0]] : []));
+  const card = el('div', 'graph'), rd = el('div', 'g-r'), g1 = el('span'), g2 = el('b'); rd.append(g1, g2); card.append(rd);
+  const D = o.data, vals = D.filter((x) => x.v != null).map((x) => x.v), col = o.col || 'var(--teal)';
+  if (!vals.length) { rd.remove(); card.append(el('p', 'muted', o.vide || 'Pas de donnée sur cette période.')); return card; }
+  const W = Math.min(560, document.documentElement.clientWidth - 32) - 34, H = o.H || 240, L = 38, R = 8, t = 10, B = 22, zero = o.type === 'bar' || o.type === 'tige';
+  let lo = Math.min(...vals, ...(zero ? [0] : []), ...(o.bande ? [o.bande[0]] : []), ...(o.ref && !zero ? [o.ref[0]] : [])), hi = Math.max(...vals, ...(zero ? [0] : []), ...(o.bande ? [o.bande[1]] : []), ...(o.ref ? [o.ref[0]] : []));
   if (o.min != null) { lo = o.min; hi = o.max; }
-  const pas = (o.pas || [1, 2, 5, 10, 20, 25, 50, 100, 200]).find((p) => (hi - lo) / p <= 4) || 500;
-  lo = Math.floor(lo / pas + 1e-9) * pas; hi = Math.ceil(hi / pas - 1e-9) * pas; if (hi === lo) hi += pas;
+  const pas = (o.pas || [1, 2, 5, 10, 20, 25, 50, 100, 200]).find((p) => (hi - lo) / p <= 5) || 500;
+  lo = Math.floor(lo / pas + 1e-9) * pas; hi = Math.ceil(hi / pas - 1e-9) * pas; if (hi - lo < pas / 2) hi = lo + pas;
   const y = (v) => { const f = (v - lo) / (hi - lo); return t + (H - t - B) * (o.inv ? f : 1 - f); }, sl = (W - L - R) / D.length, x = (i) => L + sl * (i + .5);
-  const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': o.titre + '. ' + o.info });
-  if (o.bande) s.append(sv('rect', { x: L, width: W - L - R, y: Math.min(y(o.bande[0]), y(o.bande[1])), height: Math.abs(y(o.bande[0]) - y(o.bande[1])), fill: 'var(--blue)', opacity: .13 }));
+  const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': o.nom + '. ' + o.info }), id = 'dg' + (++NID);
+  const df = sv('defs', {}), lg = sv('linearGradient', { id, x1: 0, x2: 0, y1: 0, y2: 1 }), s1 = sv('stop', { offset: 0, 'stop-opacity': .38 }), s2 = sv('stop', { offset: 1, 'stop-opacity': .02 }); s1.style.stopColor = s2.style.stopColor = col; lg.append(s1, s2); df.append(lg); s.append(df);
+  if (o.bande) s.append(sv('rect', { x: L, width: W - L - R, y: y(o.bande[1]), height: y(o.bande[0]) - y(o.bande[1]), fill: 'var(--blue)', opacity: .16 }), sv('text', { x: L + 6, y: y(o.bande[1]) + 14 }, 'Zone 2'));
   for (let v = lo; v <= hi + pas / 1e3; v += pas) s.append(sv('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }), sv('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, (o.axe || o.fmt)(v)));
-  const nl = Math.min(D.length, 4), vus = new Set([...Array(nl)].map((_, k) => nl === 1 ? 0 : Math.round(k * (D.length - 1) / (nl - 1))));
-  [...vus].forEach((i, k, a) => s.append(sv('text', { x: a.length > 1 && k === a.length - 1 ? W - R : a.length > 1 && k === 0 ? L : x(i), y: H - 4, 'text-anchor': a.length > 1 && k === a.length - 1 ? 'end' : a.length > 1 && k === 0 ? 'start' : 'middle' }, jm(D[i].d))));
+  const nl = Math.min(D.length, 4), vus = [...new Set([...Array(nl)].map((_, k) => nl === 1 ? 0 : Math.round(k * (D.length - 1) / (nl - 1))))];
+  vus.forEach((i, k, a) => { const f = a.length > 1 && k === a.length - 1, g = a.length > 1 && k === 0; s.append(sv('text', { x: f ? W - R : g ? L : x(i), y: H - 4, 'text-anchor': f ? 'end' : g ? 'start' : 'middle' }, jm(D[i].d))); });
   const cur = sv('line', { y1: t, y2: H - B, stroke: 'var(--muted)', opacity: 0 }); s.append(cur);
-  const marks = [];
-  if (o.bar) D.forEach((p, i) => {
+  const marks = [], P0 = D.map((p, i) => p.v == null ? null : [x(i), y(p.v)]).filter(Boolean), traj = (L2) => 'M' + L2.map((q) => q.join(' ')).join('L');
+  if (o.type === 'bar') D.forEach((p, i) => {
     if (!p.v) { marks.push(null); return; }
     const w = Math.max(3, Math.min(24, sl - 2)), h = Math.max(1, y(0) - y(p.v)), r = Math.min(4, w / 2, h), X = x(i) - w / 2, Y = y(0) - h;
-    const m = sv('path', { d: `M${X} ${y(0)}V${Y + r}Q${X} ${Y} ${X + r} ${Y}H${X + w - r}Q${X + w} ${Y} ${X + w} ${Y + r}V${y(0)}Z`, fill: p.c || 'var(--teal)' }); s.append(m); marks.push(m);
+    const m = sv('path', { d: `M${X} ${y(0)}V${Y + r}Q${X} ${Y} ${X + r} ${Y}H${X + w - r}Q${X + w} ${Y} ${X + w} ${Y + r}V${y(0)}Z`, fill: p.c || col }); s.append(m); marks.push(m);
   });
   if (o.ref) s.append(sv('line', { x1: L, x2: W - R, y1: y(o.ref[0]), y2: y(o.ref[0]), stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
-  if (!o.bar) {
-    s.append(sv('path', { d: D.map((p, i) => p.v == null ? '' : (D.slice(0, i).some((q) => q.v != null) ? 'L' : 'M') + x(i) + ' ' + y(p.v)).join(''), fill: 'none', stroke: o.neutre ? 'var(--gray)' : 'var(--teal)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
-    D.forEach((p, i) => { if (p.v == null) { marks.push(null); return; } const c = sv('circle', { cx: x(i), cy: y(p.v), r: 4, fill: p.c || 'var(--teal)', stroke: 'var(--panel)', 'stroke-width': D.length > 24 ? 1 : 2 }); s.append(c); marks.push(c); });
+  if (o.type !== 'bar') {
+    if (o.type === 'aire' && P0.length > 1) s.append(sv('path', { d: traj(P0) + `L${P0[P0.length - 1][0]} ${H - B}L${P0[0][0]} ${H - B}Z`, fill: `url(#${id})` }));
+    if (o.type === 'tige') D.forEach((p, i) => p.v != null && s.append(sv('line', { x1: x(i), x2: x(i), y1: y(0), y2: y(p.v), stroke: p.c || col, 'stroke-width': 3, 'stroke-linecap': 'round' })));
+    else if (P0.length > 1) s.append(sv('path', { d: traj(P0), fill: 'none', stroke: o.neutre ? 'var(--gray)' : col, 'stroke-width': 2, opacity: o.mm ? .35 : 1, 'stroke-linejoin': 'round' }));
+    if (o.mm) { const q = lisse(D, o.mm).map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean); if (q.length > 1) s.append(sv('path', { d: traj(q), fill: 'none', stroke: col, 'stroke-width': 3.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })); }
+    D.forEach((p, i) => { if (p.v == null) { marks.push(null); return; } const c = sv('circle', { cx: x(i), cy: y(p.v), r: o.type === 'tige' ? 5 : 4, fill: p.c || col, stroke: 'var(--panel)', 'stroke-width': 2, opacity: o.mm ? .55 : 1 }); s.append(c); marks.push(c); });
   }
   let sel = D.length - 1; while (sel > 0 && D[sel].v == null) sel--;
   const lire = (i, act) => {
     sel = i; const p = D[i]; g1.textContent = p.n || jm(p.d); g2.textContent = p.v == null ? '—' : o.fmt(p.v) + (o.u || '');
-    cur.setAttribute('x1', x(i)); cur.setAttribute('x2', x(i)); cur.setAttribute('opacity', act && !o.bar ? .6 : 0);
-    if (act) marks.forEach((m, k) => { if (!m) return; if (o.bar) m.setAttribute('opacity', k === i ? 1 : .45); else m.setAttribute('r', k === i ? 6 : 4); });
+    cur.setAttribute('x1', x(i)); cur.setAttribute('x2', x(i)); cur.setAttribute('opacity', act && o.type !== 'bar' ? .6 : 0);
+    if (act) marks.forEach((m, k) => { if (!m) return; if (o.type === 'bar') m.setAttribute('opacity', k === i ? 1 : .4); else { m.setAttribute('r', k === i ? 7 : 4); m.setAttribute('opacity', k === i || !o.mm ? 1 : .55); } });
   };
   const pt = (e) => { const b = s.getBoundingClientRect(), px = (e.clientX - b.left) * W / b.width; lire(Math.max(0, Math.min(D.length - 1, Math.floor((px - L) / sl))), true); };
   s.addEventListener('pointerdown', pt); s.addEventListener('pointermove', pt); s.tabIndex = 0;
   s.addEventListener('keydown', (e) => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); lire(Math.max(0, Math.min(D.length - 1, sel + k)), true); } });
   lire(sel, false); card.append(s);
-  if (o.ref) card.append(el('div', 'muted', '- - - ' + o.ref[1]));
-  card.append(el('div', 'muted', o.info)); return card;
+  const lg2 = []; if (o.mm) lg2.push('Trait épais : ' + (o.mmNom || 'moyenne de ' + o.mm + ' sorties')); if (o.ref) lg2.push('- - - ' + o.ref[1]);
+  if (lg2.length) card.append(el('div', 'muted', lg2.join(' · ')));
+  return card;
+}
+// Petite courbe des tuiles
+function mini(type, V, col, inv) {
+  const W = 146, H = 40, s = sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'mini', 'aria-hidden': 'true', preserveAspectRatio: 'none' }), D = V.filter((v) => v.v != null); if (!D.length) return s;
+  const vs = D.map((p) => p.v), zero = type === 'bar' || type === 'tige', lo = Math.min(...vs, ...(zero ? [0] : [])), hi = Math.max(...vs), k = W / D.length;
+  const y = (v) => { const f = hi === lo ? .5 : (v - lo) / (hi - lo); return 4 + (H - 8) * (inv ? f : 1 - f); };
+  if (type === 'bar') D.forEach((p, i) => s.append(sv('rect', { x: i * k + 1, width: Math.max(1.5, k - 2), y: y(p.v), height: Math.max(1, H - 4 - y(p.v)), rx: 1.5, fill: p.c || col, opacity: p.c || i === D.length - 1 ? 1 : .55 })));
+  else if (type === 'tige') D.forEach((p, i) => s.append(sv('line', { x1: (i + .5) * k, x2: (i + .5) * k, y1: y(0), y2: y(p.v), stroke: p.c || col, 'stroke-width': 3 }), sv('circle', { cx: (i + .5) * k, cy: y(p.v), r: 3, fill: p.c || col })));
+  else if (type === 'point') D.forEach((p, i) => s.append(sv('circle', { cx: (i + .5) * k, cy: y(p.v), r: 3.2, fill: p.c || col })));
+  else { const d = 'M' + D.map((p, i) => (i + .5) * k + ' ' + y(p.v)).join('L'); if (type === 'aire') s.append(sv('path', { d: d + `L${W - k / 2} ${H}L${k / 2} ${H}Z`, fill: col, opacity: .2 })); s.append(sv('path', { d, fill: 'none', stroke: col, 'stroke-width': 2.5, 'stroke-linejoin': 'round' })); }
+  return s;
+}
+// Compteur du ratio de charge
+const ETATS = [[.8, 'var(--blue)', 'Allégée'], [1.3, 'var(--green)', 'Équilibrée'], [1.5, 'var(--orange)', 'À surveiller'], [9, 'var(--red)', 'Trop haute']];
+const etat = (r) => ETATS.find(([m]) => r <= m);
+function compteur(r) {
+  const s = sv('svg', { viewBox: '0 0 200 112', class: 'compteur', role: 'img', 'aria-label': 'Ratio de charge ' + nf(r, 2) + ', ' + etat(r)[2] }), a = (v) => Math.PI * (1 - Math.min(2, v) / 2), p = (v, R) => [100 + R * Math.cos(a(v)), 100 - R * Math.sin(a(v))];
+  [[0, .8, 0], [.8, 1.3, 1], [1.3, 1.5, 2], [1.5, 2, 3]].forEach(([b, c, i]) => { const [x1, y1] = p(b + .015, 82), [x2, y2] = p(c - .015, 82); s.append(sv('path', { d: `M${x1} ${y1}A82 82 0 0 1 ${x2} ${y2}`, fill: 'none', stroke: ETATS[i][1], 'stroke-width': 16, opacity: ETATS[i] === etat(r) ? 1 : .3 })); });
+  const [x, y] = p(r, 62); s.append(sv('line', { x1: 100, y1: 100, x2: x, y2: y, stroke: 'var(--fg)', 'stroke-width': 4, 'stroke-linecap': 'round' }), sv('circle', { cx: 100, cy: 100, r: 7, fill: 'var(--fg)' })); return s;
+}
+function anneau(z) {
+  const tot = z.reduce((a, b) => a + b, 0), s = sv('svg', { viewBox: '0 0 120 120', class: 'anneau', role: 'img', 'aria-label': z.map((v, i) => 'Z' + (i + 1) + ' ' + Math.round(v / tot * 100) + ' %').join(', ') }), C = 2 * Math.PI * 48; let o = 0;
+  z.forEach((v, i) => { if (!v) return; const l = v / tot * C; s.append(sv('circle', { cx: 60, cy: 60, r: 48, fill: 'none', stroke: COUL[i], 'stroke-width': 18, 'stroke-dasharray': `${Math.max(1, l - 2)} ${C}`, 'stroke-dashoffset': -o, transform: 'rotate(-90 60 60)' })); o += l; });
+  const m = z.indexOf(Math.max(...z)); s.append(sv('text', { x: 60, y: 60, 'text-anchor': 'middle', class: 'gros' }, Math.round(z[m] / tot * 100) + ' %'), sv('text', { x: 60, y: 77, 'text-anchor': 'middle' }, 'en Z' + (m + 1))); return s;
 }
 // Dérive cardiaque : baisse d'efficacité entre les deux moitiés, sans le 1er km (échauffement)
 function derive(r) {
@@ -743,46 +811,96 @@ function derive(r) {
 }
 function semaines() {
   const m = new Map(); if (!S.length) return [];
-  for (let l = monday(S[0].date); l <= T; l = add(l, 7)) m.set(l, { l, km: 0, s: 0, n: 0, dp: 0, ch: 0, manque: 0 });
-  S.forEach((r) => { const w = m.get(monday(r.date)); if (!w) return; w.km += r.distance_km; w.s += (r.duree_min || 0) * 60; w.n++; w.dp += r.det?.denivele || 0; if (r.det?.charge) w.ch += r.det.charge; else w.manque++; });
+  for (let l = monday(S[0].date); l <= T; l = add(l, 7)) m.set(l, { l, km: 0, n: 0, dp: 0, ch: 0, manque: 0, z: [0, 0, 0, 0, 0] });
+  S.forEach((r) => { const w = m.get(monday(r.date)); if (!w) return; w.km += r.distance_km; w.n++; w.dp += r.det?.denivele || 0; if (r.det?.charge) w.ch += r.det.charge; else w.manque++; (r.det?.zones || []).forEach((s, i) => w.z[i] += s); });
   ACT.forEach((a) => { const w = m.get(monday(a.date)); if (w && a.charge) w.ch += a.charge; });
-  const L = [...m.values()]; L.forEach((w, i) => { w.nom = 'Semaine du ' + jm(w.l) + (w.l === monday(T) ? ' (en cours)' : ''); const av = L.slice(Math.max(0, i - 4), i).filter((x) => x.ch); w.ratio = w.ch && av.length === 4 ? w.ch / moy(av.map((x) => x.ch)) : null; });
+  const L = [...m.values()]; L.forEach((w, i) => { w.cours = w.l === monday(T); w.nom = 'Semaine du ' + jm(w.l) + (w.cours ? ' (en cours)' : ''); const av = L.slice(Math.max(0, i - 4), i).filter((x) => x.ch); w.ratio = w.ch && !w.cours && av.length === 4 ? w.ch / moy(av.map((x) => x.ch)) : null; });
   return L;
 }
+// Répartition des zones semaine par semaine
+function zonesSem(WK) {
+  const L = WK.filter((w) => w.z.some(Boolean)), b = el('div', 'zsem'), leg = el('div'); if (!L.length) return b;
+  const lire = (w, c) => { b.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === c)); leg.replaceChildren(el('div', 'q', w.nom)); barreZones(leg, w.z); };
+  const g = el('div', 'zcols'); L.forEach((w) => { const c = el('button'), p = el('span', 'zp'), tot = w.z.reduce((a, x) => a + x, 0); w.z.forEach((v, i) => { if (!v) return; const q = el('i'); q.style.flex = v / tot + ' 0 0'; q.style.background = COUL[i]; p.prepend(q); }); c.append(p, el('span', null, jm(w.l).replace(/\.$/, ''))); c.setAttribute('aria-label', w.nom); c.onclick = () => lire(w, c); g.append(c); });
+  b.append(g, leg); lire(L[L.length - 1], g.lastChild); return b;
+}
+// Allure selon la FC : chaque point est une sortie
+function nuage(R, col) {
+  const box = el('div', 'graph'), rd = el('div', 'g-r'), g1 = el('span'), g2 = el('b'); rd.append(g1, g2); box.append(rd);
+  const W = Math.min(560, document.documentElement.clientWidth - 32) - 34, H = 260, L = 38, B = 24, xs = R.map((r) => r.fc_moy), ys = R.map((r) => r.allure_s), x0 = Math.min(...xs) - 2, x1 = Math.max(...xs) + 2, y0 = Math.floor(Math.min(...ys) / 30) * 30, y1 = Math.ceil(Math.max(...ys) / 30) * 30;
+  const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - 10), y = (v) => 10 + (v - y0) / (y1 - y0 || 1) * (H - B - 10), s = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Allure selon la FC, une bulle par sortie' });
+  for (let v = y0; v <= y1; v += (y1 - y0 > 120 ? 60 : 30)) s.append(sv('line', { x1: L, x2: W - 8, y1: y(v), y2: y(v), stroke: 'var(--line)' }), sv('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, all(v)));
+  for (let v = Math.ceil(x0 / 5) * 5; v <= x1; v += 5) s.append(sv('text', { x: x(v), y: H - 5, 'text-anchor': 'middle' }, String(v)));
+  const pts = R.map((r, i) => { const rec = i >= R.length - 5, c = sv('circle', { cx: x(r.fc_moy), cy: y(r.allure_s), r: 4 + r.distance_km * .7, fill: rec ? col : 'var(--gray)', opacity: rec ? .85 : .4, stroke: 'var(--panel)', 'stroke-width': 2 }); s.append(c); return c; });
+  const lire = (i) => { const r = R[i]; g1.textContent = jm(r.date) + ' · ' + nf(r.distance_km, 1) + ' km'; g2.textContent = r.allure_txt + ' à ' + r.fc_moy + ' bpm'; };
+  const pt = (e) => { const b = s.getBoundingClientRect(), k = W / b.width, px = (e.clientX - b.left) * k, py = (e.clientY - b.top) * k; let m = 0, d = 1e9; R.forEach((r, i) => { const q = Math.hypot(x(r.fc_moy) - px, y(r.allure_s) - py); if (q < d) { d = q; m = i; } }); lire(m); pts.forEach((c, i) => c.setAttribute('stroke', '')); pts.forEach((c, i) => c.style.stroke = i === m ? 'var(--fg)' : 'var(--panel)'); };
+  s.addEventListener('pointerdown', pt); s.addEventListener('pointermove', pt); lire(R.length - 1); box.append(s, el('div', 'muted', 'En couleur : tes 5 dernières sorties. Plus la bulle est grosse, plus la sortie est longue.')); return box;
+}
+// Régularité : une case par jour
+function damier(deb) {
+  const g = el('div', 'damier'), det = el('div', 'g-r'), g1 = el('span', null, 'Touche une case'), g2 = el('b'); det.append(g1, g2);
+  const l0 = deb < S[0].date ? monday(S[0].date) : deb; ['', 'L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((x) => g.append(el('span', 'h', x)));
+  for (let l = l0; l <= T; l = add(l, 7)) { g.append(el('span', 'h g', jm(l))); for (let i = 0; i < 7; i++) {
+    const d = add(l, i), km = runsOn(d).reduce((s, r) => s + r.distance_km, 0), a = ACT.find((x) => x.date === d), p = plan(d), c = !!coches()[d] && p && p.type !== 'repos', b = el('button', d > T ? 'fut' : '');
+    if (km) { b.style.background = `color-mix(in srgb, var(--blue) ${Math.round(45 + Math.min(1, km / 10) * 55)}%, var(--panel))`; b.textContent = nf(km, 0); } else if (c) { b.style.background = p.type === 'renfo' ? '#a94b92' : '#c25a22'; b.textContent = '✓'; } else if (a) { b.style.background = '#c25a22'; b.textContent = '•'; }
+    const t = km ? nf(km, 2) + ' km' : c ? p.titre : a ? a.type.charAt(0).toUpperCase() + a.type.slice(1) : 'Pas de séance'; b.setAttribute('aria-label', jm(d) + ' : ' + t); b.disabled = d > T; b.onclick = () => { g1.textContent = jm(d); g2.textContent = t; }; g.append(b); } }
+  const w = el('div', 'graph'); w.append(det, g); const m = el('div', 'mleg'); [['var(--blue)', 'Course (km)'], ['#a94b92', 'Renfo coché'], ['#c25a22', 'Cardio, padel']].forEach(([c, n]) => { const q = el('span'), i = el('i'); i.style.background = c; q.append(i, n); m.append(q); }); w.append(m); return w;
+}
+
+// Liste des mesures : une tuile dans le tableau de bord, une vue détaillée au toucher
+function mesuresStats() {
+  const lun = monday(T), deb = PER ? add(lun, -7 * (PER - 1)) : '0000', R = S.filter((r) => r.date >= deb), TW = semaines(), WK = TW.filter((w) => w.l >= deb), C = R.filter((r) => r.fc_moy);
+  const rn = (L, f, x) => L.map((r) => ({ d: r.date, v: f(r), n: jm(r.date) + ' · ' + nf(r.distance_km, 1) + ' km', ...(x ? x(r) : {}) })), wk = (f, x) => WK.map((w) => ({ d: w.l, v: f(w), n: w.nom, ...(x ? x(w) : {}) }));
+  const z = [0, 0, 0, 0, 0]; R.forEach((r) => (r.det?.zones || []).forEach((s, i) => z[i] += s)); const zt = z.reduce((a, b) => a + b, 0), fin = TW.filter((w) => w.ratio), der = fin[fin.length - 1];
+  const cinq = (f, L) => { const a = L.slice(-10, -5).map(f), b = L.slice(-5).map(f); return a.length === 5 ? (moy(b) / moy(a) - 1) * 100 : null; }, pc = (v) => v == null ? '' : Math.abs(v) < 1 ? 'stable' : (v > 0 ? '▲ ' : '▼ ') + nf(Math.abs(v), 0) + ' %';
+  const fini = WK.filter((w) => !w.cours), DR = C.filter((r) => derive(r) != null && !/^test fc/i.test(r.note || '')), rs = ressentis(), RL = Object.keys(rs).sort().filter((d) => d >= deb && rs[d].e), EF = cinq(effic, C), cad = R.filter((r) => r.det?.cadence), dv = R.filter((r) => r.det?.denivele != null);
+  const cd = (v) => v <= 5 ? 'var(--green)' : v <= 10 ? 'var(--orange)' : 'var(--red)', ce = (v) => v <= 3 ? 'var(--green)' : v <= 6 ? 'var(--blue)' : v <= 8 ? 'var(--orange)' : 'var(--red)', last = (L) => L[L.length - 1], tot = (f) => R.reduce((s, r) => s + (f(r) || 0), 0);
+  const M = [
+    { g: 'Entraînement', id: 'charge', ic: '⚖️', nom: 'Charge', col: 'var(--orange)', large: 1, tuile: () => { const w = el('div', 'duo'); if (!der) return el('div', 'muted', 'Il faut au moins 5 semaines de données.'); const t = el('div'); t.append(el('div', 'gv', etat(der.ratio)[2]), el('div', 'muted', 'Semaine dernière : ratio ' + nf(der.ratio, 2)), el('div', 'muted', 'Cette semaine : ' + nf(last(TW).ch, 0) + ' pour l\'instant')); w.append(compteur(der.ratio), t); return w; },
+      G: () => graph({ nom: 'Charge par semaine', type: 'bar', data: WK.filter((w) => w.ch).map((w) => ({ d: w.l, v: w.ch, c: w.ratio ? etat(w.ratio)[1] : 'var(--gray)', n: w.nom + (w.ratio ? ' · ratio ' + nf(w.ratio, 2) : '') + (w.manque ? ' · incomplète' : '') })), fmt: (v) => nf(v, 0), info: '' }),
+      leg: ETATS.map((e, i) => [e[1], ['Allégée (moins de 0,8)', 'Équilibrée (0,8 à 1,3)', 'À surveiller (1,3 à 1,5)', 'Trop haute (plus de 1,5)'][i]]).concat([['var(--gray)', 'Ratio pas encore calculable']]), info: 'C\'est l\'effort relatif de Strava, padel compris. Le ratio compare une semaine à la moyenne des 4 précédentes. Au-dessus de 1,5, le risque de blessure monte.' },
+    { g: 'Entraînement', id: 'volume', ic: '🛣️', nom: 'Kilomètres', col: 'var(--blue)', v: nf(tot((r) => r.distance_km), 0), u: 'km', sous: fini.length ? 'environ ' + nf(moy(fini.map((w) => w.km)), 0) + ' km par semaine' : '', mini: ['bar', wk((w) => w.km)],
+      G: () => graph({ nom: 'Kilomètres par semaine', type: 'bar', col: 'var(--blue)', data: wk((w) => w.km), ref: fini.length ? [moy(fini.map((w) => w.km)), 'ta moyenne : ' + nf(moy(fini.map((w) => w.km)), 1) + ' km'] : null, fmt: (v) => nf(v, 1), axe: (v) => nf(v, 0), u: ' km', info: '' }), info: 'La semaine en cours n\'est pas finie : sa barre peut encore monter.' },
+    { g: 'Entraînement', id: 'regularite', ic: '📆', nom: 'Régularité', col: 'var(--c-cy)', v: String(R.length), u: R.length > 1 ? 'sorties' : 'sortie', sous: nf(R.length / Math.max(1, WK.length), 1) + ' par semaine', mini: ['bar', wk((w) => w.n)], G: () => damier(deb), info: 'Plus le bleu est foncé, plus la sortie est longue. C\'est la régularité qui fait progresser, pas une grosse séance isolée.' },
+    { g: 'Entraînement', id: 'distance', ic: '📏', nom: 'Distance par sortie', col: 'var(--c-in)', v: nf(Math.max(0, ...R.map((r) => r.distance_km)), 1), u: 'km', sous: 'ta plus longue', mini: ['bar', rn(R, (r) => r.distance_km)], G: () => graph({ nom: 'Distance par sortie', type: 'bar', col: 'var(--c-in)', data: rn(R, (r) => r.distance_km), fmt: (v) => nf(v, 1), axe: (v) => nf(v, 0), u: ' km', info: '' }), info: 'La sortie longue doit grandir doucement, pas toutes les sorties.' },
+    { g: 'Entraînement', id: 'denivele', ic: '⛰️', nom: 'Dénivelé', col: 'var(--c-te)', v: nf(tot((r) => r.det?.denivele), 0), u: 'm', sous: 'de montée au total', mini: ['aire', rn(dv, (r) => r.det.denivele)], G: () => graph({ nom: 'Dénivelé par sortie', type: 'aire', col: 'var(--c-te)', data: rn(dv, (r) => r.det.denivele), min: 0, max: Math.max(20, ...dv.map((r) => r.det.denivele)), fmt: (v) => nf(v, 0), u: ' m', info: '' }), info: 'Utile pour préparer les courses avec des côtes. Disponible depuis le 4 novembre.' },
+    { g: 'Cœur', id: 'zones', ic: '🎯', nom: 'Temps par zone', col: 'var(--green)', large: 1, tuile: () => { if (!zt) return el('div', 'muted', 'Pas de donnée sur cette période.'); const w = el('div', 'duo'), l = el('div', 'pzl'); z.forEach((s, i) => { const q = el('div'), c = el('i'); c.style.background = COUL[i]; q.append(c, el('span', null, 'Z' + (i + 1)), el('b', null, s && s / zt < .01 ? '< 1 %' : Math.round(s / zt * 100) + ' %')); l.append(q); }); w.append(anneau(z), l); return w; },
+      G: () => zonesSem(WK), info: 'Touche une semaine pour voir son détail. En endurance, l\'idéal est de passer la plus grande partie du temps en Z1 et Z2. Tes zones restent à confirmer avec la ceinture cardio.' },
+    { g: 'Cœur', id: 'fc', ic: '❤️', nom: 'FC moyenne', col: 'var(--c-ro)', v: C.length ? nf(moy(C.map((r) => r.fc_moy)), 0) : '—', u: 'bpm', sous: C.filter((r) => zone(r.fc_moy) === 2).length + ' sorties sur ' + C.length + ' en Z2', mini: ['point', rn(C, (r) => r.fc_moy, (r) => ({ c: COUL[zone(r.fc_moy) - 1] }))], G: () => graph({ nom: 'FC moyenne par sortie', type: 'ligne', neutre: 1, data: rn(C, (r) => r.fc_moy, (r) => ({ c: COUL[zone(r.fc_moy) - 1] })), bande: [145, 159.9], fmt: (v) => nf(v, 0), u: ' bpm', info: '' }), info: 'La bande bleue est ta zone 2 (145 à 159). Chaque point a la couleur de sa zone.' },
+    { g: 'Cœur', id: 'derive', ic: '🌡️', nom: 'Dérive cardiaque', col: 'var(--c-cy)', v: DR.length ? nf(moy(DR.slice(-5).map(derive)), 1) : '—', u: '%', sous: 'moyenne des 5 dernières', mini: ['tige', rn(DR, derive, (r) => ({ c: cd(derive(r)) }))], G: () => graph({ nom: 'Dérive cardiaque', type: 'tige', data: rn(DR, derive, (r) => ({ c: cd(derive(r)) })), ref: [5, 'repère : 5 %'], fmt: (v) => nf(v, 1), axe: (v) => nf(v, 0), u: ' %', info: '' }), leg: [['var(--green)', 'Jusqu\'à 5 % : solide'], ['var(--orange)', '5 à 10 %'], ['var(--red)', 'Plus de 10 %']], info: 'C\'est la perte d\'efficacité entre le début et la fin d\'une sortie de 5 km ou plus, sans compter le 1er km. Les côtes et les accélérations la faussent.' },
+    { g: 'Progression', id: 'efficacite', ic: '🚀', nom: 'Efficacité', col: 'var(--green)', v: C.length ? nf(moy(C.slice(-5).map(effic)), 2) : '—', u: 'm/batt.', sous: EF == null ? 'moyenne des 5 dernières' : pc(EF) + ' sur 5 sorties', mini: ['aire', rn(C, effic)], G: () => graph({ nom: 'Efficacité cardiaque', type: 'aire', col: 'var(--green)', mm: 5, data: rn(C, effic), fmt: (v) => nf(v, 2), pas: [.02, .05, .1, .2], u: ' m/batt.', info: '' }), info: 'Ce sont les mètres parcourus à chaque battement de cœur. Quand ça monte, tu avances plus pour le même effort. C\'est le meilleur signe de progrès en endurance.' },
+    { g: 'Progression', id: 'allure', ic: '⏱️', nom: 'Allure', col: 'var(--c-vi)', v: R.length ? all(moy(R.slice(-5).map((r) => r.allure_s))) : '—', u: '/km', sous: 'moyenne des 5 dernières', mini: ['aire', rn(R, (r) => r.allure_s), 1], G: () => graph({ nom: 'Allure moyenne par sortie', type: 'aire', col: 'var(--c-vi)', mm: 5, inv: 1, data: rn(R, (r) => r.allure_s), fmt: all, pas: [15, 30, 60, 120], u: ' /km', info: '' }), info: 'Plus haut = plus rapide. À lire avec la FC : une allure lente en zone 2 est une bonne séance.' },
+    { g: 'Progression', id: 'nuage', ic: '🫧', nom: 'Allure selon la FC', col: 'var(--c-vi)', v: '', sous: 'une bulle par sortie', mini: ['point', rn(C, (r) => r.allure_s), 1], G: () => C.length ? nuage(C, 'var(--c-vi)') : el('p', 'muted', 'Pas de donnée sur cette période.'), info: 'La FC est en bas, l\'allure à gauche. Tu progresses quand les bulles récentes montent (plus vite) ou vont vers la gauche (FC plus basse).' },
+    { g: 'Progression', id: 'cadence', ic: '👟', nom: 'Cadence', col: 'var(--renfo)', v: cad.length ? nf(moy(cad.slice(-5).map((r) => r.det.cadence)), 0) : '—', u: 'pas/min', sous: 'moyenne des 5 dernières', mini: ['ligne', rn(cad, (r) => r.det.cadence)], G: () => graph({ nom: 'Cadence', type: 'ligne', col: 'var(--renfo)', data: rn(cad, (r) => r.det.cadence), min: Math.min(150, ...cad.map((r) => r.det.cadence)), max: Math.max(170, ...cad.map((r) => r.det.cadence)), fmt: (v) => nf(v, 0), u: ' pas/min', info: '' }), info: 'Elle dépend de ta taille et de ton allure, inutile de viser un chiffre précis. Disponible depuis fin novembre.' }
+  ].concat(corpsStats(deb), [
+    { g: 'Corps', id: 'effort', ic: '💬', nom: 'Effort ressenti', col: 'var(--c-ja)', v: RL.length ? nf(rs[last(RL)].e, 0) : '—', u: '/10', sous: RL.length ? 'dernière séance' : 'note tes séances', mini: ['bar', RL.map((d) => ({ v: rs[d].e, c: ce(rs[d].e) }))], G: () => graph({ nom: 'Effort ressenti', type: 'bar', data: RL.map((d) => ({ d, v: rs[d].e, c: ce(rs[d].e), n: jm(d) + ' · ' + resTexte(rs[d]).replace(/^Effort \d+\/10,? ?/, '') })), min: 0, max: 10, fmt: (v) => nf(v, 0), u: '/10', vide: 'Note ton ressenti après une séance et il apparaîtra ici.', info: '' }), leg: [['var(--green)', '1 à 3 facile'], ['var(--blue)', '4 à 6 moyen'], ['var(--orange)', '7 et 8 dur'], ['var(--red)', '9 et 10 à fond']], info: 'La plupart de tes séances devraient rester entre 2 et 4.' }
+  ]);
+  return { M, R };
+}
+let MES = null; // mesure ouverte
 function stats() {
   document.querySelectorAll('#seg-stats button').forEach((b) => { b.classList.toggle('on', b.dataset.v === VSTATS); b.setAttribute('aria-pressed', b.dataset.v === VSTATS); });
   document.querySelectorAll('#seg-per button').forEach((b) => { b.classList.toggle('on', +b.dataset.v === PER); b.setAttribute('aria-pressed', +b.dataset.v === PER); });
   $('v-courbes').hidden = VSTATS !== 'courbes'; $('v-badges').hidden = VSTATS !== 'badges'; if (VSTATS !== 'courbes') return;
-  const lun = monday(T), deb = PER ? add(lun, -7 * (PER - 1)) : '0000', R = S.filter((r) => r.date >= deb), TW = semaines(), WK = TW.filter((w) => w.l >= deb), C = R.filter((r) => r.fc_moy);
-  const tu = $('st-tuiles'); tu.replaceChildren();
-  const som = (f) => R.reduce((s, r) => s + (f(r) || 0), 0);
-  [['Distance', nf(som((r) => r.distance_km), 0), 'km'], ['Temps de course', duree(som((r) => (r.duree_min || 0) * 60)), ''], ['Sorties', R.length, 'soit ' + nf(R.length / Math.max(1, WK.length), 1) + ' /sem.'], ['Dénivelé positif', nf(som((r) => r.det?.denivele), 0), 'm'],
-    ['Plus longue sortie', nf(Math.max(0, ...R.map((r) => r.distance_km)), 1), 'km']]
-    .forEach(([l, v, u]) => { const c = el('div', 'tile'), b = el('div', 'v', v); if (u) b.append(el('small', null, u)); c.append(el('div', 'l', l), b); tu.append(c); });
-  const fin = TW.filter((w) => w.l < lun && w.ratio), der = fin[fin.length - 1], cu = el('div', 'tile');
-  if (der) { const b = el('div', 'v', nf(der.ratio, 2)); b.append(el('small', null, der.ratio > 1.5 ? '⚠️ trop haut' : der.ratio > 1.3 ? 'à surveiller' : der.ratio < .8 ? 'allégée' : '✓ équilibrée')); cu.append(el('div', 'l', 'Ratio de charge, sem. dernière'), b); tu.append(cu); }
-  const G = $('st-graphs'); G.replaceChildren();
-  const titre = (t) => G.append(el('div', 'label', t)), wk = (f) => WK.map((w) => ({ d: w.l, v: f(w), n: w.nom })), rn = (L, f, x) => L.map((r) => ({ d: r.date, v: f(r), n: jm(r.date) + ' · ' + nf(r.distance_km, 1) + ' km', ...(x ? x(r) : {}) }));
-  titre('Par semaine');
-  G.append(graph({ titre: 'Kilomètres par semaine', data: wk((w) => w.km), bar: 1, fmt: (v) => nf(v, 1), axe: (v) => nf(v, 0), u: ' km', info: 'La semaine en cours n\'est pas finie, sa barre peut encore monter.' }));
-  G.append(graph({ titre: 'Charge d\'entraînement', data: WK.filter((w) => w.ch).map((w) => ({ d: w.l, v: w.ch, n: w.nom + (w.ratio && w.l < lun ? ' · ratio ' + nf(w.ratio, 2) : '') + (w.manque ? ' · incomplète' : '') })), bar: 1, fmt: (v) => nf(v, 0), info: 'Effort relatif de Strava, padel compris. Le ratio compare la semaine à la moyenne des 4 précédentes : entre 0,8 et 1,3 c\'est équilibré, au-dessus de 1,5 le risque de blessure monte.' }));
-  titre('Intensité');
-  const z = [0, 0, 0, 0, 0]; let nz = 0; R.forEach((r) => { if (r.det?.zones) { nz++; r.det.zones.forEach((s, i) => z[i] += s); } });
-  const zc = el('div', 'card'); zc.append(el('div', 'g-t', 'Temps passé dans chaque zone')); const zb = el('div'); zb.style.marginTop = '12px';
-  if (nz) { barreZones(zb, z); zc.append(zb, el('p', 'muted', 'Calculé sur ' + nz + ' sorties avec cardio, avec tes zones actuelles. Pour l\'endurance, l\'idéal est de passer la plus grande partie du temps en Z1 et Z2. Tes zones restent à confirmer avec la ceinture cardio.')); } else zc.append(el('p', 'muted', 'Pas de donnée sur cette période.'));
-  G.append(zc);
-  G.append(graph({ titre: 'FC moyenne par sortie', data: rn(C, (r) => r.fc_moy, (r) => ({ c: COUL[zone(r.fc_moy) - 1] })), bande: [145, 159.9], neutre: 1, fmt: (v) => nf(v, 0), u: ' bpm', info: 'La bande bleue est ta zone 2 (145 à 159). Chaque point a la couleur de sa zone.' }));
-  titre('Progression');
-  const E = rn(C, effic), av = C.slice(-10, -5).map(effic), ap = C.slice(-5).map(effic), dv = av.length === 5 ? (moy(ap) / moy(av) - 1) * 100 : null;
-  G.append(graph({ titre: 'Efficacité cardiaque', data: E, fmt: (v) => nf(v, 2), pas: [.02, .05, .1, .2], u: ' m/batt.', info: 'Mètres parcourus à chaque battement de cœur. Quand ça monte, tu avances plus pour le même effort.' + (dv == null ? '' : ' Tes 5 dernières sorties : ' + (Math.abs(dv) < 1 ? 'stable' : (dv > 0 ? '+' : '−') + nf(Math.abs(dv), 0) + ' %') + ' par rapport aux 5 d\'avant.') }));
-  G.append(graph({ titre: 'Allure moyenne par sortie', data: rn(R, (r) => r.allure_s), inv: 1, fmt: all, pas: [15, 30, 60, 120], u: ' /km', info: 'Plus haut = plus rapide. À lire avec la FC : une allure lente en zone 2 est une bonne séance.' }));
-  G.append(graph({ titre: 'Dérive cardiaque', data: rn(C.filter((r) => derive(r) != null && !/^test fc/i.test(r.note || '')), derive), ref: [5, 'Repère : 5 %'], fmt: (v) => nf(v, 1), axe: (v) => nf(v, 0), u: ' %', info: 'Perte d\'efficacité entre le début et la fin d\'une sortie de 5 km ou plus, 1er km exclu. Sous 5 %, ton endurance tient bien. Les côtes et les accélérations la faussent.' }));
-  titre('Détails');
-  G.append(graph({ titre: 'Distance par sortie', data: rn(R, (r) => r.distance_km), bar: 1, fmt: (v) => nf(v, 1), axe: (v) => nf(v, 0), u: ' km', info: 'La sortie longue doit grandir doucement, pas toutes les sorties.' }));
-  G.append(graph({ titre: 'Cadence', data: rn(R.filter((r) => r.det?.cadence), (r) => r.det.cadence), fmt: (v) => nf(v, 0), u: ' pas/min', info: 'Disponible depuis fin novembre. Elle dépend de ta taille et de ton allure, inutile de viser un chiffre précis.' }));
-  G.append(graph({ titre: 'Dénivelé positif par sortie', data: rn(R.filter((r) => r.det?.denivele != null), (r) => r.det.denivele), bar: 1, fmt: (v) => nf(v, 0), u: ' m', info: 'Utile pour préparer les courses avec des côtes.' }));
-  const rs = ressentis(), rl = Object.keys(rs).sort().filter((d) => d >= deb && rs[d].e);
-  G.append(rl.length ? graph({ titre: 'Effort ressenti', data: rl.map((d) => ({ d, v: rs[d].e, n: jm(d) + ' · ' + resTexte(rs[d]).replace(/^Effort \d+\/10,? ?/, '') })), min: 0, max: 10, fmt: (v) => nf(v, 0), u: '/10', info: 'Tes notes après chaque séance.' }) : (() => { const c = el('div', 'card'); c.append(el('div', 'g-t', 'Effort ressenti'), el('p', 'muted', 'Note ton ressenti après une séance et la courbe apparaîtra ici.')); return c; })());
+  const { M, R } = mesuresStats(), i = M.findIndex((m) => m.id === MES), box = $('st-vue'); box.replaceChildren(); $('st-plus').hidden = i >= 0; $('seg-stats').hidden = i >= 0;
+  const aller = (id) => { MES = id; stats(); window.scrollTo({ top: 0 }); };
+  if (i >= 0) {
+    const m = M[i], h = el('div', 'dh'), b = el('button', 'ret', '‹ Toutes les stats'); h.style.setProperty('--k', m.col); b.onclick = () => { const id = MES; aller(null); document.querySelector('[data-m="' + id + '"]')?.scrollIntoView({ block: 'center' }); };
+    const t = el('div', 'dt'); t.append(el('span', 'ic', m.ic), el('b', null, m.nom)); h.append(t);
+    if (m.v) { const v = el('div', 'dv', m.v); if (m.u) v.append(el('small', null, ' ' + m.u)); h.append(v); } if (m.sous) h.append(el('div', 'ds', m.sous));
+    const c = el('div', 'card'); c.append(m.G()); if (m.leg) { const l = el('div', 'mleg'); m.leg.forEach(([k, n]) => { const q = el('span'), x = el('i'); x.style.background = k; q.append(x, n); l.append(q); }); c.append(l); }
+    const inf = el('div', 'card'); inf.append(el('b', null, '💡 Comment lire'), el('p', 'muted', m.info)); if (m.plus) inf.append(m.plus());
+    const nav = el('div', 'grid2'), pv = M[(i + M.length - 1) % M.length], nx = M[(i + 1) % M.length], b1 = el('button', 'act2', '‹ ' + pv.nom), b2 = el('button', 'act2', nx.nom + ' ›'); b1.onclick = () => aller(pv.id); b2.onclick = () => aller(nx.id); nav.append(b1, b2);
+    box.append(b, h, c, inf); if (m.act) box.append(m.act()); box.append(nav); return;
+  }
+  let g = null, gr; M.forEach((m) => {
+    if (m.g !== g) { g = m.g; box.append(el('div', 'label', g)); gr = el('div', 'sgrid'); box.append(gr); }
+    const b = el('button', 'stu' + (m.large ? ' large' : '')); b.dataset.m = m.id; b.style.setProperty('--k', m.col); b.onclick = () => aller(m.id);
+    const t = el('div', 'dt'); t.append(el('span', 'ic', m.ic), el('b', null, m.nom), el('span', 'ch', '›')); b.append(t);
+    if (m.tuile) b.append(m.tuile()); else { if (m.v) { const v = el('div', 'gv', m.v); if (m.u) v.append(el('small', null, ' ' + m.u)); b.append(v); } b.append(el('div', 'muted', m.sous || ''), mini(m.mini[0], m.mini[1], m.col, m.mini[2])); }
+    gr.append(b);
+  });
+  const aj = el('button', 'act2 p', '＋ Ajouter une mesure du corps'); aj.onclick = () => ouvrirMesure(); box.append(aj);
   const tb = el('table'), hd = el('tr'); ['Date', 'Km', 'Allure', 'FC', 'Effic.', 'Cad.', 'D+', 'Charge', 'Dérive'].forEach((h) => hd.append(el('th', null, h))); tb.append(hd);
   R.slice().reverse().forEach((r) => { const l = el('tr'), d = r.fc_moy ? derive(r) : null; [jm(r.date), nf(r.distance_km, 2), r.allure_txt, r.fc_moy || '—', r.fc_moy ? nf(effic(r), 2) : '—', r.det?.cadence || '—', r.det?.denivele ?? '—', r.det?.charge || '—', d == null ? '—' : nf(d, 1) + ' %'].forEach((v) => l.append(el('td', null, String(v)))); tb.append(l); });
   $('st-table').replaceChildren(tb);
@@ -790,15 +908,77 @@ function stats() {
 document.querySelectorAll('#seg-stats button').forEach((b) => b.onclick = () => { VSTATS = b.dataset.v; stats(); });
 document.querySelectorAll('#seg-per button').forEach((b) => b.onclick = () => { PER = +b.dataset.v; stats(); });
 
+// ===== Corps : poids, tour de taille, sommeil, VFC, FC de repos =====
+const CHAMPS = [['poids', 'Poids', 'kg', 35, 250], ['taille', 'Tour de taille', 'cm', 40, 200], ['sommeil_h', 'Sommeil', 'h', 0, 24], ['vfc', 'VFC de la nuit', 'ms', 5, 250], ['fc_repos', 'FC de repos', 'bpm', 25, 120]];
+function corps() { const m = {}; (CORPS.mesures || []).forEach((r) => m[r.date] = { ...r }); Object.entries(store.get('corps', {})).forEach(([d, r]) => m[d] = { ...(m[d] || {}), ...r, date: d }); return Object.values(m).sort((a, b) => a.date.localeCompare(b.date)); }
+function corpsStats(deb) {
+  const A = corps(), but = store.get('but-poids', 0), def = [
+    ['poids', '🪶', 'Poids', 'var(--c-in)', 1, 'aire', 'Pèse-toi le matin à jeun, 1 à 3 fois par semaine, et regarde la tendance : le poids varie de 1 à 2 kg d\'un jour à l\'autre avec l\'eau, le sel et la créatine. Une perte de 0,3 à 0,5 kg par semaine suffit et protège tes séances.'],
+    ['taille', '📐', 'Tour de taille', 'var(--c-te)', 0, 'ligne', 'Mesure au niveau du nombril, le matin, sans serrer. Une fois toutes les deux semaines suffit. Il peut baisser même quand le poids ne bouge pas.'],
+    ['sommeil_h', '😴', 'Sommeil', 'var(--c-vi)', 1, 'bar', 'Vise 7 à 9 heures. C\'est ta première source de récupération.'],
+    ['vfc', '💓', 'VFC', 'var(--c-ro)', 0, 'aire', 'Compare-toi seulement à ta propre base. Une VFC basse plusieurs jours de suite est un signe de fatigue ou de maladie : allège.'],
+    ['fc_repos', '🫀', 'FC de repos', 'var(--red)', 0, 'ligne', 'Elle baisse avec l\'entraînement. Si elle monte de 5 bpm ou plus par rapport à d\'habitude, repose-toi.']];
+  return def.map(([k, ic, nom, col, dec, type, info], i) => {
+    const L = A.filter((r) => r.date >= deb && Number.isFinite(r[k])), tous = A.filter((r) => Number.isFinite(r[k])), d = tous[tous.length - 1], u = CHAMPS.find((c) => c[0] === k)[2], D = L.map((r) => ({ d: r.date, v: r[k], n: jm(r.date) + (k === 'poids' && r.poids_moy ? ' · moyenne de la semaine' : k === 'vfc' && r.vfc_7j ? ' · 7 jours : ' + r.vfc_7j : '') }));
+    let sous = d ? 'le ' + jm(d.date) : 'pas encore de mesure'; if (k === 'poids' && d && but) sous = d.poids > but ? 'encore ' + nf(d.poids - but, 1) + ' kg jusqu\'à ' + nf(but, 0) : 'objectif atteint ✓';
+    return { g: 'Corps', id: k, ic, nom, col, v: d ? nf(d[k], dec) : '—', u: d ? u : '', sous, mini: [type, D],
+      G: () => graph({ nom, type, col, data: D, mm: k === 'poids' && D.length > 2 ? 4 : 0, mmNom: 'tendance (4 mesures)', ref: k === 'poids' && but ? [but, 'objectif : ' + nf(but, 0) + ' kg'] : null, fmt: (v) => nf(v, dec), axe: (v) => nf(v, 0), u: ' ' + u, vide: tous.length ? 'Pas de mesure sur cette période.' : 'Ajoute ta première mesure avec le bouton ci-dessous.', info: '' }), info,
+      act: () => { const w = el('div', 'stack'), a = el('button', 'act2 p', '＋ Ajouter une mesure'); a.onclick = () => ouvrirMesure(); w.append(a);
+        if (k === 'poids') { const f = el('form', 'card stack'), l = el('label', 'lig', 'Mon objectif (kg)'), i = el('input', 'field'), ok = el('button', 'act2', 'Enregistrer l\'objectif'); i.inputMode = 'decimal'; i.value = but ? String(but).replace('.', ',') : ''; l.append(i); f.append(l, ok);
+          f.onsubmit = (e) => { e.preventDefault(); const t = i.value.trim().replace(',', '.'), v = Number(t); if (t && !(v >= 58 && v <= 200)) { toast('Choisis un objectif d\'au moins 58 kg'); return; } store.set('but-poids', v || 0); stats(); toast(t ? 'Objectif enregistré ✓' : 'Objectif retiré'); }; w.append(f); }
+        const loc = store.get('corps', {}), mine = Object.keys(loc).filter((x) => loc[x][k] != null).sort().reverse().slice(0, 8);
+        if (mine.length) { const c = el('div', 'card'); c.append(el('b', null, 'Mes saisies')); mine.forEach((x) => { const l = el('div', 'meal'), q = el('button', null, '✕'); q.setAttribute('aria-label', 'Supprimer la mesure du ' + jm(x)); q.onclick = () => { const o = store.get('corps', {}); delete o[x][k]; if (!Object.keys(o[x]).length) delete o[x]; store.set('corps', o); stats(); }; l.append(el('span', null, jm(x)), el('b', 'num', nf(loc[x][k], dec) + ' ' + u), q); c.append(l); }); w.append(c); }
+        return w; } };
+  });
+}
+function ouvrirMesure() { $('ms-form').reset(); $('ms-date').value = T; $('ms-date').max = T; $('mesure').showModal(); }
+$('ms-x').onclick = () => $('mesure').close();
+$('ms-form').onsubmit = (e) => {
+  e.preventDefault(); const d = $('ms-date').value, r = {}; if (!/^\d{4}-\d\d-\d\d$/.test(d) || d > T) { toast('Choisis une date valide'); return; }
+  for (const [k, nom, u, a, b] of CHAMPS) { const t = $('ms-' + k).value.trim().replace(',', '.').replace(/^(\d+)\s*h\s*(\d{1,2})$/i, (_, h, m) => String(+h + m / 60)); if (!t) continue; const x = Number(t); if (!(x >= a && x <= b)) { toast(nom + ' : mets une valeur entre ' + a + ' et ' + b + ' ' + u); return; } r[k] = Math.round(x * 100) / 100; }
+  if (!Object.keys(r).length) { toast('Remplis au moins une mesure'); return; }
+  const o = store.get('corps', {}); o[d] = { ...(o[d] || {}), ...r }; store.set('corps', o); $('mesure').close(); render(); toast('Mesure ajoutée ✓');
+};
+
 // ===== Nutrition =====
+// Les photos restent sur le téléphone (IndexedDB), réduites à 1000 px
+const MOMENTS = ['Petit-déj', 'Déjeuner', 'Goûter', 'Dîner', 'Collation'];
+const bdd = (mode, f) => new Promise((ok, ko) => { const o = indexedDB.open('objectif-s-plus', 1); o.onupgradeneeded = () => o.result.createObjectStore('photos'); o.onerror = () => ko(o.error); o.onsuccess = () => { const t = o.result.transaction('photos', mode), q = f(t.objectStore('photos')); t.oncomplete = () => { ok(q.result); o.result.close(); }; t.onerror = t.onabort = () => { ko(t.error); o.result.close(); }; }; });
+const URLS = {};
+async function photoUrl(id) { if (!URLS[id]) { const b = await bdd('readonly', (s) => s.get(id)); if (!b) return null; URLS[id] = URL.createObjectURL(new Blob([b], { type: 'image/jpeg' })); } return URLS[id]; }
+async function reduire(f) {
+  const u = URL.createObjectURL(f), i = new Image(); try { await new Promise((ok, ko) => { i.onload = ok; i.onerror = ko; i.src = u; }); const k = Math.min(1, 1000 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); const b = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', .82)); if (!b) throw 0; return b; } finally { URL.revokeObjectURL(u); }
+}
+let PH = null, EDIT = null; // photo en cours, repas en cours de modification
+async function choisirPhoto(e) {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { PH = { b: await reduire(f), m: MOMENTS[((h) => h < 11 ? 0 : h < 15 ? 1 : h < 18 ? 2 : 3)(new Date().getHours())] }; } catch (x) { toast('Cette photo n\'a pas pu être lue'); return; }
+  $('ph-img').src = URL.createObjectURL(PH.b); $('ph-note').value = ''; drawMoments(); $('photo').showModal();
+}
+function drawMoments() { const g = $('ph-moments'); g.replaceChildren(); MOMENTS.forEach((m) => { const b = el('button', PH.m === m ? 'on' : '', m); b.type = 'button'; b.setAttribute('aria-pressed', PH.m === m); b.onclick = () => { PH.m = m; drawMoments(); }; g.append(b); }); }
+async function garderPhoto() {
+  const id = 'p' + Date.now(), a = await PH.b.arrayBuffer(), r = { nom: PH.m, detail: $('ph-note').value.trim(), photo: id, kcal: null };
+  try { await bdd('readwrite', (s) => s.put(a, id)); } catch (e) { toast('La photo n\'a pas pu être enregistrée'); return null; }
+  store.set('repas-' + JNUT, store.get('repas-' + JNUT, []).concat(r)); $('photo').close(); nutrition(); return r;
+}
+async function partager(r, b, d) { // appelée directement par un toucher : Safari l'exige pour ouvrir le partage
+  const f = new File([b], 'repas-' + d + '.jpg', { type: 'image/jpeg' }), t = r.nom + ' (' + jm(d) + ')' + (r.detail ? ' : ' + r.detail : '') + '. Estime les calories et les protéines, et ajoute-le à mon appli.';
+  if (!navigator.canShare?.({ files: [f] })) { toast('Le partage n\'est pas possible sur cet appareil'); return; }
+  try { await navigator.share({ files: [f], text: t }); } catch (e) { if (e.name !== 'AbortError') toast('Le partage n\'a pas marché'); }
+}
+$('ph-prendre').onchange = $('ph-choisir').onchange = choisirPhoto;
+$('ph-x').onclick = () => $('photo').close();
+$('ph-garder').onclick = async () => { if (await garderPhoto()) toast('Photo ajoutée, à estimer'); };
+$('ph-envoyer').onclick = () => { const p = PH, r = { nom: p.m, detail: $('ph-note').value.trim() }; partager(r, p.b, JNUT); garderPhoto(); };
 function nutrition() {
   if (!JNUT || JNUT > T) JNUT = T;
   const d = JNUT, O = NUT.objectifs || {}, j = (NUT.journal || []).find((x) => x.date === d), loc = store.get('repas-' + d, []);
   const course = runsOn(d).length > 0 || (d >= T && plan(d)?.type === 'course'), but = course ? O.kcal_course : O.kcal;
-  const tous = (j?.repas || []).concat(loc), som = (k) => tous.reduce((s, r) => s + (+r[k] || 0), 0);
+  const vus = {}; loc.forEach((r) => { if (r.photo && r.kcal == null && j?.repas.some((q) => q.nom === r.nom)) vus[r.nom] = r.photo; }); // photo déjà estimée par Claude
+  const tous = (j?.repas || []).map((r) => vus[r.nom] ? { ...r, photo: vus[r.nom] } : r).concat(loc), som = (k) => tous.reduce((s, r) => s + (+r[k] || 0), 0);
   $('n-titre').textContent = d === T ? 'Aujourd\'hui' : d === add(T, -1) ? 'Hier' : jm(d);
   $('n-next').disabled = d >= T; $('n-prev').disabled = d <= (S[0]?.date || T);
-  $('n-prev').onclick = () => { JNUT = add(d, -1); nutrition(); }; $('n-next').onclick = () => { JNUT = add(d, 1); nutrition(); };
+  $('n-prev').onclick = () => { EDIT = null; JNUT = add(d, -1); nutrition(); }; $('n-next').onclick = () => { EDIT = null; JNUT = add(d, 1); nutrition(); };
   $('n-type').textContent = (course ? '🏃 Jour de course' : 'Jour sans course') + ' · objectif ' + nf(but, 0) + ' kcal' + (j && !j.complet ? ' · suivi incomplet' : '');
   const m = $('n-macros'); m.replaceChildren();
   [['Calories', 'kcal', but, ' kcal'], ['Protéines', 'p', O.p, ' g'], ['Glucides', 'g', O.g, ' g'], ['Lipides', 'l', O.l, ' g'], ['Fibres', 'fib', O.fib, ' g']].forEach(([l, k, b, u]) => {
@@ -806,17 +986,20 @@ function nutrition() {
     i.style.width = Math.min(100, v / b * 100) + '%'; i.style.background = 'var(--teal)'; w.append(i); x.append(h, w); m.append(x);
   });
   if (d === T && tous.length) { const rk = but - som('kcal'), rp = O.p - som('p'); m.append(el('p', 'muted', rk > 0 ? 'Il te reste environ ' + nf(rk, 0) + ' kcal' + (rp > 0 ? ' et ' + nf(rp, 0) + ' g de protéines' : ', et tes protéines sont bonnes ✓') + '.' : 'Objectif du jour atteint.')); }
-  if (tous.some((r) => r.g == null || r.l == null || r.fib == null)) m.append(el('p', 'muted', 'Certains repas n\'ont pas toutes leurs valeurs : les totaux peuvent être sous-estimés.'));
+  if (tous.some((r) => r.kcal != null && (r.g == null || r.l == null || r.fib == null))) m.append(el('p', 'muted', 'Certains repas n\'ont pas toutes leurs valeurs : les totaux peuvent être sous-estimés.'));
   const n = store.get('eau-' + d, 0); m.append(el('p', 'muted', '💧 Eau : ' + nf(n * .25, 2).replace(/,?0+$/, '') + ' / 2,5 L' + (d === T ? ' (à noter dans Aujourd\'hui)' : '')));
   const b = $('n-repas'); b.replaceChildren();
   if (!tous.length) b.append(el('div', 'muted', 'Aucun repas noté ce jour-là.'));
   tous.forEach((r, i) => {
-    const l = el('div', 'meal'), a = el('div'), nl = i - (j?.repas.length || 0); a.append(el('b', null, (nl < 0 ? '📷 ' : '') + r.nom)); if (r.detail) a.append(el('div', 'muted', r.detail)); a.append(el('div', 'muted', nf(r.p || 0, 0) + ' g de protéines')); l.append(a, el('b', 'num', nf(r.kcal, 0) + ' kcal'));
-    if (nl >= 0) { const x = el('button', null, '✕'); x.setAttribute('aria-label', 'Supprimer ' + r.nom); x.onclick = () => { store.set('repas-' + d, loc.filter((_, q) => q !== nl)); nutrition(); }; l.append(x); }
+    const nl = i - (j?.repas.length || 0); if (nl >= 0 && r.photo && vus[r.nom] === r.photo) return;
+    const l = el('div', 'meal'), a = el('div'), att = r.kcal == null; if (r.photo) { const im = el('img', 'vig'); im.alt = 'Photo : ' + r.nom; photoUrl(r.photo).then((u) => { if (u) im.src = u; else im.remove(); }).catch(() => im.remove()); im.onclick = () => { if (im.src) { $('gp-img').src = im.src; $('grande').showModal(); } }; l.classList.add('ph'); l.append(im); }
+    a.append(el('b', null, (nl < 0 && !r.photo ? '📷 ' : '') + r.nom)); if (r.detail) a.append(el('div', 'muted', r.detail)); a.append(el('div', 'muted', att ? '⏳ À estimer' : nf(r.kcal, 0) + ' kcal · ' + nf(r.p || 0, 0) + ' g de protéines')); l.append(a);
+    if (nl >= 0) { const x = el('button', null, '✕'); x.setAttribute('aria-label', 'Supprimer ' + r.nom); x.onclick = () => { if (r.photo) bdd('readwrite', (q) => q.delete(r.photo)).catch(() => {}); EDIT = null; store.set('repas-' + d, loc.filter((_, q) => q !== nl)); nutrition(); }; l.append(x); }
+    if (att) { const w = el('div', 'grid2 pact'), e1 = el('button', 'act2 p', 'Envoyer à Claude'), e2 = el('button', 'act2', 'Saisir moi-même'); let bl = null; bdd('readonly', (q) => q.get(r.photo)).then((q) => bl = q).catch(() => {}); e1.onclick = () => bl ? partager(r, bl, d) : toast('Photo introuvable'); e2.onclick = () => { EDIT = nl; $('nf-nom').value = r.nom; $('nf-kcal').focus(); $('n-form').scrollIntoView({ block: 'center' }); }; w.append(e1, e2); l.append(w); }
     b.append(l);
   });
-  const ajout = (r) => { store.set('repas-' + d, loc.concat(r)); nutrition(); toast(r.nom + ' ajouté'); };
-  const q = $('n-rapides'); q.replaceChildren(); (O.rapides || []).forEach((r) => { const c = el('button', 'filter', '+ ' + r.nom); c.type = 'button'; c.onclick = () => ajout({ ...r }); q.append(c); });
+  const ajout = (r) => { store.set('repas-' + d, EDIT != null && loc[EDIT] ? loc.map((q, i) => i === EDIT ? { ...q, ...r } : q) : loc.concat(r)); EDIT = null; nutrition(); toast(r.nom + ' ajouté'); };
+  const q = $('n-rapides'); q.replaceChildren(); (O.rapides || []).forEach((r) => { const c = el('button', 'filter', '+ ' + r.nom); c.type = 'button'; c.onclick = () => { EDIT = null; ajout({ ...r }); }; q.append(c); });
   $('n-form').onsubmit = (e) => {
     e.preventDefault(); const v = (id) => { const t = $(id).value.trim().replace(',', '.'); if (!t) return null; const x = Number(t); return x >= 0 && x < 10000 ? x : NaN; }, r = { nom: $('nf-nom').value.trim() || 'Repas', kcal: v('nf-kcal'), p: v('nf-p'), g: v('nf-g'), l: v('nf-l'), fib: null };
     if (r.kcal == null || [r.kcal, r.p, r.g, r.l].some((x) => Number.isNaN(x))) { toast('Mets au moins les calories, en chiffres'); return; }
@@ -825,7 +1008,7 @@ function nutrition() {
 }
 
 // ===== Sauvegarde =====
-const CLES = /^(coches|ressenti|serie-max|eau-\d{4}-\d\d-\d\d|repas-\d{4}-\d\d-\d\d)$/;
+const CLES = /^(coches|ressenti|corps|but-poids|serie-max|eau-\d{4}-\d\d-\d\d|repas-\d{4}-\d\d-\d\d)$/;
 function sauvegarde() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('os+') && CLES.test(k.slice(3))) o[k.slice(3)] = store.get(k.slice(3), null); } return JSON.stringify({ appli: 'objectif-s-plus', v: 1, date: T, donnees: o }); }
 function restaurer(t) {
   let o; try { o = JSON.parse(t.trim()); } catch (e) { toast('Ce texte n\'est pas une sauvegarde valide'); return; }
@@ -833,8 +1016,8 @@ function restaurer(t) {
   const obj = (x) => x && typeof x === 'object' && !Array.isArray(x), jour = (x) => Object.fromEntries(Object.entries(x).filter(([k]) => /^\d{4}-\d\d-\d\d$/.test(k)));
   Object.entries(o.donnees).forEach(([k, v]) => {
     if (!CLES.test(k)) return;
-    if (k === 'coches' || k === 'ressenti') { if (obj(v)) store.set(k, { ...jour(v), ...store.get(k, {}) }); }
-    else if (k.startsWith('repas-')) { if (Array.isArray(v) && !store.get(k, []).length) store.set(k, v.filter((r) => obj(r) && typeof r.nom === 'string' && Number.isFinite(r.kcal))); }
+    if (k === 'coches' || k === 'ressenti' || k === 'corps') { if (obj(v)) store.set(k, { ...jour(v), ...store.get(k, {}) }); }
+    else if (k.startsWith('repas-')) { if (Array.isArray(v) && !store.get(k, []).length) store.set(k, v.filter((r) => obj(r) && typeof r.nom === 'string' && (r.kcal === null || Number.isFinite(r.kcal)))); }
     else if (Number.isFinite(v)) store.set(k, Math.max(v, store.get(k, 0)));
   });
   $('sv-texte').value = ''; render(); toast('Sauvegarde restaurée ✓');
@@ -854,9 +1037,11 @@ $('sv-fichier').onclick = async () => {
 $('sv-restaurer').onclick = () => restaurer($('sv-texte').value);
 $('sv-choix').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) restaurer(await f.text()); };
 $('rs-copier').onclick = async () => {
-  const a = ressentis(), L = Object.keys(a).filter((d) => d > add(T, -7) && d <= T).sort();
-  if (!L.length) { toast('Aucun ressenti noté ces 7 derniers jours'); return; }
-  toast(await copier('Mes ressentis des 7 derniers jours :\n' + L.map((d) => '- ' + jm(d) + ' (' + (plan(d)?.titre || 'course') + ') : ' + resTexte(a[d])).join('\n')) ? 'Copié. Colle-le dans la conversation' : 'La copie n\'a pas marché');
+  const a = ressentis(), co = store.get('corps', {}), ok = (d) => d > add(T, -7) && d <= T, L = Object.keys(a).filter(ok).sort(), M = Object.keys(co).filter(ok).sort(), t = [];
+  if (L.length) t.push('Mes ressentis des 7 derniers jours :', ...L.map((d) => '- ' + jm(d) + ' (' + (plan(d)?.titre || 'course') + ') : ' + resTexte(a[d])));
+  if (M.length) t.push('Mes mesures :', ...M.map((d) => '- ' + jm(d) + ' : ' + CHAMPS.filter((c) => co[d][c[0]] != null).map((c) => c[1].toLowerCase() + ' ' + String(co[d][c[0]]).replace('.', ',') + ' ' + c[2]).join(', ')));
+  if (!t.length) { toast('Rien de noté ces 7 derniers jours'); return; }
+  toast(await copier(t.join('\n')) ? 'Copié. Colle-le dans la conversation' : 'La copie n\'a pas marché');
 };
 
 // ===== Calendrier du mois =====
@@ -1054,7 +1239,7 @@ async function load(saisi) {
   const d = await ouvrir(o, code);
   if (!d) { verrou(true, saisi ? 'Ce code ne marche pas. Vérifie-le et réessaie.' : 'Le code a changé. Entre le nouveau.'); return; }
   store.set('code', code);
-  S = d.seances.sort((a, b) => a.date.localeCompare(b.date)); P = d.programme; EVENEMENTS = d.objectifs; PRENOM = d.prenom; NUT = d.nutrition || NUT; ACT = d.activites || [];
+  S = d.seances.sort((a, b) => a.date.localeCompare(b.date)); P = d.programme; EVENEMENTS = d.objectifs; PRENOM = d.prenom; NUT = d.nutrition || NUT; ACT = d.activites || []; CORPS = d.corps || {};
   render(); verrou(false);
 }
 $('lock-form').onsubmit = async (e) => {
