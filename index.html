@@ -107,6 +107,28 @@
   .day.today { border: 2px solid var(--fg); }
   .day.sel { background: var(--fg); color: var(--bg); }
   .day.sel .j { color: var(--bg); opacity: .7; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--soft); }
+  .seg button { border: 0; background: none; border-radius: 11px; padding: 9px; font-weight: 600; font-size: 15px; color: var(--muted); }
+  .seg button.on { background: var(--fg); color: var(--bg); }
+  .mhead { display: flex; align-items: center; justify-content: space-between; }
+  .mhead b { font-size: 17px; }
+  .mhead b::first-letter { text-transform: uppercase; }
+  .mhead button { border: 0; background: var(--soft); width: 44px; height: 44px; border-radius: 50%; font-size: 20px; line-height: 1; }
+  .mhead button:disabled { opacity: .3; }
+  .mgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+  .mgrid .h { text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 2px; }
+  .mday { border: 2px solid transparent; border-radius: 12px; background: var(--soft); min-width: 0; height: 58px; padding: 4px 0 3px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .mday .n { font-size: 12px; font-weight: 700; line-height: 1; }
+  .mday .e { font-size: 16px; line-height: 1; opacity: .4; filter: grayscale(1); }
+  .mday .x { font-size: 10px; font-weight: 700; line-height: 1; min-height: 10px; font-variant-numeric: tabular-nums; }
+  .mday.vide { background: none; }
+  .mday.f { color: #fff; }
+  .mday.f .e { opacity: 1; filter: none; }
+  .mday.f.course { background: #2f6fde; } .mday.f.renfo { background: #a94b92; } .mday.f.cardio { background: #c25a22; }
+  .mday.today { border-color: var(--fg); }
+  .mday.sel { outline: 3px solid var(--fg); outline-offset: 1px; }
+  .mleg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .mleg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
   .wbar { height: 10px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 10px; }
   .wbar > div { height: 100%; border-radius: 99px; background: var(--green); transition: width .4s; }
   .check { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 14px; font-weight: 600; }
@@ -253,7 +275,14 @@
   </section>
 
   <section class="page" id="p-semaine" hidden>
-    <div class="card">
+    <div class="seg" id="seg"><button data-v="semaine" class="on" aria-pressed="true">Semaine</button><button data-v="mois" aria-pressed="false">Mois</button></div>
+    <div class="card" id="v-mois" hidden>
+      <div class="mhead"><button id="m-prev" aria-label="Mois précédent">‹</button><b id="m-titre"></b><button id="m-next" aria-label="Mois suivant">›</button></div>
+      <div class="muted" id="m-bilan" style="text-align:center"></div>
+      <div class="mgrid" id="m-grille"></div>
+      <div class="mleg"><span><i style="background:#2f6fde"></i>Course</span><span><i style="background:#a94b92"></i>Renfo</span><span><i style="background:#c25a22"></i>Cardio</span><span><i style="background:var(--soft)"></i>Prévu ou pas coché</span></div>
+    </div>
+    <div class="card" id="v-semaine">
       <div style="display:flex;justify-content:space-between;align-items:baseline">
         <b style="font-size:17px">Ma semaine</b>
         <span class="muted" id="sem-txt"></span>
@@ -329,7 +358,7 @@ const store = {
 };
 const setV = (id, big, small) => { const e = $(id); e.replaceChildren(String(big)); if (small) e.append(el('small', null, small)); };
 
-let S = [], P = [], T = iso(new Date()), JOUR = null, FILTRE = 'toutes';
+let S = [], P = [], T = iso(new Date()), JOUR = null, FILTRE = 'toutes', VUE = 'semaine', MOISVU = null;
 const plan = (d) => P.find((r) => r.date === d);
 const runsOn = (d) => S.filter((r) => r.date === d);
 const coches = () => store.get('coches', {});
@@ -351,7 +380,8 @@ function heroCard(box, r, date, actions) {
   box.replaceChildren();
   box.className = 'hero ' + (r ? r.type : '');
   box.append(el('div', 'k', (date === T ? "Aujourd'hui · " : '') + parse(date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })));
-  if (!r) { box.append(el('div', 'e', '🗓️'), el('div', 't', "Rien de prévu pour l'instant")); return; }
+  if (!r && runsOn(date).length) { r = { type: 'course', emoji: '🏃', titre: 'Course' }; box.className = 'hero course'; }
+  if (!r) { box.append(el('div', 'e', '🗓️'), el('div', 't', date < T ? 'Rien d\'enregistré ce jour-là' : "Rien de prévu pour l'instant")); return; }
   box.append(el('div', 'e', r.emoji || '•'), el('div', 't', r.titre));
   const ph = String(r.detail || '').split(/\.\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
   if (r.type === 'renfo' && ph.length) { const c = el('div', 'chips'); exercices(r).forEach((x) => c.append(el('span', 'chip', x))); box.append(c); ph.shift(); }
@@ -453,6 +483,32 @@ function carte(r) {
   return det;
 }
 
+// ===== Calendrier du mois =====
+function calendrier() {
+  const dates = S.map((r) => r.date).concat(P.map((r) => r.date), T).map((d) => d.slice(0, 7)).sort(), min = dates[0], max = dates[dates.length - 1];
+  if (!MOISVU) MOISVU = T.slice(0, 7);
+  const d1 = MOISVU + '-01', a = parse(d1), nb = new Date(a.getFullYear(), a.getMonth() + 1, 0).getDate();
+  const va = (n) => { const d = new Date(a.getFullYear(), a.getMonth() + n, 1); MOISVU = iso(d).slice(0, 7); JOUR = MOISVU === T.slice(0, 7) ? T : iso(d); render(); };
+  $('m-titre').textContent = a.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  $('m-prev').disabled = MOISVU <= min; $('m-next').disabled = MOISVU >= max;
+  $('m-prev').onclick = () => va(-1); $('m-next').onclick = () => va(1);
+  const g = $('m-grille'); g.replaceChildren(); ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((x) => g.append(el('div', 'h', x)));
+  for (let i = 0; i < (a.getDay() + 6) % 7; i++) g.append(el('div'));
+  const EMO = { course: '🏃', renfo: '💪', cardio: '🚶' }; let km = 0, sorties = 0, autres = 0;
+  for (let i = 0; i < nb; i++) {
+    const d = add(d1, i), r = plan(d), runs = runsOn(d), k = runs.reduce((s, x) => s + x.distance_km, 0), coche = !!coches()[d] && !runs.length && r && r.type !== 'repos';
+    const type = runs.length ? 'course' : coche ? r.type : '';
+    km += k; sorties += runs.length; if (coche) autres++;
+    const b = el('button', 'mday' + (type ? ' f ' + type : '') + (!type && !r ? ' vide' : '') + (d === T ? ' today' : '') + (d === JOUR ? ' sel' : ''));
+    b.append(el('span', 'n', String(i + 1)), el('span', 'e', type ? EMO[type] || '✓' : r ? r.emoji : ''), el('span', 'x', runs.length ? nf(k, 1) : coche ? '✓' : ''));
+    b.setAttribute('aria-label', (i + 1) + ' : ' + (runs.length ? 'course faite, ' + nf(k, 2) + ' km' : coche ? r.titre + ', faite' : r ? r.titre : 'rien'));
+    b.onclick = () => { JOUR = d; render(); };
+    g.append(b);
+  }
+  $('m-bilan').textContent = sorties + (sorties > 1 ? ' sorties' : ' sortie') + ' · ' + nf(km, 1) + ' km' + (autres ? ' · ' + autres + (autres > 1 ? ' séances cochées' : ' séance cochée') : '');
+}
+document.querySelectorAll('#seg button').forEach((b) => b.onclick = () => { VUE = b.dataset.v; MOISVU = null; JOUR = T; render(); });
+
 // ===== Rendu =====
 function render() {
   T = iso(new Date());
@@ -482,7 +538,10 @@ function render() {
   setV('t-z2', z2, '/ ' + fc.length);
   $('derniere').replaceChildren(); if (S.length) $('derniere').append(carte(S[S.length - 1]));
 
-  if (!JOUR || JOUR < lun || JOUR > jours[6]) JOUR = T;
+  if (!JOUR || (VUE === 'semaine' && (JOUR < lun || JOUR > jours[6]))) JOUR = T;
+  document.querySelectorAll('#seg button').forEach((b) => { b.classList.toggle('on', b.dataset.v === VUE); b.setAttribute('aria-pressed', b.dataset.v === VUE); });
+  $('v-semaine').hidden = VUE !== 'semaine'; $('v-mois').hidden = VUE !== 'mois';
+  calendrier();
   $('sem-txt').textContent = faits.length + ' / ' + prevus.length + ' séances';
   $('sem-bar').style.width = (prevus.length ? faits.length / prevus.length * 100 : 0) + '%';
   const wk = $('jours'); wk.replaceChildren();
