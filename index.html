@@ -311,6 +311,14 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
   .infos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; font-size: 14px; } .infos span { display: block; color: var(--muted); font-size: 12px; } .infos b { font-size: 15px; }
   .etapes { margin: 0; padding-left: 20px; line-height: 1.5; font-size: 15px; } .etapes li { margin: 6px 0; } .etapes li::marker { color: var(--acc); font-weight: 700; }
   .exo { border: 0; border-top: 1px solid var(--line); background: none; padding: 12px 0; width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 15px; } .exo:first-of-type { border-top: 0; } .exo .muted { grid-column: 1 / -1; } .exo .num { font-size: 14px; white-space: nowrap; }
+  #countdown { cursor: pointer; } .cd-go { margin-top: 12px; } .cd-more > div { gap: 12px; } .cd-more .num { white-space: nowrap; }
+  .oev { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; text-align: left; width: 100%; font-size: 15px; } .oev.on { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); } .oev .ic { font-size: 24px; } .oev .num { font-size: 13px; white-space: nowrap; }
+  .oflou { border-radius: 14px; padding: 11px 13px; margin-top: 10px; background: color-mix(in srgb, var(--acc) 12%, var(--panel)); font-size: 15px; }
+  .oday { --k: var(--gray); border: 2px solid transparent; border-radius: 12px; background: color-mix(in srgb, var(--k) 38%, var(--panel)); min-width: 0; height: 50px; padding: 4px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .oday .n { font-size: 12px; font-weight: 700; line-height: 1; } .oday .e { font-size: 17px; line-height: 1.1; }
+  .oday.pv { background: color-mix(in srgb, var(--k) 12%, var(--panel)); border: 1.5px dashed color-mix(in srgb, var(--k) 55%, var(--panel)); }
+  .oday.ev { background: linear-gradient(135deg, #a3253c, #c2410c); color: #fff; } .oday.vide { background: none; opacity: .4; cursor: default; } .oday.off { opacity: .22; } .oday.today { border: 2px solid var(--fg); } .oday.sel { outline: 3px solid var(--fg); outline-offset: 1px; }
+  .ot { font-family: var(--round); font-size: 20px; }
 </style>
 </head>
 <body>
@@ -369,6 +377,24 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
     <div id="derniere"></div>
   </section>
 
+  <section class="page" id="p-objectifs" hidden>
+    <button class="ret" id="ob-ret">‹ Aujourd'hui</button>
+    <div class="label">Mes échéances</div>
+    <div class="col" id="ob-liste" style="gap:8px"></div>
+    <div class="label" id="ob-cal" style="scroll-margin-top:60px">Calendrier à venir</div>
+    <div class="filters" id="ob-types"></div>
+    <div class="card">
+      <div class="mhead"><button id="ob-prev" aria-label="Mois précédent">‹</button><b id="ob-titre"></b><button id="ob-next" aria-label="Mois suivant">›</button></div>
+      <div id="ob-mois"></div>
+      <div class="mgrid" id="ob-grille"></div>
+      <div class="mleg" id="ob-leg"><span><i style="background:var(--gray)"></i>Dans ton programme</span><span><i style="border:1.5px dashed var(--muted)"></i>Prévision</span><span><i style="background:#a3253c"></i>Échéance</span></div>
+      <div class="muted" id="ob-rien" style="text-align:center;margin-top:10px">Le détail des séances de ce mois viendra plus tard.</div>
+    </div>
+    <div class="col" id="ob-detail"></div>
+    <div class="label" id="ob-phl">Phase du plan</div>
+    <div class="col" id="ob-phase"></div>
+  </section>
+
   <section class="page" id="p-semaine" hidden>
     <div class="seg" id="seg"><button data-v="semaine" class="on" aria-pressed="true">Semaine</button><button data-v="mois" aria-pressed="false">Mois</button></div>
     <div class="card" id="v-mois" hidden>
@@ -377,6 +403,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
       <div class="mgrid" id="m-grille"></div>
       <div class="mleg"><span><i style="background:#2f6fde"></i>Course</span><span><i style="background:#a94b92"></i>Renfo</span><span><i style="background:#c25a22"></i>Cardio</span><span><i style="background:var(--soft)"></i>Prévu ou pas coché</span></div>
     </div>
+    <button class="act2" id="v-avenir">🎯 Voir les mois à venir et mes échéances</button>
     <div class="card" id="v-semaine">
       <div style="display:flex;justify-content:space-between;align-items:baseline">
         <b style="font-size:17px">Ma semaine</b>
@@ -560,10 +587,10 @@ const fait = (d) => runsOn(d).length > 0 || !!coches()[d];
 function show(p) {
   if (p === 'badges') { VSTATS = 'badges'; p = 'stats'; }
   if (!$('p-' + p)) p = 'aujourdhui';
-  document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
+  document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.p === (p === 'objectifs' ? 'aujourdhui' : p)));
   document.querySelectorAll('.page').forEach((s) => s.hidden = s.id !== 'p-' + p);
   try { history.replaceState(null, '', '#' + p); } catch (e) {}
-  if (S.length) { if (p === 'stats') stats(); if (p === 'nutrition') nutrition(); if (p === 'reglages') reglages(); if (p === 'seances') guide(); }
+  if (S.length) { if (p === 'stats') stats(); if (p === 'nutrition') nutrition(); if (p === 'reglages') reglages(); if (p === 'seances') guide(); if (p === 'objectifs') objectifs(); }
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll('.tab').forEach((b) => b.onclick = () => { GUI = null; show(b.dataset.p); });
@@ -641,13 +668,14 @@ function countdown() {
   if (!fut.length) { box.append(el('div', 'muted', 'Aucun objectif daté pour le moment.')); return; }
   const e = fut[0], top = el('div', 'cd'), big = el('div', 'big'), txt = el('div');
   big.append(el('b', null, String(j(e))), el('span', null, j(e) > 1 ? 'jours' : 'jour'));
-  txt.append(el('div', 'n', e.emoji + ' ' + e.nom), el('div', 'muted', parse(e.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + (e.note ? ' · ' + e.note : '')));
+  txt.append(el('div', 'n', e.emoji + ' ' + e.nom), el('div', 'muted', quand(e)));
   top.append(big, txt); box.append(top);
   if (fut.length > 1) {
     const m = el('div', 'cd-more');
-    fut.slice(1).forEach((x) => { const r = el('div'); r.append(el('span', null, x.emoji + ' ' + x.nom + (x.note ? ' (' + x.note + ')' : '')), el('b', 'num', 'J-' + j(x))); m.append(r); });
+    fut.slice(1, 4).forEach((x) => { const r = el('div'); r.append(el('span', null, x.emoji + ' ' + x.nom + (x.note ? ' (' + x.note + ')' : '')), el('b', 'num', dans(x))); m.append(r); });
     box.append(m);
   }
+  box.append(el('button', 'act2 cd-go', '🎯 Voir le calendrier à venir'));
 }
 
 // ===== Carte d'une sortie =====
@@ -1177,6 +1205,66 @@ function guideIcone(k, n) {
 }
 $('ic-x').onclick = () => $('icone').close();
 
+// ===== Page Objectifs : échéances et calendrier à venir =====
+let PREV = {}, OMOIS = null, OJOUR = null, OTYPE = '';
+const OCAT = [['longue', '🌲', 'Longue', 'var(--c-in)'], ['facile', '🏃', 'Footing', 'var(--blue)'], ['lignes', '⚡', 'Lignes droites', 'var(--c-cy)'], ['seuil', '🔥', 'Seuil', 'var(--green)'], ['fractionne', '🚀', 'Fractionné', 'var(--orange)'], ['dix', '🏁', 'Tests et courses', 'var(--red)'], ['renfo', '💪', 'Renfo', 'var(--renfo)'], ['cardio', '🚶', 'Cardio doux', 'var(--teal)'], ['repos', '😴', 'Repos', 'var(--gray)']];
+const ocat = (id) => OCAT.find((c) => c[0] === (/^renfo/.test(id) ? 'renfo' : id === 'testfc' ? 'dix' : id)) || OCAT[8];
+const evt = (d) => EVENEMENTS.find((e) => e.date === d && !e.flou);
+const phaseDe = (d) => (PREV.phases || []).find((p) => d >= p.debut && d <= p.fin);
+const ecart = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+function prevu(d) { // séance du jour : programme confirmé d'abord, prévision ensuite
+  const r = plan(d), e = evt(d); if (r) return { id: typeDe(r)?.id || (r.type === 'renfo' ? 'renfoa' : r.type === 'course' ? 'facile' : r.type), titre: r.titre, detail: r.detail, sur: true, e };
+  if (e) return { id: 'dix', titre: e.nom, detail: e.detail || '', e };
+  const f = PREV.jours?.[d]; if (f) return { id: f[0], titre: f[1], detail: '' };
+  const p = phaseDe(d), n = p?.semaines ? ecart(p.depuis || p.debut, d) : -1; if (n < 0) return null;
+  const x = p.semaines[Math.floor(n / 7) % p.semaines.length][n % 7]; return { id: x[0], titre: x[1], detail: '' };
+}
+const finPrev = () => (PREV.phases || []).filter((p) => p.semaines).map((p) => p.fin).sort().pop() || T;
+const quand = (e) => e.flou ? e.note : parse(e.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + (e.note ? ' · ' + e.note : '');
+const dans = (e) => { const j = ecart(T, e.date); return !e.flou ? 'J-' + j : j < 60 ? 'bientôt' : 'dans ~' + Math.round(j / 30.4) + ' mois'; };
+function objectifs() {
+  const fut = EVENEMENTS.filter((e) => e.date >= T), L = $('ob-liste'); L.replaceChildren();
+  if (!OMOIS) { OMOIS = add(T, 4).slice(0, 7); OJOUR = null; }
+  fut.forEach((e) => {
+    const b = el('button', 'oev' + (e.date.slice(0, 7) === OMOIS ? ' on' : '')), t = el('div'); t.append(el('b', null, e.nom), el('div', 'muted', quand(e)));
+    b.append(el('span', 'ic', e.emoji), t, el('span', 'num', dans(e))); b.onclick = () => { OMOIS = e.date.slice(0, 7); OJOUR = e.flou ? null : e.date; OTYPE = ''; objectifs(); $('ob-types').scrollLeft = 0; $('ob-cal').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; L.append(b);
+  });
+  if (!fut.length) L.append(el('div', 'muted', 'Aucun objectif daté pour le moment.'));
+  $('ob-types').replaceChildren(...[['', '', 'Tout'], ...OCAT].map(([k, i, n]) => { const b = el('button', 'filter' + (OTYPE === k ? ' on' : ''), (i ? i + ' ' : '') + n); b.dataset.t = k; b.setAttribute('aria-pressed', OTYPE === k); b.onclick = () => { OTYPE = k; OJOUR = null; const x = $('ob-types').scrollLeft; objectifs(); $('ob-types').scrollLeft = x; }; return b; }));
+  const a = parse(OMOIS + '-01'), nb = new Date(a.getFullYear(), a.getMonth() + 1, 0).getDate(), max = [T, finPrev(), ...fut.map((e) => e.date)].sort().pop().slice(0, 7);
+  const va = (n) => { OMOIS = iso(new Date(a.getFullYear(), a.getMonth() + n, 1)).slice(0, 7); OJOUR = null; objectifs(); };
+  $('ob-titre').textContent = a.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }); $('ob-prev').disabled = OMOIS <= T.slice(0, 7); $('ob-next').disabled = OMOIS >= max; $('ob-prev').onclick = () => va(-1); $('ob-next').onclick = () => va(1);
+  const mb = $('ob-mois'); mb.replaceChildren(); fut.filter((e) => e.flou && e.date.slice(0, 7) === OMOIS).forEach((e) => { const c = el('div', 'oflou'); c.append(el('b', null, e.emoji + ' ' + e.nom), el('div', 'muted', 'Vers cette période (' + e.note + '). ' + (e.detail || ''))); mb.append(c); });
+  const g = $('ob-grille'); g.replaceChildren(); ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((x) => g.append(el('div', 'h', x))); for (let i = 0; i < (a.getDay() + 6) % 7; i++) g.append(el('div'));
+  let vus = 0;
+  for (let i = 0; i < nb; i++) {
+    const d = add(OMOIS + '-01', i), q = d < T ? null : prevu(d), c = q && ocat(q.id), b = el('button', 'oday' + (q?.e ? ' ev' : '') + (q && !q.sur && !q.e ? ' pv' : '') + (d === T ? ' today' : '') + (d === OJOUR ? ' sel' : '') + (!q ? ' vide' : '') + (OTYPE && c?.[0] !== OTYPE && !(OTYPE === 'dix' && q?.e) ? ' off' : ''));
+    if (q) { vus++; b.style.setProperty('--k', c[3]); } b.dataset.d = d; b.disabled = !q;
+    b.append(el('span', 'n', String(i + 1)), el('span', 'e', q ? (q.e ? q.e.emoji : c[1]) : '')); b.setAttribute('aria-label', (i + 1) + ' : ' + (q ? (q.e ? q.e.nom : q.titre) + (q.sur ? '' : ', prévision') : 'rien'));
+    b.onclick = () => { OJOUR = OJOUR === d ? null : d; objectifs(); }; g.append(b);
+  }
+  $('ob-leg').hidden = !vus; $('ob-rien').hidden = vus > 0;
+  const x = $('ob-detail'); x.replaceChildren();
+  const ligne = (d) => { const q = prevu(d), b = el('button', 'exo'); b.append(el('b', null, ocat(q.id)[1] + ' ' + parse(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' })), el('span', 'num', d === T ? "aujourd'hui" : 'J-' + ecart(T, d)), el('span', 'muted', q.titre + (q.sur ? '' : ' (prévision)'))); b.onclick = () => { OMOIS = d.slice(0, 7); OJOUR = d; objectifs(); }; return b; };
+  if (OJOUR) {
+    const q = prevu(OJOUR), c = el('div', 'card stack'), f = GUIDE.find((y) => y.id === q.id);
+    c.append(el('div', 'muted', parse(OJOUR).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (OJOUR > T ? ' · J-' + ecart(T, OJOUR) : '')), el('b', 'ot', (q.e ? q.e.emoji : ocat(q.id)[1]) + ' ' + (q.e ? q.e.nom : q.titre)));
+    if (q.e && q.sur) c.append(el('div', null, q.titre)); if (q.e?.note) c.append(el('div', 'muted', q.e.note)); if (q.e?.detail && q.sur) c.append(el('div', null, q.e.detail)); if (q.detail) c.append(el('div', null, q.detail));
+    c.append(el('div', 'muted', q.sur ? '✓ Dans ton programme' : q.e ? '' : '🔮 Prévision : la séance exacte sera fixée dans ton programme de la semaine.'));
+    if (f && f.type !== 'repos' && (!q.e || /10 km/.test(q.e.nom))) { const b = el('button', 'act2', '📖 Comment faire ?'); b.onclick = () => { VSE = 'guide'; GUI = f.id; show('seances'); }; c.append(b); }
+    x.append(c);
+  } else if (OTYPE) {
+    const c = el('div', 'card'), F = finPrev(), R = []; for (let d = T; d <= F && R.length < 6; d = add(d, 1)) { const q = prevu(d); if (q && (ocat(q.id)[0] === OTYPE || (OTYPE === 'dix' && q.e))) R.push(d); }
+    c.append(...(R.length ? R.map(ligne) : [el('div', 'muted', 'Aucune date prévue pour l\'instant.')])); x.append(el('div', 'label', 'Prochaines dates'), c);
+  }
+  const ph = [...new Set([OMOIS + '-01', OMOIS + '-' + pad(nb)].map((d) => phaseDe(d < T ? T : d)).filter(Boolean))], pb = $('ob-phase'); pb.replaceChildren();
+  ph.forEach((p) => { const c = el('div', 'card stack'); c.append(el('b', null, p.nom), el('div', 'muted', 'Du ' + jm(p.debut) + ' ' + p.debut.slice(0, 4) + ' au ' + jm(p.fin) + ' ' + p.fin.slice(0, 4)), el('div', null, p.but)); pb.append(c); });
+  $('ob-phl').hidden = !ph.length;
+}
+$('ob-ret').onclick = () => show('aujourdhui');
+$('countdown').onclick = () => { OMOIS = null; OTYPE = ''; show('objectifs'); };
+$('v-avenir').onclick = () => { OMOIS = null; OTYPE = ''; show('objectifs'); };
+
 // ===== Calendrier du mois =====
 function calendrier() {
   const dates = S.map((r) => r.date).concat(P.map((r) => r.date), T).map((d) => d.slice(0, 7)).sort(), min = dates[0], max = dates[dates.length - 1];
@@ -1281,6 +1369,7 @@ function render() {
   if (!$('p-nutrition').hidden) nutrition();
   if (!$('p-reglages').hidden) reglages();
   if (!$('p-seances').hidden) guide();
+  if (!$('p-objectifs').hidden) objectifs();
   if (S.length) $('maj').textContent = 'Dernière sortie enregistrée le ' + parse(S[S.length - 1].date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 }
 document.querySelectorAll('.filter').forEach((b) => b.onclick = () => {
@@ -1373,7 +1462,7 @@ async function load(saisi) {
   const d = await ouvrir(o, code);
   if (!d) { verrou(true, saisi ? 'Ce code ne marche pas. Vérifie-le et réessaie.' : 'Le code a changé. Entre le nouveau.'); return; }
   store.set('code', code);
-  S = d.seances.sort((a, b) => a.date.localeCompare(b.date)); P = d.programme; EVENEMENTS = d.objectifs; PRENOM = d.prenom; NUT = d.nutrition || NUT; ACT = d.activites || []; GUIDE = d.guide || []; CORPS = d.corps || {};
+  S = d.seances.sort((a, b) => a.date.localeCompare(b.date)); P = d.programme; EVENEMENTS = d.objectifs.sort((a, b) => a.date.localeCompare(b.date)); PRENOM = d.prenom; NUT = d.nutrition || NUT; ACT = d.activites || []; GUIDE = d.guide || []; PREV = d.previsions || {}; CORPS = d.corps || {};
   render(); verrou(false);
 }
 $('lock-form').onsubmit = async (e) => {
