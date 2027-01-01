@@ -316,6 +316,11 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
   .oev { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; text-align: left; width: 100%; font-size: 15px; } .oev.on { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); } .oev .ic { font-size: 24px; } .oev .num { font-size: 13px; white-space: nowrap; }
   .oflou { border-radius: 14px; padding: 11px 13px; margin-top: 10px; background: color-mix(in srgb, var(--acc) 12%, var(--panel)); font-size: 15px; }
   .ot { font-family: var(--round); font-size: 20px; }
+  #matin:empty, #rappels:empty { display: none; } .opts.duo2 { grid-template-columns: 1fr 1fr; } #matin .q, .stack .q { font-size: 14px; font-weight: 600; }
+  .avis { border-color: color-mix(in srgb, var(--k) 55%, var(--line)); background: color-mix(in srgb, var(--k) 11%, var(--panel)); } .av { display: flex; align-items: center; gap: 10px; } .av b { flex: 1; font-family: var(--round); font-size: 21px; } .av .ai { font-size: 22px; } .av .act2 { width: auto; padding: 9px 13px; font-size: 13px; }
+  .rap { border-color: var(--acc); font-size: 15px; }
+  .sser { display: flex; flex-direction: column; gap: 10px; } .sser > div { display: grid; grid-template-columns: 110px 46px 66px 46px; align-items: center; gap: 8px; text-align: center; } .sser span { text-align: left; font-size: 15px; color: var(--fg); } .timer .sser button { width: 46px; height: 46px; border-radius: 14px; font-size: 22px; color: var(--fg); } .sser b { font-size: 21px; color: var(--fg); }
+  .chl .l { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 15px; } .coche { width: 26px; height: 26px; justify-self: end; accent-color: var(--acc); } select.field { appearance: auto; } .act2:disabled { opacity: .55; }
 </style>
 </head>
 <body>
@@ -339,7 +344,9 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
   </header>
 
   <section class="page" id="p-aujourdhui">
+    <div id="matin"></div>
     <article class="hero" id="hero"></article>
+    <div class="col" id="rappels"></div>
     <p class="tip" id="tip" hidden></p>
     <div class="card" id="res-auj" hidden></div>
 
@@ -481,7 +488,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
     </div>
     <div class="label">Sauvegarde</div>
     <div class="card stack">
-      <div class="muted">Tes coches, ressentis, mesures du corps, verres d'eau et repas ajoutés à la main sont gardés sur ce téléphone seulement. Une sauvegarde te permet de tout retrouver si tu changes de téléphone ou si tu supprimes l'appli.</div>
+      <div class="muted">Tes coches, ressentis, bilans du matin, suivi du renfo, chaussures, mesures du corps, verres d'eau et repas ajoutés à la main sont gardés sur ce téléphone seulement. Une sauvegarde te permet de tout retrouver si tu changes de téléphone ou si tu supprimes l'appli.</div>
       <div id="sv-etat" class="muted"></div>
       <button class="act2 p" id="sv-fichier">Enregistrer un fichier</button>
       <button class="act2" id="sv-copier">Copier la sauvegarde</button>
@@ -496,7 +503,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
     </div>
     <div class="label">Partager avec Claude</div>
     <div class="card stack">
-      <div class="muted">Claude ne voit pas ce que tu notes dans l'appli. Copie tes ressentis et tes mesures des 7 derniers jours et colle-les dans la conversation pour qu'il en tienne compte dans ton programme.</div>
+      <div class="muted">Claude ne voit pas ce que tu notes dans l'appli. Copie tes ressentis, bilans du matin, renfos et mesures des 7 derniers jours et colle-les dans la conversation pour qu'il en tienne compte dans ton programme.</div>
       <button class="act2" id="rs-copier">Copier pour Claude</button>
     </div>
   </section>
@@ -513,7 +520,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
 </nav>
 
 <dialog id="icone"><div style="display:flex;gap:14px;align-items:center"><img id="ic-img" alt="" style="width:64px;height:64px;border-radius:14px"><h3 id="ic-t" style="margin:0"></h3></div><div class="pas" id="ic-pas"></div><button class="act2" id="ic-x" style="margin-top:14px">Fermer</button></dialog>
-<dialog id="fiche"><h3 id="fi-t"></h3><div class="muted" id="fi-r"></div><div class="fiche-c" id="fi-c"></div><button class="act2" id="fi-x">Fermer</button></dialog>
+<dialog id="fiche"><h3 id="fi-t"></h3><div class="muted" id="fi-r"></div><div class="fiche-c" id="fi-c"></div><div id="fi-h" style="margin:10px 0"></div><button class="act2" id="fi-x">Fermer</button></dialog>
 <dialog id="mesure"><h3>Nouvelle mesure</h3><div class="muted">Remplis seulement ce que tu as.</div><form id="ms-form" class="stack" style="margin-top:12px">
   <label class="lig">Date<input class="field" id="ms-date" type="date"></label>
   <label class="lig">Poids (kg)<input class="field" id="ms-poids" inputmode="decimal" autocomplete="off"></label>
@@ -702,6 +709,7 @@ function carte(r) {
     if (D.km?.length) { body.append(el('b', null, 'Km par km'), kmParKm(D.km)); }
   }
   if (r.note) body.append(el('div', null, '📝 ' + r.note));
+  const cp = choixPaire(r); if (cp) body.append(cp);
   const rs = ressentis()[r.date]; if (rs) body.append(el('div', null, '💬 ' + resTexte(rs)));
   det.append(body);
   return det;
@@ -749,6 +757,7 @@ function kmParKm(km) {
 // ===== Ressenti après séance =====
 const JAMBES = ['Légères', 'Normales', 'Lourdes'], DOUL = ['Aucune', 'Petite gêne', 'Douleur'];
 const ressentis = () => store.get('ressenti', {});
+const NOMEX = (f) => ['Pont fessier une jambe', 'Pont fessier', 'Fente bulgare', 'Fentes', 'Step-up', 'Squats', 'Mollets une jambe', 'Mollets', 'Équilibre', 'Pompes serrées', 'Pompes', 'Planche latérale', 'Planche', 'Superman', 'Dips', 'Chaise'].find((n) => fiche(n) === f) || 'Exercice';
 const resTexte = (r) => [r.e ? 'Effort ' + r.e + '/10' : '', r.j != null ? 'jambes ' + JAMBES[r.j].toLowerCase() : '', r.d != null ? (r.d ? DOUL[r.d].toLowerCase() + (r.ou ? ' (' + r.ou + ')' : '') : 'pas de douleur') : ''].filter(Boolean).join(', ');
 function resCarte(box, d) {
   box.hidden = !d; if (!d) { box.replaceChildren(); return; }
@@ -791,7 +800,7 @@ const FICHES = [
 ].map(([k, r, p, e]) => ({ k, r, p, e }));
 const fiche = (x) => { const n = String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return FICHES.find((f) => f.k.test(n)) || null; };
 function remplirFiche(b, f, court) { b.replaceChildren(); (court ? [] : [['Répétitions', f.r]]).concat([['Position', f.p], ['À éviter', f.e]]).forEach(([l, t]) => { const p = el('p'); p.append(el('b', null, l + ' : '), t); b.append(p); }); }
-function ouvrirFiche(x, f) { $('fi-t').textContent = x.charAt(0).toUpperCase() + x.slice(1); $('fi-r').textContent = 'Par série. Garde toujours 2 répétitions en réserve.'; remplirFiche($('fi-c'), f); $('fiche').showModal(); }
+function ouvrirFiche(x, f) { $('fi-t').textContent = x.charAt(0).toUpperCase() + x.slice(1); $('fi-r').textContent = 'Par série. Garde toujours 2 répétitions en réserve.'; remplirFiche($('fi-c'), f); histoFiche(x); $('fiche').showModal(); }
 $('fi-x').onclick = () => $('fiche').close();
 $('fiche').onclick = (e) => { if (e.target === $('fiche')) $('fiche').close(); };
 
@@ -941,7 +950,7 @@ function mesuresStats() {
     { g: 'Progression', id: 'cadence', ic: '👟', nom: 'Cadence', col: 'var(--renfo)', v: cad.length ? nf(moy(cad.slice(-5).map((r) => r.det.cadence)), 0) : '—', u: 'pas/min', sous: 'moyenne des 5 dernières', mini: ['ligne', rn(cad, (r) => r.det.cadence)], G: () => graph({ nom: 'Cadence', type: 'ligne', col: 'var(--renfo)', data: rn(cad, (r) => r.det.cadence), min: Math.min(150, ...cad.map((r) => r.det.cadence)), max: Math.max(170, ...cad.map((r) => r.det.cadence)), fmt: (v) => nf(v, 0), u: ' pas/min', info: '' }), info: 'Elle dépend de ta taille et de ton allure, inutile de viser un chiffre précis. Disponible depuis fin novembre.' }
   ].concat(corpsStats(deb), [
     { g: 'Corps', id: 'effort', ic: '💬', nom: 'Effort ressenti', col: 'var(--c-ja)', v: RL.length ? nf(rs[last(RL)].e, 0) : '—', u: '/10', sous: RL.length ? 'dernière séance' : 'note tes séances', mini: ['bar', RL.map((d) => ({ v: rs[d].e, c: ce(rs[d].e) }))], G: () => graph({ nom: 'Effort ressenti', type: 'bar', data: RL.map((d) => ({ d, v: rs[d].e, c: ce(rs[d].e), n: jm(d) + ' · ' + resTexte(rs[d]).replace(/^Effort \d+\/10,? ?/, '') })), min: 0, max: 10, fmt: (v) => nf(v, 0), u: '/10', vide: 'Note ton ressenti après une séance et il apparaîtra ici.', info: '' }), leg: [['var(--green)', '1 à 3 facile'], ['var(--blue)', '4 à 6 moyen'], ['var(--orange)', '7 et 8 dur'], ['var(--red)', '9 et 10 à fond']], info: 'La plupart de tes séances devraient rester entre 2 et 4.' }
-  ]);
+  ], outilsStats());
   return { M, R };
 }
 let MES = null; // mesure ouverte
@@ -1075,7 +1084,7 @@ function nutrition() {
 }
 
 // ===== Sauvegarde =====
-const CLES = /^(coches|ressenti|corps|but-poids|serie-max|theme|mode|eau-\d{4}-\d\d-\d\d|repas-\d{4}-\d\d-\d\d)$/;
+const CLES = /^(coches|ressenti|corps|but-poids|serie-max|matin|renfo|chaussures|ref|theme|mode|eau-\d{4}-\d\d-\d\d|repas-\d{4}-\d\d-\d\d)$/;
 function sauvegarde() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('os+') && CLES.test(k.slice(3))) o[k.slice(3)] = store.get(k.slice(3), null); } return JSON.stringify({ appli: 'objectif-s-plus', v: 1, date: T, donnees: o }); }
 function restaurer(t) {
   let o; try { o = JSON.parse(t.trim()); } catch (e) { toast('Ce texte n\'est pas une sauvegarde valide'); return; }
@@ -1083,8 +1092,10 @@ function restaurer(t) {
   const obj = (x) => x && typeof x === 'object' && !Array.isArray(x), jour = (x) => Object.fromEntries(Object.entries(x).filter(([k]) => /^\d{4}-\d\d-\d\d$/.test(k)));
   Object.entries(o.donnees).forEach(([k, v]) => {
     if (!CLES.test(k)) return;
-    if (k === 'coches' || k === 'ressenti' || k === 'corps') { if (obj(v)) store.set(k, { ...jour(v), ...store.get(k, {}) }); }
+    if (k === 'coches' || k === 'ressenti' || k === 'corps' || k === 'matin' || k === 'renfo') { if (obj(v)) store.set(k, { ...jour(v), ...store.get(k, {}) }); }
     else if (k.startsWith('repas-')) { if (Array.isArray(v) && !store.get(k, []).length) store.set(k, v.filter((r) => obj(r) && typeof r.nom === 'string' && (r.kcal === null || Number.isFinite(r.kcal)))); }
+    else if (k === 'chaussures') { if (obj(v) && Array.isArray(v.liste) && !chauss().liste.length) store.set(k, v); }
+    else if (k === 'ref') { if (obj(v) && v.km > 0 && v.s > 0 && typeof v.date === 'string' && !store.get(k, null)) store.set(k, v); }
     else if (k === 'theme' || k === 'mode') { if (!store.get(k, null) && (k === 'theme' ? THEMES.some((t) => t.id === v) : ['auto', 'clair', 'sombre'].includes(v))) { store.set(k, v); apparence(); } }
     else if (Number.isFinite(v)) store.set(k, Math.max(v, store.get(k, 0)));
   });
@@ -1108,6 +1119,9 @@ $('sv-choix').onchange = async (e) => { const f = e.target.files[0]; e.target.va
 $('rs-copier').onclick = async () => {
   const a = ressentis(), co = store.get('corps', {}), ok = (d) => d > add(T, -7) && d <= T, L = Object.keys(a).filter(ok).sort(), M = Object.keys(co).filter(ok).sort(), t = [];
   if (L.length) t.push('Mes ressentis des 7 derniers jours :', ...L.map((d) => '- ' + jm(d) + ' (' + (plan(d)?.titre || 'course') + ') : ' + resTexte(a[d])));
+  const mt = matins(), MT = Object.keys(mt).filter(ok).sort(), rf = renfos(), RF = Object.keys(rf).filter(ok).sort();
+  if (MT.length) t.push('Mes bilans du matin :', ...MT.map((d) => '- ' + jm(d) + ' : ' + AVIS[avis(mt[d], d).n][1] + ' (forme : ' + FATIGUE[mt[d].f].toLowerCase() + ', symptômes : ' + SYMPT[mt[d].s].toLowerCase() + ', douleurs : ' + DOUL[mt[d].d].toLowerCase() + ')'));
+  if (RF.length) t.push('Mon renfo :', ...RF.map((d) => '- ' + jm(d) + ' : ' + FICHES.map((f) => [f, f.k.source.replace(/[^a-z]/g, '')]).filter(([, k]) => Array.isArray(rf[d][k])).map(([f, k]) => NOMEX(f) + ' ' + serTxt(rf[d][k].filter(Boolean), { s: /planche|chaise|equilibre/.test(k) })).join(', ')));
   if (M.length) t.push('Mes mesures :', ...M.map((d) => '- ' + jm(d) + ' : ' + CHAMPS.filter((c) => co[d][c[0]] != null).map((c) => c[1].toLowerCase() + ' ' + String(co[d][c[0]]).replace('.', ',') + ' ' + c[2]).join(', ')));
   if (!t.length) { toast('Rien de noté ces 7 derniers jours'); return; }
   toast(await copier(t.join('\n')) ? 'Copié. Colle-le dans la conversation' : 'La copie n\'a pas marché');
@@ -1142,7 +1156,7 @@ function guide() {
   const D = el('details', 'card'), ex = el('div'); D.append(el('summary', null, '📚 Tous les exercices de renfo'), ex);
   [['Squats'], ['Fentes arrière'], ['Pont fessier'], ['Mollets sur une marche'], ['Pompes'], ['Planche'], ['Step-up'], ['Pont fessier une jambe'], ['Fente bulgare'], ['Mollets une jambe'], ['Équilibre'], ['Superman'], ['Planche latérale'], ['Pompes serrées'], ['Dips'], ['Chaise']].forEach((e) => ex.append(ligneExo(e))); box.append(D);
 }
-function ligneExo([n, s, pq]) { const f = fiche(n), b = el('button', 'exo'); b.append(el('b', null, n + (f ? ' ⓘ' : '')), el('span', 'num', s || '')); if (pq) b.append(el('span', 'muted', pq)); if (f) b.onclick = () => ouvrirFiche(n, f); return b; }
+function ligneExo([n, s, pq]) { const f = fiche(n), b = el('button', 'exo'); b.append(el('b', null, n + (f ? ' ⓘ' : '')), el('span', 'num', s || '')); if (pq) b.append(el('span', 'muted', pq)); { const x = exo(n), h = histo(x.k)[0]; if (h) b.append(el('span', 'muted', '📝 ' + jm(h[0]) + ' : ' + serTxt(h[1], x))); } if (f) b.onclick = () => ouvrirFiche(n, f); return b; }
 function ficheSeance(box, g) {
   const ret = el('button', 'ret', '‹ Toutes les séances'); ret.onclick = () => { GUI = null; guide(); window.scrollTo({ top: 0 }); };
   const h = el('div', 'dh'), t = el('div', 'dt'); h.style.setProperty('--k', KCAT[g.cat]); t.append(el('span', 'ic', g.ic), el('b', null, g.nom)); h.append(t);
@@ -1196,6 +1210,138 @@ function guideIcone(k, n) {
   $('icone').showModal();
 }
 $('ic-x').onclick = () => $('icone').close();
+
+// ===== Bilan du matin =====
+let REGL = {}, MATIN = null; // MATIN = saisie en cours
+const FATIGUE = ['En forme', 'Normal', 'Fatigué'], SYMPT = ['Aucun', 'Nez ou gorge', 'Toux', 'Fièvre ou gêne dans la poitrine'];
+const matins = () => store.get('matin', {});
+function avis(m, d) { // 0 vas-y, 1 allège, 2 repos
+  const q = prevu(d), ty = q?.type || 'repos', gid = q?.gid, cle = ['seuil', 'fractionne', 'dix', 'testfc', 'lignes'].includes(gid), co = corps().filter((r) => r.date <= d), lo = REGL.vfc_base?.[0], pq = []; let s = 0;
+  const v = m.vfc ?? null, v7 = co.filter((r) => r.vfc_7j && ecart(r.date, d) <= 4).pop();
+  if (m.h != null && m.h < 6) { s += m.h < 5 ? 2 : 1; pq.push('nuit courte'); }
+  if (m.f === 2) { s++; pq.push('fatigue'); }
+  if (lo && v != null && v < lo) { s += v < lo * .8 ? 2 : 1; pq.push('VFC sous ta base (' + lo + ' ms)'); } else if (lo && v == null && v7?.vfc_7j < lo) { s++; pq.push('VFC basse ces derniers jours'); }
+  if (m.s === 1) { s += 2; pq.push('rhume'); } if (m.d === 1) { s += 2; pq.push('petite gêne'); }
+  const M = matins(), avant = [1, 2].map((n) => M[add(d, -n)]).some((x) => x?.s >= 2);
+  if (avant && m.s < 2) { s += 2; pq.push('malade ces derniers jours'); }
+  if (m.s === 3) return { n: 2, pq: ['fièvre ou gêne dans la poitrine'], t: 'Pas de sport aujourd\'hui, même facile. Repose-toi et bois beaucoup. Vois un médecin si la fièvre dure plus de 2 jours. Une douleur dans la poitrine, un malaise ou un essoufflement anormal : appelle le 15 tout de suite.' };
+  if (m.s === 2) return { n: 2, pq: ['toux'], t: 'Pas de séance aujourd\'hui. Une marche tranquille suffit si tu te sens bien. Reprends après une journée complète sans toux, par 20 à 30 min très faciles.' };
+  if (m.d === 2) return { n: 2, pq: ['douleur'], t: ty === 'renfo' ? 'Pas de renfo sur une douleur. Repos, et vois un médecin ou un kiné si elle dure ou s\'aggrave.' : 'Ne cours pas sur une douleur. Repos, et vois un médecin ou un kiné si elle dure ou s\'aggrave.' };
+  if (s >= 4) return { n: 2, pq, t: ty === 'repos' ? 'Ton repos tombe bien. Couche-toi tôt ce soir.' : 'Ton corps a besoin de récupérer. Repos ou petite marche, et ne rattrape pas la séance demain.' };
+  const g = m.d === 1 ? ' Arrête-toi si la gêne augmente.' : '';
+  if (s >= 2 || (s === 1 && cle)) return { n: 1, pq, t: (ty === 'repos' ? 'Garde ton jour de repos, il tombe bien.' : ty === 'renfo' ? 'Fais 2 séries au lieu de 3, sans charge.' : ty === 'cardio' ? 'Remplace par une marche tranquille de 30 min.' : cle ? 'Remplace la séance par un footing très facile de 30 min, sous 150 bpm.' : gid === 'longue' ? 'Raccourcis la sortie d\'un tiers et reste sous 155 bpm.' : '20 à 30 min très faciles sous 150 bpm, ou une marche.') + g };
+  return { n: 0, pq, t: ty === 'repos' ? 'Tout va bien. Garde quand même ton jour de repos : c\'est là que tu progresses.' : 'Tu peux faire la séance prévue' + (s ? ', sans en rajouter.' : '.') };
+}
+const AVIS = [['🟢', 'Vas-y', 'var(--green)'], ['🟠', 'Allège', 'var(--orange)'], ['🔴', 'Repos', 'var(--red)']];
+const heure = (t) => { t = String(t).trim().replace(',', '.').replace(/^(\d+)\s*h\s*(\d{0,2})$/i, (_, h, m) => String(+h + (+m || 0) / 60)); return t ? Number(t) : null; };
+function carteMatin() {
+  const box = $('matin'), m = matins()[T]; if (MATIN && box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return; box.replaceChildren(); box.className = 'card stack';
+  if (MATIN) {
+    box.append(el('b', null, '☀️ Mon bilan du matin'));
+    const ch = (k, l, ph) => { const w = el('label', 'lig', l), i = el('input', 'field'); i.id = 'mt-' + k; i.placeholder = ph; i.autocomplete = 'off'; i.value = MATIN['t' + k] || ''; i.oninput = () => MATIN['t' + k] = i.value; w.append(i); box.append(w); return i; };
+    ch('h', 'Sommeil', 'ex. 7h30'); ch('vfc', 'VFC de la nuit (ms)', 'facultatif').inputMode = 'numeric';
+    const q = (t, cls, labs, k) => { const g = el('div', 'opts ' + cls); g.setAttribute('role', 'group'); g.setAttribute('aria-label', t); labs.forEach((l, i) => { const b = el('button', MATIN[k] === i ? 'on' : '', l); b.dataset.q = k + i; b.setAttribute('aria-pressed', MATIN[k] === i); b.onclick = () => { MATIN[k] = i; carteMatin(); }; g.append(b); }); box.append(el('div', 'q', t), g); };
+    q('Forme', 'tri', FATIGUE, 'f'); q('Symptômes', 'duo2', SYMPT, 's'); q('Douleurs', 'tri', DOUL, 'd');
+    const a = el('div', 'grid2'), x = el('button', 'act2', 'Annuler'), ok = el('button', 'act2 p', 'Voir mon conseil'); ok.id = 'mt-ok'; x.onclick = () => { MATIN = null; carteMatin(); };
+    ok.onclick = () => {
+      const h = heure(MATIN.th || ''), v = heure(MATIN.tvfc || ''); if (MATIN.f == null || MATIN.s == null || MATIN.d == null) { toast('Choisis ta forme, tes symptômes et tes douleurs'); return; }
+      if (h != null && !(h >= 0 && h <= 16)) { toast('Sommeil : écris par exemple 7h30'); return; } if (v != null && !(v >= 5 && v <= 250)) { toast('VFC : mets un nombre entre 5 et 250'); return; }
+      const o = matins(), r = { f: MATIN.f, s: MATIN.s, d: MATIN.d }; if (h != null) r.h = Math.round(h * 100) / 100; if (v != null) r.vfc = Math.round(v); o[T] = r; store.set('matin', o);
+      const c = store.get('corps', {}), y = { ...(c[T] || {}) }; if (r.h != null) y.sommeil_h = r.h; if (r.vfc != null) y.vfc = r.vfc; if (Object.keys(y).length) { c[T] = y; store.set('corps', c); }
+      MATIN = null; document.activeElement?.blur(); render();
+    }; a.append(x, ok); box.append(a); return;
+  }
+  const ouvre = () => { MATIN = m ? { ...m, th: m.h != null ? Math.floor(m.h) + 'h' + pad(Math.round(m.h % 1 * 60)) : '', tvfc: m.vfc != null ? String(m.vfc) : '' } : {}; carteMatin(); };
+  if (!m) { const b = el('button', 'act2', '☀️ Faire mon bilan du matin'); b.id = 'mt-go'; b.onclick = ouvre; box.className = ''; box.append(b); return; }
+  const A = avis(m, T), [i, t, k] = AVIS[A.n], h = el('div', 'av'), b = el('button', 'act2', 'Modifier'); box.className = 'card stack avis'; box.style.setProperty('--k', k);
+  h.append(el('span', 'ai', i), el('b', null, t), b); b.onclick = ouvre; box.append(h, el('div', null, A.t)); if (A.pq.length) box.append(el('div', 'muted', 'À cause de : ' + A.pq.join(', ') + '.')); box.append(el('div', 'muted', 'Conseil automatique, pas un avis médical. Écoute d\'abord ton corps.'));
+}
+
+// ===== Suivi du renfo : répétitions et charge de chaque série =====
+const renfos = () => store.get('renfo', {});
+const LEST = /squat|fente|bulgare|step|pont|mollet/;
+function exo(n) { // clé, cible basse et haute, unité
+  const f = fiche(n), k = f ? f.k.source.replace(/[^a-z]/g, '') : String(n).toLowerCase().trim(), g = GUIDE.flatMap((x) => x.ex || []).find((x) => f && fiche(x[0]) === f), t = g ? g[1].split('×').pop() : f?.r || '10', m = /(\d+)(?:\s*à\s*(\d+))?\s*(s\b)?/.exec(t) || [0, 10];
+  return { k, f, lo: +m[1], hi: +(m[2] || m[1]), s: !!m[3], cote: /par jambe|chaque côté/.test(t), kg: LEST.test(k) };
+}
+const histo = (k) => Object.entries(renfos()).filter(([, r]) => Array.isArray(r?.[k]) && r[k].some(Boolean)).map(([d, r]) => [d, r[k].filter(Boolean)]).sort((a, b) => b[0].localeCompare(a[0]));
+const serTxt = (L, x) => L.map((s) => s[0]).join(' · ') + (x.s ? ' s' : ' rép.') + (L.some((s) => s[1]) ? ' avec ' + String(Math.max(...L.map((s) => s[1] || 0))).replace('.', ',') + ' kg' : '');
+function conseil(x) { // ce qu'on propose pour aujourd'hui, à partir de la dernière séance
+  const h = histo(x.k).find(([d]) => d < T); if (!h) return { r: x.lo, kg: 0, t: 'Première fois : vise ' + (x.hi > x.lo ? x.lo + ' à ' + x.hi : x.lo) + (x.s ? ' s' : '') + (x.cote ? ' de chaque côté' : '') };
+  const L = h[1], m = Math.min(...L.map((s) => s[0])), kg = Math.max(...L.map((s) => s[1] || 0)), av = 'Le ' + jm(h[0]) + ' : ' + serTxt(L, x).replace(/\.$/, '') + '. ', dur = ressentis()[h[0]]?.e >= 8, u = x.s ? ' s' : '';
+  if (dur) return { r: m, kg, t: av + 'C\'était dur, garde pareil.' };
+  if (m < x.lo) return { r: m, kg, t: av + 'Vise ' + x.lo + u + ' à chaque série avant d\'augmenter.' };
+  if (m < x.hi) return { r: m + 1, kg, t: av + 'Essaie ' + (m + 1) + u + '.' };
+  if (x.kg && m >= x.hi + 4) return { r: x.lo, kg: kg + 2, t: av + '💪 Ajoute 2 kg et repars à ' + x.lo + '.' };
+  if (m >= x.hi * 2) return { r: m, kg, t: av + 'Très bien, garde ce niveau.' };
+  const p = m + (x.s ? 5 : 2); return { r: p, kg, t: av + '💪 Tu peux monter à ' + p + u + '.' };
+}
+function saisieSerie(t) { // réglages sous l'exercice pendant le chrono
+  const x = exo(t.ex[t.i]), id = t.s + '|' + t.i; if (t.cid !== id) { const deja = renfos()[T]?.[x.k]?.filter(Boolean).pop(), c = conseil(x); t.cid = id; t.cur = t.s > 1 && deja ? { r: deja[0], kg: deja[1] || 0 } : { r: c.r, kg: c.kg }; t.cons = c.t; }
+  const w = el('div', 'sser'), l = (nom, v, k, pas, min) => { const d = el('div'), a = el('button', null, '−'), b = el('button', null, '+'); a.setAttribute('aria-label', 'Moins : ' + nom); b.setAttribute('aria-label', 'Plus : ' + nom); a.onclick = () => { t.cur[k] = Math.max(min, t.cur[k] - pas); drawTimer(); }; b.onclick = () => { t.cur[k] = Math.min(400, t.cur[k] + pas); drawTimer(); }; d.append(el('span', null, nom), a, el('b', 'num', v), b); w.append(d); };
+  l(x.s ? 'Secondes' : x.cote ? 'Rép. par côté' : 'Répétitions', String(t.cur.r), 'r', x.s ? 5 : 1, 0); if (x.kg) l('Charge', t.cur.kg ? t.cur.kg + ' kg' : 'sans', 'kg', 1, 0);
+  $('tm-set').append(w); return t.cons;
+}
+function noterSerie(t) { const x = exo(t.ex[t.i]), o = renfos(), j = o[T] = { ...(o[T] || {}) }, L = j[x.k] = [...(j[x.k] || [])]; while (L.length < t.s) L.push(null); L[t.s - 1] = t.cur.kg ? [t.cur.r, t.cur.kg] : [t.cur.r]; store.set('renfo', o); }
+function histoFiche(n) { // dans la fiche d'un exercice
+  const b = $('fi-h'), x = exo(n); b.replaceChildren(); const H = histo(x.k).slice(0, 6); if (!H.length) return; b.append(el('b', null, 'Mes séances'));
+  H.forEach(([d, L]) => { const l = el('div', 'meal'), q = el('button', null, '✕'); q.setAttribute('aria-label', 'Supprimer le ' + jm(d)); q.onclick = () => { const o = renfos(); delete o[d][x.k]; if (!Object.keys(o[d]).length) delete o[d]; store.set('renfo', o); histoFiche(n); render(); }; l.append(el('span', null, jm(d)), el('b', 'num', serTxt(L, x)), q); b.append(l); });
+}
+
+// ===== Rappels : sauvegarde et chaussures =====
+function rappels() {
+  const box = $('rappels'); box.replaceChildren(); const non = store.get('rappel-non', {}), carte = (k, j, t, lib, f) => { if (non[k] && ecart(non[k], T) < j) return; const c = el('div', 'card stack rap'), g = el('div', 'grid2'), a = el('button', 'act2 p', lib), b = el('button', 'act2', 'Plus tard'); a.onclick = f; b.onclick = () => { store.set('rappel-non', { ...store.get('rappel-non', {}), [k]: T }); rappels(); }; g.append(a, b); c.append(el('div', null, t), g); box.append(c); };
+  const d = store.get('sauv', null), n = ['coches', 'ressenti', 'corps', 'matin', 'renfo'].reduce((s, k) => s + Object.keys(store.get(k, {})).length, 0);
+  if (d ? ecart(d, T) >= 7 && n : n >= 3) carte('sauv', 2, '💾 ' + (d ? 'Ta dernière sauvegarde date du ' + jm(d) + '.' : 'Tu n\'as encore jamais sauvegardé.') + ' Ce que tu notes est seulement sur ce téléphone.', 'Sauvegarder', async () => { await enregistrer(); rappels(); });
+  paires().filter((p) => p.actif !== false && p.km >= 600).forEach((p) => carte('ch-' + p.id + (p.km >= 800 ? 'b' : ''), 14, '👟 ' + p.nom + ' : ' + nf(p.km, 0) + ' km. ' + (p.km >= 800 ? 'Change-les maintenant, elles n\'amortissent plus assez.' : 'Pense à la prochaine paire, on les change vers 600 à 800 km.'), 'Voir', () => { MES = 'chaussures'; VSTATS = 'courbes'; show('stats'); }));
+}
+
+// ===== Chaussures =====
+function chauss() { const c = store.get('chaussures', null); return c && Array.isArray(c.liste) ? { liste: c.liste.filter((p) => p && typeof p.nom === 'string'), runs: c.runs || {}, def: c.def || null } : { liste: [], runs: {}, def: null }; }
+function paireDe(c, r) { if (c.runs[r.date] !== undefined) return c.runs[r.date]; const p = c.liste.find((x) => x.id === c.def); return p && r.date >= (p.depuis || '') ? p.id : null; }
+function paires() { const c = chauss(); return c.liste.map((p) => { const R = S.filter((r) => paireDe(c, r) === p.id); return { ...p, n: R.length, km: (+p.km0 || 0) + R.reduce((s, r) => s + r.distance_km, 0) }; }); }
+const figer = (c) => S.forEach((r) => { if (c.runs[r.date] === undefined) { const p = paireDe(c, r); if (p) c.runs[r.date] = p; } }); // garde l'historique quand la paire habituelle change
+function ligneChauss(p, c) { const d = el('div', 'chl'), h = el('div', 'l'), b = el('div', 'pbar'), i = el('div'); h.append(el('b', null, p.nom + (c.def === p.id ? ' ★' : '') + (p.actif === false ? ' (rangée)' : '')), el('span', 'num', nf(p.km, 0) + ' km')); i.style.width = Math.min(100, p.km / 8) + '%'; i.style.background = p.km >= 800 ? 'var(--red)' : p.km >= 600 ? 'var(--orange)' : 'var(--green)'; b.append(i); d.append(h, b); return d; }
+function pageChauss() {
+  const w = el('div', 'stack'), c = chauss(), L = paires(), maj = (x, t) => { store.set('chaussures', x); render(); stats(); if (t) toast(t); };
+  L.forEach((p) => { const k = el('div', 'card stack'), g = el('div', 'grid2'), a = el('button', 'act2', c.def === p.id ? '★ Paire habituelle' : 'Paire habituelle'), b = el('button', 'act2', p.actif === false ? 'Ressortir' : 'Ranger'), s = el('button', 'ret', 'Supprimer'); k.append(ligneChauss(p, c), el('div', 'muted', p.n + (p.n > 1 ? ' sorties' : ' sortie') + (p.km0 ? ' + ' + nf(p.km0, 0) + ' km avant' : '') + (p.km < 600 ? ' · encore environ ' + nf(600 - p.km, 0) + ' km avant d\'y penser' : ' · à changer bientôt')));
+    a.disabled = c.def === p.id || p.actif === false; a.onclick = () => { figer(c); c.def = p.id; c.liste.find((x) => x.id === p.id).depuis = T; maj(c, p.nom + ' : paire habituelle'); }; b.onclick = () => { const q = c.liste.find((x) => x.id === p.id); if (p.actif !== false) { figer(c); if (c.def === p.id) c.def = null; q.actif = false; } else q.actif = true; maj(c); };
+    s.onclick = () => { if (s.dataset.ok) { c.liste = c.liste.filter((x) => x.id !== p.id); Object.keys(c.runs).forEach((d) => { if (c.runs[d] === p.id) delete c.runs[d]; }); if (c.def === p.id) c.def = null; maj(c, 'Paire supprimée'); } else { s.dataset.ok = 1; s.textContent = 'Toucher encore pour supprimer'; } }; g.append(a, b); k.append(g, s); w.append(k); });
+  const f = el('form', 'card stack'), ch = (l, v, t) => { const q = el('label', 'lig', l), i = el('input', 'field'); i.value = v; if (t) i.type = t; i.autocomplete = 'off'; q.append(i); f.append(q); return i; };
+  f.append(el('b', null, 'Ajouter une paire')); const n = ch('Modèle', L.length ? '' : REGL.chaussure || ''), km = ch('Km déjà faits avant', '0'), de = ch('Je cours avec depuis', L.length ? T : S[0]?.date || T, 'date'); n.id = 'ch-nom'; km.id = 'ch-km'; de.id = 'ch-de'; km.inputMode = 'numeric'; de.max = T;
+  const lb = el('label', 'lig', 'C\'est ma paire habituelle'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !L.length; cb.id = 'ch-def'; cb.className = 'coche'; lb.append(cb); f.append(lb, el('button', 'act2 p', 'Ajouter'));
+  f.onsubmit = (e) => { e.preventDefault(); const nom = n.value.trim().slice(0, 40), k = Number(km.value.trim().replace(',', '.') || 0); if (!nom) { toast('Écris le modèle'); return; } if (!(k >= 0 && k <= 3000)) { toast('Km : mets un nombre entre 0 et 3000'); return; } if (!/^\d{4}-\d\d-\d\d$/.test(de.value) || de.value > T) { toast('Choisis une date valide'); return; }
+    const p = { id: 'c' + Date.now(), nom, km0: k, depuis: de.value }; if (cb.checked) { if (c.def) { const avant = chauss(); S.forEach((r) => { if (r.date < p.depuis && c.runs[r.date] === undefined) { const q = paireDe(avant, r); if (q) c.runs[r.date] = q; } }); } c.def = p.id; } c.liste.push(p); maj(c, 'Paire ajoutée ✓'); };
+  w.append(f); return w;
+}
+function choixPaire(r) { const c = chauss(); if (!c.liste.length) return null; const l = el('label', 'lig', '👟 Chaussures'), s = el('select', 'field'), cur = paireDe(c, r); [['', 'Non précisé'], ...c.liste.filter((p) => p.actif !== false || p.id === cur).map((p) => [p.id, p.nom])].forEach(([v, n]) => { const o = el('option', null, n); o.value = v; o.selected = v === (cur || ''); s.append(o); }); s.onchange = () => { const x = chauss(); x.runs[r.date] = s.value || null; store.set('chaussures', x); rappels(); toast('Chaussures notées ✓'); }; l.append(s); return l; }
+
+// ===== Allures et temps estimés (formules de Daniels et de Riegel) =====
+const vo2 = (v) => -4.6 + .182258 * v + .000104 * v * v, vit = (o) => (-.182258 + Math.sqrt(.182258 ** 2 + 4 * .000104 * (o + 4.6))) / (2 * .000104);
+const vdot = (km, s) => { const t = s / 60; return vo2(km * 1000 / t) / (.8 + .1894393 * Math.exp(-.012778 * t) + .2989558 * Math.exp(-.1932605 * t)); };
+const chrono = (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ' h ' + pad(m) : m + ':' + pad(s % 60); };
+function reference() { // dernier test chronométré (programme) ou temps entré à la main : le plus récent gagne
+  const t = S.filter((r) => { const p = plan(r.date); return r.distance_km >= 4.5 && p && typeDe(p)?.id === 'dix' && /test|à fond|chrono/i.test(p.titre); }).pop(), a = t && { km: t.distance_km, s: t.duree_min ? t.duree_min * 60 : t.allure_s * t.distance_km, date: t.date }, m = store.get('ref', null), ok = m && m.km > 0 && m.s > 0;
+  return ok && (!a || m.date >= a.date) ? m : a || null;
+}
+function pageAllures() {
+  const w = el('div'), r = reference(), ta = (L) => { const k = el('div'); L.forEach(([a, b, c]) => { const x = el('div', 'exo'); x.append(el('b', null, a), el('span', 'num', b)); if (c) x.append(el('span', 'muted', c)); k.append(x); }); return k; };
+  if (!r) { const e = EVENEMENTS.find((x) => x.date >= T && /10 km/.test(x.nom) && !x.flou); w.append(el('b', null, 'Il manque un temps de référence'), el('p', 'muted', (e ? 'Ton test est prévu le ' + jm(e.date) + ' (J-' + ecart(T, e.date) + '). Dès qu\'il sera enregistré, tes allures apparaîtront ici toutes seules. ' : '') + 'Tes sorties et la course de Noël étaient faciles : elles donneraient des allures trop lentes.')); return w; }
+  const V = vdot(r.km, r.s), al = (p) => all(60000 / vit(V * p)), pr = (d, k = 1.06) => r.s * (d / r.km) ** k, d10 = pr(10) - 3000;
+  w.append(el('div', 'muted', 'Calculé sur ' + nf(r.km, 2) + ' km en ' + chrono(r.s) + ' (' + jm(r.date) + ').'), el('b', null, 'Temps possibles aujourd\'hui'), ta([['5 km', chrono(pr(5))], ['10 km', chrono(pr(10)), d10 > 0 ? 'Encore ' + chrono(d10) + ' à gagner pour passer sous 50 min' : 'Sous 50 min 🎉'], ['Semi-marathon', chrono(pr(21.0975)), 'Si tu as fait assez de sorties longues'], ['Marathon', chrono(pr(42.195, 1.08)), 'Très approximatif : il faut d\'abord la préparation']]),
+    el('b', null, 'Allures d\'entraînement (par km)'), ta([['🏃 Facile et sortie longue', al(.72) + ' à ' + al(.6), 'Le test de la parole et la FC (145 à 159) passent avant'], ['🔥 Seuil', al(.88) + ' à ' + al(.83), 'FC 166 à 172'], ['🚀 Fractionné', al(1) + ' à ' + al(.95), 'FC 173 à 185'], ['🏁 10 km', all(pr(10) / 10)], ['🥈 Semi', all(pr(21.0975) / 21.0975)]])); return w;
+}
+function formRef() {
+  const f = el('form', 'card stack'), ch = (l, id, ph) => { const q = el('label', 'lig', l), i = el('input', 'field'); i.id = id; i.placeholder = ph; i.autocomplete = 'off'; q.append(i); f.append(q); return i; }, m = store.get('ref', null);
+  f.append(el('b', null, 'Entrer un temps'), el('div', 'muted', 'Une course ou un test fait à fond, entre 3 et 42,2 km.')); const k = ch('Distance (km)', 'rf-km', '10'), t = ch('Temps', 'rf-t', 'ex. 58:30 ou 1:02:10'); k.inputMode = 'decimal'; f.append(el('button', 'act2 p', 'Calculer mes allures'));
+  f.onsubmit = (e) => { e.preventDefault(); const km = Number(k.value.trim().replace(',', '.')), p = t.value.trim().replace(/\s*h\s*/i, ':').split(':').map(Number), s = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : NaN; if (!(km >= 3 && km <= 42.2)) { toast('Distance : entre 3 et 42,2 km'); return; } if (!(s / km >= 150 && s / km <= 720)) { toast('Écris le temps comme 58:30 ou 1:02:10'); return; } store.set('ref', { km, s, date: T }); stats(); window.scrollTo({ top: 0 }); };
+  if (m) { const x = el('button', 'act2', 'Effacer mon temps'); x.type = 'button'; x.onclick = () => { store.set('ref', null); stats(); }; f.append(x); } return f;
+}
+function outilsStats() {
+  const r = reference(), L = paires().filter((p) => p.actif !== false), c = chauss();
+  return [{ g: 'Outils', id: 'allures', ic: '🧮', nom: 'Allures et temps estimés', col: 'var(--c-in)', large: 1, tuile: () => el('div', 'muted', r ? '10 km possible en ' + chrono(r.s * (10 / r.km) ** 1.06) + ', semi en ' + chrono(r.s * (21.0975 / r.km) ** 1.06) : 'Prêt après ton 10 km test, ou entre un temps.'), G: pageAllures, act: formRef, info: 'Ces temps supposent une course à fond, sur du plat et avec assez d\'entraînement pour la distance. Refais un test tous les 3 mois environ.' },
+    { g: 'Outils', id: 'chaussures', ic: '👟', nom: 'Chaussures', col: 'var(--teal)', large: 1, tuile: () => { const w = el('div', 'stack'); if (!L.length) w.append(el('div', 'muted', 'Ajoute ta paire pour compter ses kilomètres.')); L.forEach((p) => w.append(ligneChauss(p, c))); return w; }, G: () => el('div', 'muted', L.length ? 'Chaque nouvelle sortie compte pour ta paire habituelle (★). Pour changer, ouvre la sortie dans Séances.' : 'Ajoute ta paire ci-dessous : tes sorties déjà enregistrées seront comptées.'), act: pageChauss, info: 'On change de chaussures vers 600 à 800 km : l\'amorti s\'use avant la semelle. Alterner deux paires les fait durer plus longtemps.' }];
+}
 
 // ===== Calendrier unique : séances passées, programme et prévisions =====
 let PREV = {}, OTYPE = '', LUNV = null;
@@ -1298,13 +1444,13 @@ function render() {
   const n = serie(); $('streak-n').textContent = n + (n > 1 ? ' jours' : ' jour'); $('streak').classList.toggle('off', !n);
 
   const p = plan(T);
-  heroCard($('hero'), p, T, true);
+  heroCard($('hero'), prevu(T), T, true); carteMatin(); rappels();
   const tip = p?.type === 'course' ? '🗣️ Le test de la parole passe avant la montre : tu dois pouvoir faire des phrases entières.'
     : p?.type === 'renfo' ? '💪 Mouvements lents et contrôlés. Si une douleur apparaît, arrête l\'exercice. Touche un exercice pour voir sa fiche.' : null;
   $('tip').hidden = !tip; if (tip) $('tip').textContent = tip;
   eau(); countdown();
   resCarte($('res-auj'), fait(T) && p?.type !== 'repos' || runsOn(T).length ? T : null);
-  const dm = plan(add(T, 1)), dbox = $('demain'), dt = el('div');
+  const dm = prevu(add(T, 1)), dbox = $('demain'), dt = el('div');
   dt.append(el('div', 't', dm ? dm.titre : "Rien de prévu pour l'instant"));
   if (dm?.type === 'course') dt.append(el('div', 'muted', 'Mange léger 2 à 3 h avant et charge ta montre ce soir.'));
   dbox.replaceChildren(el('div', 'e', dm?.emoji || '🗓️'), dt);
@@ -1407,8 +1553,8 @@ function drawTimer() {
     $('tm-go').onclick = () => { bip(); t.phase = 'effort'; drawTimer(); };
   } else if (t.phase === 'effort') {
     $('tm-phase').textContent = 'Série ' + t.s + ' / ' + t.series + ' · exercice ' + (t.i + 1) + ' / ' + t.ex.length;
-    $('tm-ex').textContent = t.ex[t.i]; clk.textContent = ''; clk.className = 'clock vide'; $('tm-next').textContent = fx ? 'À faire : ' + fx.r : 'Fais tes répétitions, puis touche « Fait »';
-    $('tm-go').textContent = 'Fait ✓'; $('tm-go').onclick = suivant; $('tm-skip').onclick = suivant;
+    $('tm-ex').textContent = t.ex[t.i]; clk.textContent = ''; clk.className = 'clock vide'; $('tm-next').textContent = saisieSerie(t);
+    $('tm-go').textContent = 'Fait ✓'; $('tm-go').onclick = () => { noterSerie(t); suivant(); }; $('tm-skip').onclick = suivant;
   } else if (t.phase === 'repos') {
     $('tm-phase').textContent = 'Repos'; $('tm-ex').textContent = 'Respire 😮‍💨'; clk.classList.add('rest');
     clk.textContent = Math.floor(t.left / 60) + ':' + pad(t.left % 60);
@@ -1461,7 +1607,7 @@ async function load(saisi) {
   const d = await ouvrir(o, code);
   if (!d) { verrou(true, saisi ? 'Ce code ne marche pas. Vérifie-le et réessaie.' : 'Le code a changé. Entre le nouveau.'); return; }
   store.set('code', code);
-  S = d.seances.sort((a, b) => a.date.localeCompare(b.date)); P = d.programme; EVENEMENTS = d.objectifs.sort((a, b) => a.date.localeCompare(b.date)); PRENOM = d.prenom; NUT = d.nutrition || NUT; ACT = d.activites || []; GUIDE = d.guide || []; PREV = d.previsions || {}; CORPS = d.corps || {};
+  S = d.seances.sort((a, b) => a.date.localeCompare(b.date)); P = d.programme; EVENEMENTS = d.objectifs.sort((a, b) => a.date.localeCompare(b.date)); PRENOM = d.prenom; NUT = d.nutrition || NUT; ACT = d.activites || []; GUIDE = d.guide || []; PREV = d.previsions || {}; REGL = d.reglages || {}; CORPS = d.corps || {};
   render(); verrou(false);
 }
 $('lock-form').onsubmit = async (e) => {
