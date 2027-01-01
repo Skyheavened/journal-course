@@ -60,7 +60,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
 
   .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 4px 2px 0; }
   .top .d { color: var(--muted); font-size: 13px; text-transform: capitalize; }
-  .top h1 { margin: 2px 0 0; font-family: var(--round); font-size: 28px; line-height: 1.1; }
+  .top h1 { margin: 2px 0 0; font-family: var(--round); font-size: 25px; line-height: 1.15; white-space: nowrap; }
   .streak { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); font-weight: 700; white-space: nowrap; }
   .streak .f { font-size: 18px; }
   .streak.off { opacity: .55; }
@@ -136,14 +136,15 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
   .mhead button:disabled { opacity: .3; }
   .mgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
   .mgrid .h { text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 2px; }
-  .mday { border: 2px solid transparent; border-radius: 12px; background: var(--soft); min-width: 0; height: 58px; padding: 4px 0 3px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-  .mday .n { font-size: 12px; font-weight: 700; line-height: 1; }
-  .mday .e { font-size: 16px; line-height: 1; opacity: .4; filter: grayscale(1); }
+  .mday { --k: var(--gray); border: 2px solid transparent; border-radius: 12px; background: color-mix(in srgb, var(--k) 38%, var(--panel)); min-width: 0; height: 58px; padding: 4px 0 3px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .mday .n { font-size: 12px; font-weight: 700; line-height: 1; } .mday .e { font-size: 16px; line-height: 1; }
   .mday .x { font-size: 10px; font-weight: 700; line-height: 1; min-height: 10px; font-variant-numeric: tabular-nums; }
-  .mday.vide { background: none; }
-  .mday.f { color: #fff; }
-  .mday.f .e { opacity: 1; filter: none; }
-  .mday.f.course { background: #2f6fde; } .mday.f.renfo { background: #a94b92; } .mday.f.cardio { background: #c25a22; }
+  .mday.vide { background: none; opacity: .4; cursor: default; } .mday.rate { background: var(--soft); } .mday.rate .e { opacity: .35; filter: grayscale(1); }
+  .mday.f { background: color-mix(in srgb, var(--k) 78%, #000); color: #fff; } :root[data-mode=dark] .mday.f { background: color-mix(in srgb, var(--k) 58%, #000); }
+  .mday.pv { background: color-mix(in srgb, var(--k) 12%, var(--panel)); border: 1.5px dashed color-mix(in srgb, var(--k) 55%, var(--panel)); }
+  .mday.ev { background: linear-gradient(135deg, #a3253c, #c2410c); color: #fff; } .mday.off { opacity: .2; }
+  .day.pv { border-style: dashed; } .hero.ev { background: linear-gradient(135deg, #a3253c, #c2410c); } .hn { font-size: 14px; line-height: 1.45; margin-top: 8px; opacity: .92; position: relative; z-index: 1; }
+  .oph.on { border-color: var(--acc); } .oph.fini { opacity: .65; }
   .mday.today { border-color: var(--fg); }
   .mday.sel { outline: 3px solid var(--fg); outline-offset: 1px; }
   .mleg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--muted); }
@@ -314,10 +315,6 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
   #countdown { cursor: pointer; } .cd-go { margin-top: 12px; } .cd-more > div { gap: 12px; } .cd-more .num { white-space: nowrap; }
   .oev { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; text-align: left; width: 100%; font-size: 15px; } .oev.on { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); } .oev .ic { font-size: 24px; } .oev .num { font-size: 13px; white-space: nowrap; }
   .oflou { border-radius: 14px; padding: 11px 13px; margin-top: 10px; background: color-mix(in srgb, var(--acc) 12%, var(--panel)); font-size: 15px; }
-  .oday { --k: var(--gray); border: 2px solid transparent; border-radius: 12px; background: color-mix(in srgb, var(--k) 38%, var(--panel)); min-width: 0; height: 50px; padding: 4px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-  .oday .n { font-size: 12px; font-weight: 700; line-height: 1; } .oday .e { font-size: 17px; line-height: 1.1; }
-  .oday.pv { background: color-mix(in srgb, var(--k) 12%, var(--panel)); border: 1.5px dashed color-mix(in srgb, var(--k) 55%, var(--panel)); }
-  .oday.ev { background: linear-gradient(135deg, #a3253c, #c2410c); color: #fff; } .oday.vide { background: none; opacity: .4; cursor: default; } .oday.off { opacity: .22; } .oday.today { border: 2px solid var(--fg); } .oday.sel { outline: 3px solid var(--fg); outline-offset: 1px; }
   .ot { font-family: var(--round); font-size: 20px; }
 </style>
 </head>
@@ -377,45 +374,37 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
     <div id="derniere"></div>
   </section>
 
-  <section class="page" id="p-objectifs" hidden>
-    <button class="ret" id="ob-ret">‹ Aujourd'hui</button>
-    <div class="label">Mes échéances</div>
-    <div class="col" id="ob-liste" style="gap:8px"></div>
-    <div class="label" id="ob-cal" style="scroll-margin-top:60px">Calendrier à venir</div>
-    <div class="filters" id="ob-types"></div>
-    <div class="card">
-      <div class="mhead"><button id="ob-prev" aria-label="Mois précédent">‹</button><b id="ob-titre"></b><button id="ob-next" aria-label="Mois suivant">›</button></div>
-      <div id="ob-mois"></div>
-      <div class="mgrid" id="ob-grille"></div>
-      <div class="mleg" id="ob-leg"><span><i style="background:var(--gray)"></i>Dans ton programme</span><span><i style="border:1.5px dashed var(--muted)"></i>Prévision</span><span><i style="background:#a3253c"></i>Échéance</span></div>
-      <div class="muted" id="ob-rien" style="text-align:center;margin-top:10px">Le détail des séances de ce mois viendra plus tard.</div>
-    </div>
-    <div class="col" id="ob-detail"></div>
-    <div class="label" id="ob-phl">Phase du plan</div>
-    <div class="col" id="ob-phase"></div>
-  </section>
-
   <section class="page" id="p-semaine" hidden>
-    <div class="seg" id="seg"><button data-v="semaine" class="on" aria-pressed="true">Semaine</button><button data-v="mois" aria-pressed="false">Mois</button></div>
-    <div class="card" id="v-mois" hidden>
-      <div class="mhead"><button id="m-prev" aria-label="Mois précédent">‹</button><b id="m-titre"></b><button id="m-next" aria-label="Mois suivant">›</button></div>
-      <div class="muted" id="m-bilan" style="text-align:center"></div>
-      <div class="mgrid" id="m-grille"></div>
-      <div class="mleg"><span><i style="background:#2f6fde"></i>Course</span><span><i style="background:#a94b92"></i>Renfo</span><span><i style="background:#c25a22"></i>Cardio</span><span><i style="background:var(--soft)"></i>Prévu ou pas coché</span></div>
+    <div class="seg trois" id="seg"><button data-v="semaine" class="on" aria-pressed="true">Semaine</button><button data-v="mois" aria-pressed="false">Mois</button><button data-v="objectifs" aria-pressed="false">Objectifs</button></div>
+    <div class="col" id="v-objectifs" hidden>
+      <div class="label">Mes échéances</div>
+      <div class="col" id="ob-liste" style="gap:8px"></div>
+      <div class="label">Les phases de ton plan</div>
+      <div class="col" id="ob-phase"></div>
     </div>
-    <button class="act2" id="v-avenir">🎯 Voir les mois à venir et mes échéances</button>
-    <div class="card" id="v-semaine">
-      <div style="display:flex;justify-content:space-between;align-items:baseline">
-        <b style="font-size:17px">Ma semaine</b>
-        <span class="muted" id="sem-txt"></span>
+    <div class="col" id="v-mois" hidden>
+      <div class="filters" id="ob-types"></div>
+      <div class="card">
+        <div class="mhead"><button id="m-prev" aria-label="Mois précédent">‹</button><b id="m-titre"></b><button id="m-next" aria-label="Mois suivant">›</button></div>
+        <div class="muted" id="m-bilan" style="text-align:center"></div>
+        <div id="ob-mois"></div>
+        <div class="mgrid" id="m-grille"></div>
+        <div class="mleg" id="ob-leg"><span><i style="background:color-mix(in srgb, var(--blue) 78%, #000)"></i>Fait</span><span><i style="background:color-mix(in srgb, var(--blue) 38%, var(--panel))"></i>Prévu</span><span><i style="border:1.5px dashed var(--muted)"></i>Prévision</span><span><i style="background:#a3253c"></i>Échéance</span></div>
+        <div class="muted" id="ob-rien" style="text-align:center;margin-top:10px">Le détail des séances de ce mois viendra plus tard.</div>
+        <button class="act2" id="m-auj" style="margin-top:12px;padding:10px">Revenir à aujourd'hui</button>
       </div>
+      <div class="col" id="ob-detail"></div>
+    </div>
+    <div class="card" id="v-semaine">
+      <div class="mhead"><button id="sem-prev" aria-label="Semaine précédente">‹</button><b id="sem-titre"></b><button id="sem-next" aria-label="Semaine suivante">›</button></div>
+      <div class="muted" id="sem-txt" style="text-align:center"></div>
       <div class="wbar"><div id="sem-bar"></div></div>
       <div class="week" id="jours" style="margin-top:14px"></div>
     </div>
     <article class="hero" id="jour-choisi"></article>
     <button class="check" id="check"><span class="box">✓</span><span id="check-txt">Marquer comme faite</span></button>
     <div class="card" id="res-jour" hidden></div>
-    <p class="muted">Les sorties enregistrées par ta montre se cochent toutes seules. Coche toi-même le renfo, le cardio et la marche. Pense à sauvegarder tes coches de temps en temps (⚙️ en haut).</p>
+    <p class="muted" id="cal-aide">Les sorties enregistrées par ta montre se cochent toutes seules. Coche toi-même le renfo, le cardio et la marche. Pense à sauvegarder tes coches de temps en temps (⚙️ en haut).</p>
   </section>
 
   <section class="page" id="p-seances" hidden>
@@ -517,7 +506,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
 
 <nav class="tabbar" id="tabbar" hidden>
   <button class="tab on" data-p="aujourdhui"><span class="i">🏠</span>Aujourd'hui</button>
-  <button class="tab" data-p="semaine"><span class="i">📅</span>Semaine</button>
+  <button class="tab" data-p="semaine"><span class="i">📅</span>Calendrier</button>
   <button class="tab" data-p="seances"><span class="i">🏃</span>Séances</button>
   <button class="tab" data-p="stats"><span class="i">📊</span>Stats</button>
   <button class="tab" data-p="nutrition"><span class="i">🍽️</span>Nutrition</button>
@@ -585,12 +574,13 @@ const fait = (d) => runsOn(d).length > 0 || !!coches()[d];
 
 // ===== Navigation =====
 function show(p) {
+  if (p === 'objectifs') { VUE = 'objectifs'; p = 'semaine'; }
   if (p === 'badges') { VSTATS = 'badges'; p = 'stats'; }
   if (!$('p-' + p)) p = 'aujourdhui';
-  document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.p === (p === 'objectifs' ? 'aujourdhui' : p)));
+  document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
   document.querySelectorAll('.page').forEach((s) => s.hidden = s.id !== 'p-' + p);
   try { history.replaceState(null, '', '#' + p); } catch (e) {}
-  if (S.length) { if (p === 'stats') stats(); if (p === 'nutrition') nutrition(); if (p === 'reglages') reglages(); if (p === 'seances') guide(); if (p === 'objectifs') objectifs(); }
+  if (S.length) { if (p === 'stats') stats(); if (p === 'nutrition') nutrition(); if (p === 'reglages') reglages(); if (p === 'seances') guide(); }
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll('.tab').forEach((b) => b.onclick = () => { GUI = null; show(b.dataset.p); });
@@ -599,7 +589,7 @@ document.querySelectorAll('.tab').forEach((b) => b.onclick = () => { GUI = null;
 function exercices(r) { const f = String(r.detail || '').split(/\.\s+/)[0] || ''; return f.replace(/\.$/, '').replace(/^(circuit\s*)?\d\s*(séries?|tours?)\s*:\s*/i, '').split(/,\s*/).map((s) => s.trim()).filter(Boolean); }
 function heroCard(box, r, date, actions) {
   box.replaceChildren();
-  box.className = 'hero ' + (r ? r.type : '');
+  box.className = 'hero ' + (r ? r.type : '') + (r?.e ? ' ev' : '');
   box.append(el('div', 'k', (date === T ? "Aujourd'hui · " : '') + parse(date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })));
   if (!r && runsOn(date).length) { r = { type: 'course', emoji: '🏃', titre: 'Course' }; box.className = 'hero course'; }
   if (!r) { box.append(el('div', 'e', '🗓️'), el('div', 't', date < T ? 'Rien d\'enregistré ce jour-là' : "Rien de prévu pour l'instant")); return; }
@@ -607,7 +597,9 @@ function heroCard(box, r, date, actions) {
   const ph = String(r.detail || '').split(/\.\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
   if (r.type === 'renfo' && ph.length) { const c = el('div', 'chips'); exercices(r).forEach((x) => { const f = fiche(x), b = el(f ? 'button' : 'span', 'chip', x + (f ? ' ⓘ' : '')); if (f) b.onclick = () => ouvrirFiche(x, f); c.append(b); }); box.append(c); ph.shift(); }
   if (ph.length) { const ul = el('ul'); ph.forEach((x) => ul.append(el('li', null, x))); box.append(ul); }
-  const gt = typeDe(r); if (gt && gt.type !== 'repos') { const c = el('div', 'chips'), b = el('button', 'chip', '📖 Comment faire ?'); b.onclick = () => { VSE = 'guide'; GUI = gt.id; show('seances'); }; b.style.border = 0; c.append(b); box.append(c); }
+  if (r.e && r.sur) box.append(el('div', 'chips', '🎯 ' + r.e.nom)); if (r.e?.note) box.append(el('div', 'hn', r.e.note));
+  if (r.gid && !r.sur && !r.e) box.append(el('div', 'hn', '🔮 Prévision : la séance exacte sera fixée dans ton programme de la semaine.'));
+  const gt = r.gid && !(r.e && !/10 km/.test(r.e.nom)) ? GUIDE.find((g) => g.id === r.gid) : r.e ? null : typeDe(r); if (gt && gt.type !== 'repos') { const c = el('div', 'chips'), b = el('button', 'chip', '📖 Comment faire ?'); b.onclick = () => { VSE = 'guide'; GUI = gt.id; show('seances'); }; b.style.border = 0; c.append(b); box.append(c); }
   const runs = runsOn(date);
   if (runs.length) {
     const x = runs[0], c = el('div', 'chips');
@@ -675,7 +667,7 @@ function countdown() {
     fut.slice(1, 4).forEach((x) => { const r = el('div'); r.append(el('span', null, x.emoji + ' ' + x.nom + (x.note ? ' (' + x.note + ')' : '')), el('b', 'num', dans(x))); m.append(r); });
     box.append(m);
   }
-  box.append(el('button', 'act2 cd-go', '🎯 Voir le calendrier à venir'));
+  box.append(el('button', 'act2 cd-go', '🎯 Voir toutes mes échéances'));
 }
 
 // ===== Carte d'une sortie =====
@@ -1205,95 +1197,101 @@ function guideIcone(k, n) {
 }
 $('ic-x').onclick = () => $('icone').close();
 
-// ===== Page Objectifs : échéances et calendrier à venir =====
-let PREV = {}, OMOIS = null, OJOUR = null, OTYPE = '';
+// ===== Calendrier unique : séances passées, programme et prévisions =====
+let PREV = {}, OTYPE = '', LUNV = null;
 const OCAT = [['longue', '🌲', 'Longue', 'var(--c-in)'], ['facile', '🏃', 'Footing', 'var(--blue)'], ['lignes', '⚡', 'Lignes droites', 'var(--c-cy)'], ['seuil', '🔥', 'Seuil', 'var(--green)'], ['fractionne', '🚀', 'Fractionné', 'var(--orange)'], ['dix', '🏁', 'Tests et courses', 'var(--red)'], ['renfo', '💪', 'Renfo', 'var(--renfo)'], ['cardio', '🚶', 'Cardio doux', 'var(--teal)'], ['repos', '😴', 'Repos', 'var(--gray)']];
 const ocat = (id) => OCAT.find((c) => c[0] === (/^renfo/.test(id) ? 'renfo' : id === 'testfc' ? 'dix' : id)) || OCAT[8];
 const evt = (d) => EVENEMENTS.find((e) => e.date === d && !e.flou);
 const phaseDe = (d) => (PREV.phases || []).find((p) => d >= p.debut && d <= p.fin);
 const ecart = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
-function prevu(d) { // séance du jour : programme confirmé d'abord, prévision ensuite
-  const r = plan(d), e = evt(d); if (r) return { id: typeDe(r)?.id || (r.type === 'renfo' ? 'renfoa' : r.type === 'course' ? 'facile' : r.type), titre: r.titre, detail: r.detail, sur: true, e };
-  if (e) return { id: 'dix', titre: e.nom, detail: e.detail || '', e };
-  const f = PREV.jours?.[d]; if (f) return { id: f[0], titre: f[1], detail: '' };
-  const p = phaseDe(d), n = p?.semaines ? ecart(p.depuis || p.debut, d) : -1; if (n < 0) return null;
-  const x = p.semaines[Math.floor(n / 7) % p.semaines.length][n % 7]; return { id: x[0], titre: x[1], detail: '' };
-}
 const finPrev = () => (PREV.phases || []).filter((p) => p.semaines).map((p) => p.fin).sort().pop() || T;
-const quand = (e) => e.flou ? e.note : parse(e.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + (e.note ? ' · ' + e.note : '');
-const dans = (e) => { const j = ecart(T, e.date); return !e.flou ? 'J-' + j : j < 60 ? 'bientôt' : 'dans ~' + Math.round(j / 30.4) + ' mois'; };
-function objectifs() {
-  const fut = EVENEMENTS.filter((e) => e.date >= T), L = $('ob-liste'); L.replaceChildren();
-  if (!OMOIS) { OMOIS = add(T, 4).slice(0, 7); OJOUR = null; }
-  fut.forEach((e) => {
-    const b = el('button', 'oev' + (e.date.slice(0, 7) === OMOIS ? ' on' : '')), t = el('div'); t.append(el('b', null, e.nom), el('div', 'muted', quand(e)));
-    b.append(el('span', 'ic', e.emoji), t, el('span', 'num', dans(e))); b.onclick = () => { OMOIS = e.date.slice(0, 7); OJOUR = e.flou ? null : e.date; OTYPE = ''; objectifs(); $('ob-types').scrollLeft = 0; $('ob-cal').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; L.append(b);
-  });
-  if (!fut.length) L.append(el('div', 'muted', 'Aucun objectif daté pour le moment.'));
-  $('ob-types').replaceChildren(...[['', '', 'Tout'], ...OCAT].map(([k, i, n]) => { const b = el('button', 'filter' + (OTYPE === k ? ' on' : ''), (i ? i + ' ' : '') + n); b.dataset.t = k; b.setAttribute('aria-pressed', OTYPE === k); b.onclick = () => { OTYPE = k; OJOUR = null; const x = $('ob-types').scrollLeft; objectifs(); $('ob-types').scrollLeft = x; }; return b; }));
-  const a = parse(OMOIS + '-01'), nb = new Date(a.getFullYear(), a.getMonth() + 1, 0).getDate(), max = [T, finPrev(), ...fut.map((e) => e.date)].sort().pop().slice(0, 7);
-  const va = (n) => { OMOIS = iso(new Date(a.getFullYear(), a.getMonth() + n, 1)).slice(0, 7); OJOUR = null; objectifs(); };
-  $('ob-titre').textContent = a.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }); $('ob-prev').disabled = OMOIS <= T.slice(0, 7); $('ob-next').disabled = OMOIS >= max; $('ob-prev').onclick = () => va(-1); $('ob-next').onclick = () => va(1);
-  const mb = $('ob-mois'); mb.replaceChildren(); fut.filter((e) => e.flou && e.date.slice(0, 7) === OMOIS).forEach((e) => { const c = el('div', 'oflou'); c.append(el('b', null, e.emoji + ' ' + e.nom), el('div', 'muted', 'Vers cette période (' + e.note + '). ' + (e.detail || ''))); mb.append(c); });
-  const g = $('ob-grille'); g.replaceChildren(); ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((x) => g.append(el('div', 'h', x))); for (let i = 0; i < (a.getDay() + 6) % 7; i++) g.append(el('div'));
-  let vus = 0;
-  for (let i = 0; i < nb; i++) {
-    const d = add(OMOIS + '-01', i), q = d < T ? null : prevu(d), c = q && ocat(q.id), b = el('button', 'oday' + (q?.e ? ' ev' : '') + (q && !q.sur && !q.e ? ' pv' : '') + (d === T ? ' today' : '') + (d === OJOUR ? ' sel' : '') + (!q ? ' vide' : '') + (OTYPE && c?.[0] !== OTYPE && !(OTYPE === 'dix' && q?.e) ? ' off' : ''));
-    if (q) { vus++; b.style.setProperty('--k', c[3]); } b.dataset.d = d; b.disabled = !q;
-    b.append(el('span', 'n', String(i + 1)), el('span', 'e', q ? (q.e ? q.e.emoji : c[1]) : '')); b.setAttribute('aria-label', (i + 1) + ' : ' + (q ? (q.e ? q.e.nom : q.titre) + (q.sur ? '' : ', prévision') : 'rien'));
-    b.onclick = () => { OJOUR = OJOUR === d ? null : d; objectifs(); }; g.append(b);
-  }
-  $('ob-leg').hidden = !vus; $('ob-rien').hidden = vus > 0;
-  const x = $('ob-detail'); x.replaceChildren();
-  const ligne = (d) => { const q = prevu(d), b = el('button', 'exo'); b.append(el('b', null, ocat(q.id)[1] + ' ' + parse(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' })), el('span', 'num', d === T ? "aujourd'hui" : 'J-' + ecart(T, d)), el('span', 'muted', q.titre + (q.sur ? '' : ' (prévision)'))); b.onclick = () => { OMOIS = d.slice(0, 7); OJOUR = d; objectifs(); }; return b; };
-  if (OJOUR) {
-    const q = prevu(OJOUR), c = el('div', 'card stack'), f = GUIDE.find((y) => y.id === q.id);
-    c.append(el('div', 'muted', parse(OJOUR).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (OJOUR > T ? ' · J-' + ecart(T, OJOUR) : '')), el('b', 'ot', (q.e ? q.e.emoji : ocat(q.id)[1]) + ' ' + (q.e ? q.e.nom : q.titre)));
-    if (q.e && q.sur) c.append(el('div', null, q.titre)); if (q.e?.note) c.append(el('div', 'muted', q.e.note)); if (q.e?.detail && q.sur) c.append(el('div', null, q.e.detail)); if (q.detail) c.append(el('div', null, q.detail));
-    c.append(el('div', 'muted', q.sur ? '✓ Dans ton programme' : q.e ? '' : '🔮 Prévision : la séance exacte sera fixée dans ton programme de la semaine.'));
-    if (f && f.type !== 'repos' && (!q.e || /10 km/.test(q.e.nom))) { const b = el('button', 'act2', '📖 Comment faire ?'); b.onclick = () => { VSE = 'guide'; GUI = f.id; show('seances'); }; c.append(b); }
-    x.append(c);
-  } else if (OTYPE) {
-    const c = el('div', 'card'), F = finPrev(), R = []; for (let d = T; d <= F && R.length < 6; d = add(d, 1)) { const q = prevu(d); if (q && (ocat(q.id)[0] === OTYPE || (OTYPE === 'dix' && q.e))) R.push(d); }
-    c.append(...(R.length ? R.map(ligne) : [el('div', 'muted', 'Aucune date prévue pour l\'instant.')])); x.append(el('div', 'label', 'Prochaines dates'), c);
-  }
-  const ph = [...new Set([OMOIS + '-01', OMOIS + '-' + pad(nb)].map((d) => phaseDe(d < T ? T : d)).filter(Boolean))], pb = $('ob-phase'); pb.replaceChildren();
-  ph.forEach((p) => { const c = el('div', 'card stack'); c.append(el('b', null, p.nom), el('div', 'muted', 'Du ' + jm(p.debut) + ' ' + p.debut.slice(0, 4) + ' au ' + jm(p.fin) + ' ' + p.fin.slice(0, 4)), el('div', null, p.but)); pb.append(c); });
-  $('ob-phl').hidden = !ph.length;
+function prevu(d) { // { id, titre, emoji, type, detail, sur } : programme d'abord, échéance, puis prévision (jamais dans le passé)
+  const r = plan(d), e = evt(d);
+  if (r) return { ...r, gid: typeDe(r)?.id || (r.type === 'renfo' ? 'renfoa' : r.type === 'course' ? 'facile' : r.type), sur: true, e };
+  if (d < T) return null;
+  if (e) return { gid: 'dix', type: 'course', emoji: e.emoji, titre: e.nom, detail: e.detail || '', e };
+  let x = PREV.jours?.[d]; const p = phaseDe(d), n = p?.semaines ? ecart(p.depuis || p.debut, d) : -1;
+  if (!x && n >= 0) x = p.semaines[Math.floor(n / 7) % p.semaines.length][n % 7];
+  if (!x) return null;
+  const g = GUIDE.find((y) => y.id === x[0]);
+  return { gid: x[0], type: g?.type || (/^renfo/.test(x[0]) ? 'renfo' : 'course'), emoji: ocat(x[0])[1], titre: x[1], detail: g?.ex ? g.ex.map((y) => y[0]).join(', ') : '' };
 }
-$('ob-ret').onclick = () => show('aujourdhui');
-$('countdown').onclick = () => { OMOIS = null; OTYPE = ''; show('objectifs'); };
-$('v-avenir').onclick = () => { OMOIS = null; OTYPE = ''; show('objectifs'); };
-
-// ===== Calendrier du mois =====
+const quand = (e) => e.flou ? e.note : parse(e.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + (e.note ? ' · ' + e.note : '');
+const dans = (e) => { const j = ecart(T, e.date); return !e.flou ? (j ? 'J-' + j : "aujourd'hui") : j < 60 ? 'bientôt' : 'dans ~' + Math.round(j / 30.4) + ' mois'; };
+function etatJour(d) { // ce qu'on affiche dans une case
+  const q = prevu(d), runs = runsOn(d), km = runs.reduce((s, x) => s + x.distance_km, 0), coche = !runs.length && !!coches()[d] && q && q.type !== 'repos';
+  const id = runs.length && q?.type !== 'course' ? 'facile' : q?.gid, c = id && ocat(id);
+  return { q, runs, km, coche, fait: runs.length > 0 || coche, c, e: q?.e ? q.e.emoji : runs.length && q?.type !== 'course' ? '🏃' : c ? c[1] : '' };
+}
+const vaMois = (m, jour) => { VUE = 'mois'; MOISVU = m; JOUR = jour === undefined ? (m === T.slice(0, 7) ? T : null) : jour; render(); };
+function echeances() {
+  const fut = EVENEMENTS.filter((e) => e.date >= T), L = $('ob-liste'); L.replaceChildren();
+  fut.forEach((e) => { const b = el('button', 'oev'), t = el('div'); t.append(el('b', null, e.nom), el('div', 'muted', quand(e))); b.append(el('span', 'ic', e.emoji), t, el('span', 'num', dans(e))); b.onclick = () => { OTYPE = ''; vaMois(e.date.slice(0, 7), e.flou ? null : e.date); window.scrollTo({ top: 0 }); }; L.append(b); });
+  if (!fut.length) L.append(el('div', 'muted', 'Aucun objectif daté pour le moment.'));
+  const pb = $('ob-phase'); pb.replaceChildren();
+  (PREV.phases || []).forEach((p) => { const on = T >= p.debut && T <= p.fin, c = el('div', 'card stack oph' + (on ? ' on' : '') + (p.fin < T ? ' fini' : '')), n = ecart(p.debut, p.fin) + 1;
+    c.append(el('b', null, (p.fin < T ? '✓ ' : on ? '👉 ' : '') + p.nom), el('div', 'muted', 'Du ' + jm(p.debut) + ' ' + p.debut.slice(0, 4) + ' au ' + jm(p.fin) + ' ' + p.fin.slice(0, 4) + (on ? ' · semaine ' + (Math.floor(ecart(p.debut, T) / 7) + 1) + ' sur ' + Math.round(n / 7) : '')));
+    if (on) { const w = el('div', 'pbar'), i = el('div'); i.style.width = Math.round((ecart(p.debut, T) + 1) / n * 100) + '%'; w.append(i); c.append(w); }
+    if (p.fin >= T) c.append(el('div', null, p.but)); pb.append(c); });
+}
 function calendrier() {
-  const dates = S.map((r) => r.date).concat(P.map((r) => r.date), T).map((d) => d.slice(0, 7)).sort(), min = dates[0], max = dates[dates.length - 1];
-  if (!MOISVU) MOISVU = T.slice(0, 7);
-  const d1 = MOISVU + '-01', a = parse(d1), nb = new Date(a.getFullYear(), a.getMonth() + 1, 0).getDate();
-  const va = (n) => { const d = new Date(a.getFullYear(), a.getMonth() + n, 1); MOISVU = iso(d).slice(0, 7); JOUR = MOISVU === T.slice(0, 7) ? T : iso(d); render(); };
+  const fut = EVENEMENTS.filter((e) => e.date >= T), dates = S.map((r) => r.date).concat(P.map((r) => r.date), T, finPrev(), fut.map((e) => e.date)).map((d) => d.slice(0, 7)).sort(), min = dates[0], max = dates[dates.length - 1], ici = T.slice(0, 7);
+  if (!MOISVU) MOISVU = ici;
+  const d1 = MOISVU + '-01', a = parse(d1), nb = new Date(a.getFullYear(), a.getMonth() + 1, 0).getDate(), va = (n) => vaMois(iso(new Date(a.getFullYear(), a.getMonth() + n, 1)).slice(0, 7));
+  const x0 = $('ob-types').scrollLeft;
+  $('ob-types').replaceChildren(...[['', '', 'Tout'], ...OCAT.slice(0, -1)].map(([k, i, n]) => { const b = el('button', 'filter' + (OTYPE === k ? ' on' : ''), (i ? i + ' ' : '') + n); b.dataset.t = k; b.setAttribute('aria-pressed', OTYPE === k); b.onclick = () => { OTYPE = k; JOUR = k || MOISVU !== ici ? null : T; render(); }; return b; })); $('ob-types').scrollLeft = x0;
   $('m-titre').textContent = a.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-  $('m-prev').disabled = MOISVU <= min; $('m-next').disabled = MOISVU >= max;
-  $('m-prev').onclick = () => va(-1); $('m-next').onclick = () => va(1);
+  $('m-prev').disabled = MOISVU <= min; $('m-next').disabled = MOISVU >= max; $('m-prev').onclick = () => va(-1); $('m-next').onclick = () => va(1);
+  $('m-auj').hidden = MOISVU === ici; $('m-auj').onclick = () => vaMois(ici);
+  const mb = $('ob-mois'); mb.replaceChildren(); fut.filter((e) => e.flou && e.date.slice(0, 7) === MOISVU).forEach((e) => { const c = el('div', 'oflou'); c.append(el('b', null, e.emoji + ' ' + e.nom), el('div', 'muted', 'Vers cette période (' + e.note + '). ' + (e.detail || ''))); mb.append(c); });
   const g = $('m-grille'); g.replaceChildren(); ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((x) => g.append(el('div', 'h', x)));
   for (let i = 0; i < (a.getDay() + 6) % 7; i++) g.append(el('div'));
-  const EMO = { course: '🏃', renfo: '💪', cardio: '🚶' }; let km = 0, sorties = 0, autres = 0;
+  let km = 0, sorties = 0, autres = 0, vus = 0; const av = { course: 0, renfo: 0 };
   for (let i = 0; i < nb; i++) {
-    const d = add(d1, i), r = plan(d), runs = runsOn(d), k = runs.reduce((s, x) => s + x.distance_km, 0), coche = !!coches()[d] && !runs.length && r && r.type !== 'repos';
-    const type = runs.length ? 'course' : coche ? r.type : '';
-    km += k; sorties += runs.length; if (coche) autres++;
-    const b = el('button', 'mday' + (type ? ' f ' + type : '') + (!type && !r ? ' vide' : '') + (d === T ? ' today' : '') + (d === JOUR ? ' sel' : ''));
-    b.append(el('span', 'n', String(i + 1)), el('span', 'e', type ? EMO[type] || '✓' : r ? r.emoji : ''), el('span', 'x', runs.length ? nf(k, 1) : coche ? '✓' : ''));
-    b.setAttribute('aria-label', (i + 1) + ' : ' + (runs.length ? 'course faite, ' + nf(k, 2) + ' km' : coche ? r.titre + ', faite' : r ? r.titre : 'rien'));
-    b.onclick = () => { JOUR = d; render(); };
-    g.append(b);
+    const d = add(d1, i), s = etatJour(d), q = s.q, ok = !OTYPE || s.c?.[0] === OTYPE || (OTYPE === 'dix' && q?.e);
+    km += s.km; sorties += s.runs.length; if (s.coche) autres++; if (s.c) vus++; if (d >= T && !s.fait && q && av[q.type] != null) av[q.type]++;
+    const b = el('button', 'mday' + (s.fait ? ' f' : !s.c ? ' vide' : d < T ? ' rate' : q.e ? ' ev' : q.sur ? '' : ' pv') + (d === T ? ' today' : '') + (d === JOUR ? ' sel' : '') + (ok ? '' : ' off'));
+    if (s.c) b.style.setProperty('--k', s.c[3]); b.dataset.d = d; b.disabled = !s.c;
+    b.append(el('span', 'n', String(i + 1)), el('span', 'e', s.e), el('span', 'x', s.runs.length ? nf(s.km, 1) : s.coche ? '✓' : ''));
+    b.setAttribute('aria-label', (i + 1) + ' : ' + (s.runs.length ? 'course faite, ' + nf(s.km, 2) + ' km' : s.coche ? q.titre + ', faite' : q ? (q.e ? q.e.nom : q.titre) + (d < T ? '' : q.sur ? ', prévu' : ', prévision') : 'rien'));
+    b.onclick = () => { JOUR = d; render(); }; g.append(b);
   }
-  $('m-bilan').textContent = sorties + (sorties > 1 ? ' sorties' : ' sortie') + ' · ' + nf(km, 1) + ' km' + (autres ? ' · ' + autres + (autres > 1 ? ' séances cochées' : ' séance cochée') : '');
+  const pl = (n, m) => n + ' ' + m + (n > 1 ? 's' : ''), B = [];
+  if (MOISVU <= ici && (sorties || autres || MOISVU < ici)) B.push(pl(sorties, 'sortie') + ' · ' + nf(km, 1) + ' km' + (autres ? ' · ' + pl(autres, 'séance') + (autres > 1 ? ' cochées' : ' cochée') : ''));
+  if (av.course + av.renfo) B.push('À venir : ' + pl(av.course, 'course') + ' et ' + pl(av.renfo, 'renfo'));
+  $('m-bilan').replaceChildren(...B.map((t) => el('div', null, t)));
+  $('ob-leg').hidden = !vus; $('ob-rien').hidden = vus > 0;
+  const x = $('ob-detail'); x.replaceChildren(); x.hidden = !(VUE === 'mois' && OTYPE && !JOUR);
+  if (!x.hidden) {
+    const de = (d) => { const s = etatJour(d); return s.c && (s.c[0] === OTYPE || (OTYPE === 'dix' && s.q?.e)) ? s : null; }, A = [], F = [];
+    for (let d = T, f = finPrev(); d <= f && A.length < 5; d = add(d, 1)) { const s = de(d); if (s && !s.fait) A.push(d); }
+    for (let d = T, f = dates[0] + '-01'; d >= f && F.length < 5; d = add(d, -1)) { const s = de(d); if (s?.fait) F.push(d); }
+    const ligne = (d) => { const s = etatJour(d), b = el('button', 'exo'); b.append(el('b', null, s.e + ' ' + parse(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' })), el('span', 'num', s.runs.length ? nf(s.km, 1) + ' km' : s.fait ? '✓' : d === T ? "aujourd'hui" : 'J-' + ecart(T, d)), el('span', 'muted', (s.q?.titre || 'Course') + (s.fait || s.q.sur || s.q.e ? '' : ' (prévision)'))); b.onclick = () => vaMois(d.slice(0, 7), d); return b; };
+    [['À venir', A, 'Aucune date prévue pour l\'instant.'], ['Déjà faites', F, 'Aucune pour l\'instant.']].forEach(([l, R, v]) => { const c = el('div', 'card'); c.append(...(R.length ? R.map(ligne) : [el('div', 'muted', v)])); x.append(el('div', 'label', l), c); });
+  }
 }
-document.querySelectorAll('#seg button').forEach((b) => b.onclick = () => { VUE = b.dataset.v; MOISVU = null; JOUR = T; render(); });
+function semaineVue() { // semaine affichée, avec les flèches
+  const lun = monday(T); if (!LUNV) LUNV = lun;
+  const J = [...Array(7)].map((_, i) => add(LUNV, i)), E = J.map(etatJour), prv = E.filter((s) => s.q && s.q.type !== 'repos'), nf1 = prv.filter((s) => s.fait).length, km = E.reduce((a, s) => a + s.km, 0), dif = ecart(lun, LUNV) / 7;
+  $('sem-titre').textContent = !dif ? 'Cette semaine' : dif === 1 ? 'Semaine prochaine' : dif === -1 ? 'Semaine dernière' : 'Du ' + jm(J[0]) + ' au ' + jm(J[6]);
+  $('sem-txt').textContent = (dif > 0 ? prv.length + (prv.length > 1 ? ' séances prévues' : ' séance prévue') : nf1 + ' / ' + prv.length + ' séances') + (km ? ' · ' + nf(km, 1) + ' km' : '');
+  $('sem-bar').style.width = (prv.length ? nf1 / prv.length * 100 : 0) + '%';
+  const va = (n) => { LUNV = add(LUNV, 7 * n); JOUR = LUNV === lun ? T : LUNV; render(); }, prem = monday([S[0]?.date, P[0]?.date].filter(Boolean).sort()[0] || T);
+  $('sem-prev').disabled = LUNV <= prem; $('sem-next').disabled = add(LUNV, 7) > finPrev(); $('sem-prev').onclick = () => va(-1); $('sem-next').onclick = () => va(1);
+  $('jours').replaceChildren(...J.map((d, i) => {
+    const s = E[i], b = el('button', 'day' + (d === T ? ' today' : '') + (d === JOUR ? ' sel' : '') + (s.fait ? ' fait' : '') + (s.q && !s.q.sur && !s.q.e ? ' pv' : ''));
+    b.append(el('span', 'j', JOURS[parse(d).getDay()]), el('span', 'n', String(parse(d).getDate())), el('span', 'e', s.q?.emoji || s.e || '·'), el('span', 'ok', '✓'));
+    b.setAttribute('aria-label', JOURS[parse(d).getDay()] + ' ' + parse(d).getDate() + (s.q ? ' : ' + s.q.titre : '')); b.onclick = () => { JOUR = d; render(); }; return b;
+  }));
+}
+function glisser(id, av, ap) { let x = 0, y = 0; const c = $(id); c.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true }); c.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) { const b = $(dx > 0 ? av : ap); if (!b.disabled) b.click(); } }, { passive: true }); }
+glisser('v-mois', 'm-prev', 'm-next'); glisser('v-semaine', 'sem-prev', 'sem-next');
+$('countdown').onclick = () => { VUE = 'objectifs'; show('semaine'); render(); };
+document.querySelectorAll('#seg button').forEach((b) => b.onclick = () => { VUE = b.dataset.v; MOISVU = null; LUNV = null; OTYPE = ''; JOUR = T; render(); });
 
 // ===== Rendu =====
 function render() {
-  T = iso(new Date());
+  const hier = T; T = iso(new Date()); if (hier !== T) { JOUR = T; LUNV = MOISVU = null; }
   $('date').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   const h = new Date().getHours();
   $('hello').textContent = (h < 5 || h >= 18 ? 'Bonsoir' : 'Salut') + ' ' + PRENOM;
@@ -1321,32 +1319,34 @@ function render() {
   setV('t-z2', z2, '/ ' + fc.length);
   $('derniere').replaceChildren(); if (S.length) $('derniere').append(carte(S[S.length - 1]));
 
-  if (!JOUR || (VUE === 'semaine' && (JOUR < lun || JOUR > jours[6]))) JOUR = T;
+  if (VUE !== 'mois' && !JOUR) JOUR = T;
+  if (VUE === 'semaine') { if (!LUNV) LUNV = lun; if (JOUR < LUNV || JOUR > add(LUNV, 6)) JOUR = LUNV === lun ? T : LUNV; }
   document.querySelectorAll('#seg button').forEach((b) => { b.classList.toggle('on', b.dataset.v === VUE); b.setAttribute('aria-pressed', b.dataset.v === VUE); });
-  $('v-semaine').hidden = VUE !== 'semaine'; $('v-mois').hidden = VUE !== 'mois';
-  calendrier();
-  $('sem-txt').textContent = faits.length + ' / ' + prevus.length + ' séances';
-  $('sem-bar').style.width = (prevus.length ? faits.length / prevus.length * 100 : 0) + '%';
-  const wk = $('jours'); wk.replaceChildren();
-  jours.forEach((d) => {
-    const r = plan(d), b = el('button', 'day' + (d === T ? ' today' : '') + (d === JOUR ? ' sel' : '') + (runsOn(d).length || (fait(d) && r?.type !== 'repos') ? ' fait' : ''));
-    b.append(el('span', 'j', JOURS[parse(d).getDay()]), el('span', 'n', String(parse(d).getDate())), el('span', 'e', r?.emoji || '·'), el('span', 'ok', '✓'));
-    b.setAttribute('aria-label', JOURS[parse(d).getDay()] + ' ' + parse(d).getDate() + (r ? ' : ' + r.titre : ''));
-    b.onclick = () => { JOUR = d; render(); };
-    wk.append(b);
-  });
-  const rj = plan(JOUR); heroCard($('jour-choisi'), rj, JOUR, rj?.type === 'renfo' && JOUR === T);
+  ['semaine', 'mois', 'objectifs'].forEach((v) => $('v-' + v).hidden = VUE !== v);
+  calendrier(); semaineVue(); echeances();
+  const vj = VUE !== 'objectifs' && !!JOUR; $('jour-choisi').hidden = !vj; $('cal-aide').hidden = !vj || JOUR > T;
+  if (vj) jourChoisi(); else { $('check').hidden = true; $('res-jour').hidden = true; }
+
+  journal();
+  suiteRendu(n, z2);
+}
+function jourChoisi() {
+  const rj = plan(JOUR); heroCard($('jour-choisi'), prevu(JOUR), JOUR, rj?.type === 'renfo' && JOUR === T);
   const ck = $('check'), auto = runsOn(JOUR).length > 0, on = fait(JOUR);
   ck.hidden = !rj || rj.type === 'repos' || JOUR > T;
   ck.className = 'check' + (on ? ' on' : '') + (auto ? ' auto' : '');
   $('check-txt').textContent = auto ? 'Sortie enregistrée par ta montre' : on ? 'Séance faite' : 'Marquer comme faite';
   ck.onclick = auto ? null : () => toggle(JOUR);
   resCarte($('res-jour'), JOUR <= T && on && (rj?.type !== 'repos' || auto) ? JOUR : null);
+}
+function journal() {
 
   const jr = $('journal'); jr.replaceChildren(); let mois = null;
   const list = S.filter((r) => FILTRE === 'z2' ? zone(r.fc_moy) === 2 : FILTRE === 'longues' ? r.distance_km >= 8 : FILTRE === 'mois' ? r.date.slice(0, 7) === T.slice(0, 7) : true).slice().reverse();
   list.forEach((r) => { const m = parse(r.date).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }); if (m !== mois) { mois = m; jr.append(el('div', 'month', m)); } jr.append(carte(r)); });
   if (!list.length) jr.append(el('p', 'muted', 'Aucune séance pour ce filtre.'));
+}
+function suiteRendu(n, z2) {
 
   const km = S.reduce((s, r) => s + r.distance_km, 0), maxD = Math.max(0, ...S.map((r) => r.distance_km)), maxT = Math.max(0, ...S.map((r) => r.duree_min || 0));
   const nb = S.length, ser = Math.max(n, store.get('serie-max', 0)); store.set('serie-max', ser);
@@ -1369,7 +1369,6 @@ function render() {
   if (!$('p-nutrition').hidden) nutrition();
   if (!$('p-reglages').hidden) reglages();
   if (!$('p-seances').hidden) guide();
-  if (!$('p-objectifs').hidden) objectifs();
   if (S.length) $('maj').textContent = 'Dernière sortie enregistrée le ' + parse(S[S.length - 1].date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 }
 document.querySelectorAll('.filter').forEach((b) => b.onclick = () => {
