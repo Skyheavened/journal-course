@@ -290,6 +290,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
   .tab-w th, .tab-w td { text-align: right; padding: 6px 7px; border-bottom: 1px solid var(--line); } .tab-w th:first-child, .tab-w td:first-child { text-align: left; } .tab-w th { color: var(--muted); font-weight: 600; }
   .fold summary { cursor: pointer; font-weight: 700; padding: 2px 0; }
   .q { font-size: 14px; font-weight: 600; margin: 12px 0 6px; }
+  .rbl { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); } .rbs { font-size: 14px; }
   .opts { display: grid; gap: 5px; } .opts.dix { grid-template-columns: repeat(10, 1fr); gap: 3px; } .opts.tri { grid-template-columns: repeat(3, 1fr); }
   .opts button { border: 0; border-radius: 10px; background: var(--soft); min-height: 44px; padding: 0 2px; font-size: 14px; font-weight: 600; min-width: 0; }
   .opts button.on { background: var(--acc); color: var(--on); }
@@ -361,6 +362,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
     <article class="hero" id="hero"></article>
     <div class="col" id="rappels"></div>
     <p class="tip" id="tip" hidden></p>
+    <div class="card" id="rb-auj" hidden></div>
     <div class="card" id="res-auj" hidden></div>
 
     <div class="label">Hydratation</div>
@@ -425,6 +427,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
     </div>
     <article class="hero" id="jour-choisi"></article>
     <button class="check" id="check"><span class="box">✓</span><span id="check-txt">Marquer comme faite</span></button>
+    <div class="card" id="rb-jour" hidden></div>
     <div class="card" id="res-jour" hidden></div>
     <p class="muted" id="cal-aide">Tout ce que ta montre enregistre se coche tout seul, quelques heures après au plus. Le renfo se coche aussi à la fin du chrono. Tu ne coches à la main que ce que tu fais sans montre ni chrono. Pense à sauvegarder tes coches de temps en temps (⚙️ en haut).</p>
   </section>
@@ -1107,7 +1110,7 @@ function nutrition() {
 }
 
 // ===== Sauvegarde =====
-const CLES = /^(coches|ressenti|corps|but-poids|serie-max|matin|renfo|chaussures|ref|theme|mode|eau-\d{4}-\d\d-\d\d|repas-\d{4}-\d\d-\d\d)$/;
+const CLES = /^(coches|ressenti|corps|but-poids|serie-max|matin|renfo|renfo-duree|chaussures|ref|theme|mode|eau-\d{4}-\d\d-\d\d|repas-\d{4}-\d\d-\d\d)$/;
 function sauvegarde() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('os+') && CLES.test(k.slice(3))) o[k.slice(3)] = store.get(k.slice(3), null); } return JSON.stringify({ appli: 'objectif-s-plus', v: 1, date: T, donnees: o }); }
 function restaurer(t) {
   let o; try { o = JSON.parse(t.trim()); } catch (e) { toast('Ce texte n\'est pas une sauvegarde valide'); return; }
@@ -1115,7 +1118,7 @@ function restaurer(t) {
   const obj = (x) => x && typeof x === 'object' && !Array.isArray(x), jour = (x) => Object.fromEntries(Object.entries(x).filter(([k]) => /^\d{4}-\d\d-\d\d$/.test(k)));
   Object.entries(o.donnees).forEach(([k, v]) => {
     if (!CLES.test(k)) return;
-    if (k === 'coches' || k === 'ressenti' || k === 'corps' || k === 'matin' || k === 'renfo') { if (obj(v)) store.set(k, { ...jour(v), ...store.get(k, {}) }); }
+    if (k === 'coches' || k === 'ressenti' || k === 'corps' || k === 'matin' || k === 'renfo' || k === 'renfo-duree') { if (obj(v)) store.set(k, { ...jour(v), ...store.get(k, {}) }); }
     else if (k.startsWith('repas-')) { if (Array.isArray(v) && !store.get(k, []).length) store.set(k, v.filter((r) => obj(r) && typeof r.nom === 'string' && (r.kcal === null || Number.isFinite(r.kcal)))); }
     else if (k === 'chaussures') { if (obj(v) && Array.isArray(v.liste) && !chauss().liste.length) store.set(k, v); }
     else if (k === 'ref') { if (obj(v) && v.km > 0 && v.s > 0 && typeof v.date === 'string' && !store.get(k, null)) store.set(k, v); }
@@ -1329,15 +1332,15 @@ function exo(n) { // clé, cible basse et haute, unité
 }
 const histo = (k) => Object.entries(renfos()).filter(([, r]) => Array.isArray(r?.[k]) && r[k].some(Boolean)).map(([d, r]) => [d, r[k].filter(Boolean)]).sort((a, b) => b[0].localeCompare(a[0]));
 const serTxt = (L, x) => L.map((s) => s[0]).join(' · ') + (x.s ? ' s' : ' rép.') + (L.some((s) => s[1]) ? ' avec ' + String(Math.max(...L.map((s) => s[1] || 0))).replace('.', ',') + ' kg' : '');
-function conseil(x) { // ce qu'on propose pour aujourd'hui, à partir de la dernière séance
-  const h = histo(x.k).find(([d]) => d < T); if (!h) return { r: x.lo, kg: 0, t: 'Première fois : vise ' + (x.hi > x.lo ? x.lo + ' à ' + x.hi : x.lo) + (x.s ? ' s' : '') + (x.cote ? ' de chaque côté' : '') };
+function conseil(x, ref = T) { // ce qu'on propose pour aujourd'hui, à partir de la dernière séance
+  const h = histo(x.k).find(([d]) => d < ref); if (!h) return { r: x.lo, kg: 0, t: 'Première fois : vise ' + (x.hi > x.lo ? x.lo + ' à ' + x.hi : x.lo) + (x.s ? ' s' : '') + (x.cote ? ' de chaque côté' : '') };
   const L = h[1], m = Math.min(...L.map((s) => s[0])), kg = Math.max(...L.map((s) => s[1] || 0)), av = 'Le ' + jm(h[0]) + ' : ' + serTxt(L, x).replace(/\.$/, '') + '. ', dur = ressentis()[h[0]]?.e >= 8, u = x.s ? ' s' : '';
-  if (dur) return { r: m, kg, t: av + 'C\'était dur, garde pareil.' };
-  if (m < x.lo) return { r: m, kg, t: av + 'Vise ' + x.lo + u + ' à chaque série avant d\'augmenter.' };
-  if (m < x.hi) return { r: m + 1, kg, t: av + 'Essaie ' + (m + 1) + u + '.' };
-  if (x.kg && m >= x.hi + 4) return { r: x.lo, kg: kg + 2, t: av + '💪 Ajoute 2 kg et repars à ' + x.lo + '.' };
-  if (m >= x.hi * 2) return { r: m, kg, t: av + 'Très bien, garde ce niveau.' };
-  const p = m + (x.s ? 5 : 2); return { r: p, kg, t: av + '💪 Tu peux monter à ' + p + u + '.' };
+  if (dur) return { r: m, kg, av, t: av + 'C\'était dur, garde pareil.' };
+  if (m < x.lo) return { r: m, kg, av, t: av + 'Vise ' + x.lo + u + ' à chaque série avant d\'augmenter.' };
+  if (m < x.hi) return { r: m + 1, kg, av, t: av + 'Essaie ' + (m + 1) + u + '.' };
+  if (x.kg && m >= x.hi + 4) return { r: x.lo, kg: kg + 2, av, t: av + '💪 Ajoute 2 kg et repars à ' + x.lo + '.' };
+  if (m >= x.hi * 2) return { r: m, kg, av, t: av + 'Très bien, garde ce niveau.' };
+  const p = m + (x.s ? 5 : 2); return { r: p, kg, av, t: av + '💪 Tu peux monter à ' + p + u + '.' };
 }
 function saisieSerie(t) { // réglages sous l'exercice pendant le chrono
   const x = exo(t.ex[t.i]), id = t.s + '|' + t.i; if (t.cid !== id) { const deja = renfos()[T]?.[x.k]?.filter(Boolean).pop(), c = conseil(x); t.cid = id; t.cur = t.s > 1 && deja ? { r: deja[0], kg: deja[1] || 0 } : { r: c.r, kg: c.kg }; t.cons = c.t; }
@@ -1346,6 +1349,30 @@ function saisieSerie(t) { // réglages sous l'exercice pendant le chrono
   $('tm-set').append(w); return t.cons;
 }
 function noterSerie(t) { const x = exo(t.ex[t.i]), o = renfos(), j = o[T] = { ...(o[T] || {}) }, L = j[x.k] = [...(j[x.k] || [])]; while (L.length < t.s) L.push(null); L[t.s - 1] = t.cur.kg ? [t.cur.r, t.cur.kg] : [t.cur.r]; store.set('renfo', o); }
+function resumeRenfo(d) { // ce qui a été noté pendant le chrono ce jour-là
+  const j = renfos()[d]; if (!j) return null;
+  const p = plan(d)?.type === 'renfo' ? plan(d) : null, prv = p ? exercices(p) : [], m = p && /(\d)\s*(?:séries?|tours?)/i.exec(p.detail || ''), nb = m ? +m[1] : 3, vus = new Set(), L = [];
+  const aj = (n) => { const x = exo(n); if (vus.has(x.k)) return; vus.add(x.k); const s = (Array.isArray(j[x.k]) ? j[x.k] : []).filter(Boolean), av = histo(x.k).find(([q]) => q < d), c = s.length ? conseil(x, add(d, 1)) : null; L.push({ n: n.charAt(0).toUpperCase() + n.slice(1), s, x, avant: av && serTxt(av[1], x), suite: c && c.t.slice(c.av.length) }); };
+  prv.forEach(aj); FICHES.forEach((f) => { if (j[f.k.source.replace(/[^a-z]/g, '')]) aj(NOMEX(f)); });
+  if (!L.some((e) => e.s.length)) return null;
+  const faites = L.reduce((a, e) => a + e.s.length, 0), tot = Math.max(faites, prv.length * nb), s = store.get('renfo-duree', {})[d];
+  return { L, faites, tot: p ? tot : faites, s, titre: p ? p.titre : 'Renfo libre' };
+}
+function bilanRenfo(box, d) {
+  const b = d && resumeRenfo(d); box.hidden = !b; box.replaceChildren(); if (!b) return;
+  const r = ressentis()[d] || {}, ph = b.faites + (b.tot > b.faites ? ' séries notées sur ' + b.tot : b.faites > 1 ? ' séries' : ' série') + (b.s >= 60 ? ' en ' + duree(b.s) : '');
+  box.append(el('b', null, '💪 Résumé du renfo'), el('div', 'muted', ph + (r.e ? ' · effort ' + r.e + '/10' : '')));
+  b.L.forEach((e) => { const l = el('div', 'rbl'); l.append(el('b', null, e.n), el('span', 'num', e.s.length ? serTxt(e.s, e.x) : 'pas noté')); if (e.avant && e.s.length) l.append(el('span', 'muted', 'Fois d\'avant : ' + e.avant)); if (e.suite && !(r.e >= 8) && r.d !== 2) l.append(el('span', 'rbs', 'Prochaine fois : ' + e.suite.charAt(0).toLowerCase() + e.suite.slice(1))); box.append(l); });
+  if (r.d === 2) box.append(el('p', null, 'Tu as signalé une douleur : n\'augmente rien et parles-en à Claude avant la prochaine séance.'));
+  else if (r.e >= 8) box.append(el('p', null, 'C\'était dur : garde les mêmes répétitions et charges la prochaine fois.'));
+  const g = el('button', 'act2 p', 'Demander le récap à Claude'); g.style.width = '100%'; g.style.marginTop = '12px';
+  g.onclick = async () => toast(await copier(texteRenfo(d)) ? 'Copié. Colle-le dans le fil d\'entraînement' : 'La copie n\'a pas marché');
+  box.append(g, el('p', 'muted', r.e ? 'Le texte est copié, tu n\'as plus qu\'à le coller dans la conversation.' : 'Note d\'abord ton ressenti juste en dessous, il sera joint.'));
+}
+function texteRenfo(d) {
+  const b = resumeRenfo(d), r = ressentis()[d];
+  return ['Fais-moi le récap de mon renfo du ' + jm(d) + ' : ' + b.titre, b.faites + ' séries notées' + (b.tot > b.faites ? ' sur ' + b.tot : '') + (b.s >= 60 ? ', ' + duree(b.s) : ''), ...b.L.map((e) => '- ' + e.n + ' : ' + (e.s.length ? serTxt(e.s, e.x) + (e.avant ? ' (fois d\'avant : ' + e.avant + ')' : '') : 'pas noté')), ...(r ? ['Ressenti : ' + resTexte(r)] : [])].join('\n');
+}
 function histoFiche(n) { // dans la fiche d'un exercice
   const b = $('fi-h'), x = exo(n); b.replaceChildren(); const H = histo(x.k).slice(0, 6); if (!H.length) return; b.append(el('b', null, 'Mes séances'));
   H.forEach(([d, L]) => { const l = el('div', 'meal'), q = el('button', null, '✕'); q.setAttribute('aria-label', 'Supprimer le ' + jm(d)); q.onclick = () => { const o = renfos(); delete o[d][x.k]; if (!Object.keys(o[d]).length) delete o[d]; store.set('renfo', o); histoFiche(n); render(); }; l.append(el('span', null, jm(d)), el('b', 'num', serTxt(L, x)), q); b.append(l); });
@@ -1512,6 +1539,7 @@ function render() {
     : p?.type === 'renfo' ? '💪 Mouvements lents et contrôlés. Si une douleur apparaît, arrête l\'exercice. Touche un exercice pour voir sa fiche.' : null;
   $('tip').hidden = !tip; if (tip) $('tip').textContent = tip;
   eau(); countdown();
+  bilanRenfo($('rb-auj'), T);
   resCarte($('res-auj'), fait(T) && p?.type !== 'repos' || runsOn(T).length ? T : null);
   const dm = prevu(add(T, 1)), dbox = $('demain'), dt = el('div');
   dt.append(el('div', 't', dm ? dm.titre : "Rien de prévu pour l'instant"));
@@ -1546,6 +1574,7 @@ function jourChoisi() {
   ck.className = 'check' + (on ? ' on' : '') + (auto ? ' auto' : '');
   $('check-txt').textContent = auto ? (sortie ? 'Sortie' : 'Séance') + ' enregistrée par ta montre' : on ? 'Séance faite' : 'Marquer comme faite';
   ck.onclick = auto ? null : () => toggle(JOUR);
+  bilanRenfo($('rb-jour'), JOUR);
   resCarte($('res-jour'), JOUR <= T && on && (rj?.type !== 'repos' || sortie) ? JOUR : null);
 }
 function journal() {
@@ -1613,7 +1642,7 @@ function drawTimer() {
     mn.onclick = () => { t.repos = Math.max(15, t.repos - 15); drawTimer(); }; pl.onclick = () => { t.repos += 15; drawTimer(); };
     s.append('Repos', mn, el('b', 'num', t.repos + ' s'), pl);
     $('tm-go').textContent = "C'est parti"; $('tm-skip').hidden = true;
-    $('tm-go').onclick = () => { bip(); t.phase = 'effort'; drawTimer(); };
+    $('tm-go').onclick = () => { bip(); t.debut = Date.now(); t.phase = 'effort'; drawTimer(); };
   } else if (t.phase === 'effort') {
     $('tm-phase').textContent = 'Série ' + t.s + ' / ' + t.series + ' · exercice ' + (t.i + 1) + ' / ' + t.ex.length;
     $('tm-ex').textContent = t.ex[t.i]; clk.textContent = ''; clk.className = 'clock vide'; $('tm-next').textContent = saisieSerie(t);
@@ -1627,14 +1656,15 @@ function drawTimer() {
   } else {
     $('tm-phase').textContent = 'Terminé'; $('tm-ex').textContent = 'Bravo ' + PRENOM + ' ! 🎉'; clk.textContent = '✅';
     $('tm-next').textContent = t.series + ' séries de ' + t.ex.length + ' exercices.' + (t.libre ? '' : ' Séance cochée.'); $('tm-skip').hidden = true;
-    $('tm-go').textContent = 'Fermer'; $('tm-go').onclick = closeTimer;
+    const rb = Object.keys(renfos()[T] || {}).length > 0;
+    $('tm-go').textContent = rb ? 'Voir mon résumé' : 'Fermer'; $('tm-go').onclick = () => { closeTimer(); if (rb) { render(); show('aujourdhui'); $('rb-auj').scrollIntoView({ block: 'center' }); } };
   }
 }
 function suivant() {
   const t = TM; t.i++;
   if (t.i >= t.ex.length) { t.i = 0; t.s++; }
   if (t.s > t.series) {
-    t.phase = 'fini'; bip(660, 120); setTimeout(() => bip(990, 220), 180);
+    t.phase = 'fini'; if (Object.keys(renfos()[T] || {}).length) store.set('renfo-duree', { ...store.get('renfo-duree', {}), [T]: Math.round((Date.now() - t.debut) / 1000) }); bip(660, 120); setTimeout(() => bip(990, 220), 180);
     if (!t.libre) { const c = coches(); c[T] = true; store.set('coches', c); render(); } drawTimer(); return;
   }
   t.phase = 'repos'; t.left = t.repos; drawTimer();

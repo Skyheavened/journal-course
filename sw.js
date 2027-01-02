@@ -1,5 +1,5 @@
 // Réseau d'abord, cache en secours (pour ouvrir l'appli hors connexion)
-const C = 'objectif-s-plus-v11';
+const C = 'objectif-s-plus-v12';
 self.addEventListener('install', (e) => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n !== C).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
