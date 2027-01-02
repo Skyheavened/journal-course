@@ -348,7 +348,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
   .timer .clock.rest { font-size: 72px; }
   dialog canvas.c3d { width: 100%; height: 230px; } .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; } .duo canvas.c3d { width: 100%; height: 250px; } .dh canvas.c3d { width: 100%; height: 240px; margin: 6px 0; } .musc { display: flex; flex-wrap: wrap; gap: 6px; } .musc span { background: var(--soft); border-radius: 99px; padding: 5px 11px; font-size: 13px; font-weight: 600; }
   .verre { border: 0; background: none; padding: 0; width: 104px; height: 142px; position: relative; display: block; } .verre svg { width: 100%; height: 100%; overflow: visible; display: block; } .verre .niv { transition: transform 1.1s cubic-bezier(.3,1.3,.5,1); } .verre .goutte { opacity: 0; } .water .gros { font-size: 30px; font-weight: 700; line-height: 1.1; } :root[data-verre] .water .gros { font-weight: 400; letter-spacing: -.03em; }
-  .hab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .hab button { border: 1px solid var(--line); background: var(--soft); border-radius: 18px; padding: 12px; min-height: 64px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; font-weight: 600; transition: background .3s, border-color .3s; min-width: 0; } .hab button .ic { font-size: 26px; } .hab button small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; } .hab button.on { background: color-mix(in srgb, var(--green) 26%, var(--panel)); border-color: color-mix(in srgb, var(--green) 60%, transparent); } .hab button.on small { color: var(--green); } .habp { height: 6px; border-radius: 9px; background: var(--soft); overflow: hidden; margin: 2px 0 12px; } .habp i { display: block; height: 100%; background: var(--green); border-radius: 9px; transition: width .6s; }
+  .hab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .hab button { border: 1px solid var(--line); background: var(--soft); border-radius: 18px; padding: 12px; min-height: 64px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; font-weight: 600; transition: background .3s, border-color .3s; min-width: 0; } .hab button .ic { font-size: 26px; } .hab button small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; } .hab button.on { background: color-mix(in srgb, var(--green) 26%, var(--panel)); border-color: color-mix(in srgb, var(--green) 60%, transparent); } .hab button.on small { color: var(--green); } .habp { height: 6px; border-radius: 9px; background: var(--soft); overflow: hidden; margin: 4px 0 6px; } .habp i { display: block; height: 100%; background: var(--green); border-radius: 9px; transition: width .6s; }
   #fete { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; }
   @media (prefers-reduced-motion: no-preference) {
     #ciel i { animation: aur 17s ease-in-out infinite alternate; } #ciel i:nth-child(2) { animation-duration: 23s; animation-direction: alternate-reverse; } #ciel i:nth-child(3) { animation-duration: 29s; } @keyframes aur { 0% { transform: translateX(-9%) skewX(-10deg) scaleY(.9); opacity: .55; } 50% { opacity: 1; } 100% { transform: translateX(9%) skewX(12deg) scaleY(1.15); opacity: .7; } }
@@ -357,6 +357,18 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
     .hab button:active, .btn:active, .act2:active, .tab:active, .chip:active { transform: scale(.96); } .btn, .act2, .tab, .chip { transition: transform .15s; } .hab button.neuf .ic { animation: saut .6s; } @keyframes saut { 35% { transform: scale(1.5) rotate(-12deg); } 65% { transform: scale(.9) rotate(6deg); } }
     .page { animation: none; } .page > * { animation: in .42s cubic-bezier(.2,.8,.3,1) backwards; } .page > :nth-child(2) { animation-delay: .04s; } .page > :nth-child(3) { animation-delay: .08s; } .page > :nth-child(4) { animation-delay: .12s; } .page > :nth-child(5) { animation-delay: .16s; } .page > :nth-child(n+6) { animation-delay: .2s; }
   }
+  /* accueil resserré */
+  .tt { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 16px; min-height: 30px; } .tt .muted { font-size: 13px; white-space: nowrap; }
+  .duo-t { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .duo-t > .card { padding: 14px; min-width: 0; } .duo-t.ed { grid-template-columns: 1fr; }
+  .eau2 { display: flex; flex-direction: column; } .eau-c { flex: 1; display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; } .eau2 .verre { width: 66px; height: 92px; flex: none; } .eau2 .gros { font-size: 26px; font-weight: 700; white-space: nowrap; } :root[data-verre] .eau2 .gros { font-weight: 400; letter-spacing: -.03em; } .eau2 .wbtns .btn { min-height: 44px; padding: 8px 12px; font-size: 15px; } .eau2 .wbtns #w-minus { width: 44px; justify-content: center; }
+  #habitudes .hab { grid-template-columns: 1fr; gap: 6px; margin-top: 6px; } #habitudes .hab button { min-height: 44px; padding: 6px 10px; border-radius: 14px; gap: 7px; font-size: 14px; line-height: 1.15; padding: 6px 8px; } #habitudes .hab button .ic { font-size: 19px; } #habitudes .hab button small { display: none; } #habitudes .hab button .ic { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; } #habitudes .hab button > span:last-child { min-width: 0; } #habitudes .hab button.on .ic { background: var(--green); color: #0b2415; font-size: 15px; font-weight: 800; }
+  .plume { border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 600; padding: 8px 0 8px 10px; margin: -6px 0; min-height: 44px; }
+  .sem7 { display: block; width: 100%; text-align: left; color: inherit; font: inherit; padding: 14px; } .sem7 .js { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0; text-align: center; } .sem7 .js > span { font-size: 12px; color: var(--muted); font-weight: 600; } .sem7 .js i { font-style: normal; display: grid; place-items: center; width: 36px; height: 36px; max-width: 100%; margin: 5px auto 0; border-radius: 50%; background: var(--soft); font-size: 16px; color: var(--fg); } .sem7 .js .ok i { background: var(--green); color: #0b2415; font-weight: 800; } .sem7 .js .auj { color: var(--fg); } .sem7 .js .auj i { box-shadow: 0 0 0 2px var(--acc); } .sem7 .js .rat i { opacity: .45; } .sem7 .dm { font-size: 14px; line-height: 1.35; }
+  .obj1 { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; color: inherit; font: inherit; padding: 12px 14px; } .obj1 .j { font-size: 28px; font-weight: 700; line-height: 1; } :root[data-verre] .obj1 .j { font-weight: 400; letter-spacing: -.03em; } .obj1 .j small { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-left: 4px; }
+  .hero .cond { font-size: 15px; line-height: 1.35; opacity: .95; margin-top: 4px; } .hero .res1 { font-size: 15px; line-height: 1.4; margin-top: 8px; opacity: .92; } .hero details, #rb-auj details { margin-top: 10px; position: relative; z-index: 1; } .hero summary, #rb-auj summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 15px; min-height: 44px; display: flex; align-items: center; } .hero summary::-webkit-details-marker, #rb-auj summary::-webkit-details-marker { display: none; } .hero summary::after, #rb-auj summary::after { content: "›"; margin-left: 8px; transition: transform .2s; font-size: 19px; } .hero details[open] summary::after, #rb-auj details[open] summary::after { transform: rotate(90deg); }
+  #hero.a3d canvas.c3d { height: 172px; width: 128px; } #hero .hero-actions { margin-top: 8px; } #hero .t { margin-top: 8px; } #hero .hero-actions .btn { flex: 1 1 auto; justify-content: center; padding-left: 14px; padding-right: 14px; } #rb-auj .duo canvas.c3d { height: 190px; }
+  .res-ok { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; } .res-ok .act2 { width: auto; padding: 10px 14px; }
+  @media (max-width: 345px) { .eau-c { gap: 8px; } .eau2 .verre { width: 52px; height: 74px; } .eau2 .gros { font-size: 22px; } }
 </style>
 </head>
 <body>
@@ -385,43 +397,19 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
   <section class="page" id="p-aujourdhui">
     <div id="matin"></div>
     <article class="hero" id="hero"></article>
-    <div class="col" id="rappels"></div>
-    <p class="tip" id="tip" hidden></p>
     <div class="card" id="rb-auj" hidden></div>
     <div class="card" id="res-auj" hidden></div>
-
-    <div class="label">Hydratation</div>
-    <div class="card water">
-      <button class="verre" id="verre" aria-label="Ajouter un verre d'eau"></button>
-      <div>
-        <div class="gros" id="eau-l"></div>
-        <div class="muted" id="eau-t" style="margin:2px 0 12px"></div>
-        <div class="wbtns">
-          <button class="btn" id="w-minus" aria-label="Retirer un verre">−</button>
-          <button class="btn add" id="w-plus">💧 Un verre</button>
-        </div>
+    <button class="card sem7" id="sem7" aria-label="Voir ma semaine dans le calendrier"></button>
+    <div class="duo-t" id="duo-t">
+      <div class="card eau2">
+        <div class="tt"><b>Eau</b><span class="muted" id="eau-t"></span></div>
+        <div class="eau-c"><button class="verre" id="verre" aria-label="Ajouter un verre d'eau"></button><div class="gros" id="eau-l"></div></div>
+        <div class="wbtns"><button class="btn" id="w-minus" aria-label="Retirer un verre">−</button><button class="btn add" id="w-plus" aria-label="Ajouter un verre">💧 +1</button></div>
       </div>
+      <div class="card" id="habitudes"></div>
     </div>
-
-    <div class="label">Habitudes du jour</div>
-    <div class="card" id="habitudes"></div>
-
-    <div class="label">Prochain objectif</div>
-    <div class="card" id="countdown"></div>
-
-    <div class="label">Demain</div>
-    <div class="card next" id="demain"></div>
-
-    <div class="label">Cette semaine</div>
-    <div class="tiles">
-      <div class="tile"><div class="l">Séances faites</div><div class="v" id="t-sem">—</div></div>
-      <div class="tile"><div class="l">Km cette semaine</div><div class="v" id="t-kmsem">—</div></div>
-      <div class="tile"><div class="l">Km depuis la reprise</div><div class="v" id="t-km">—</div></div>
-      <div class="tile"><div class="l">Sorties en zone 2</div><div class="v" id="t-z2">—</div></div>
-    </div>
-
-    <div class="label">Dernière sortie</div>
-    <div id="derniere"></div>
+    <button class="card obj1" id="countdown"></button>
+    <div class="col" id="rappels"></div>
   </section>
 
   <section class="page" id="p-semaine" hidden>
@@ -639,6 +627,7 @@ function show(p) {
   PAGE = p; document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
   document.querySelectorAll('.page').forEach((s) => s.hidden = s.id !== 'p-' + p);
   try { history.replaceState(null, '', '#' + p); } catch (e) {}
+  $('maj').hidden = p === 'aujourdhui';
   if (S.length) { if (p === 'stats') stats(); if (p === 'nutrition') nutrition(); if (p === 'reglages') reglages(); if (p === 'seances') guide(); phrase(); }
   window.scrollTo({ top: 0 });
 }
@@ -646,6 +635,7 @@ document.querySelectorAll('.tab').forEach((b) => b.onclick = () => { GUI = null;
 
 // ===== Grande carte d'une séance =====
 function exercices(r) { const f = String(r.detail || '').split(/\.\s+/)[0] || ''; return f.replace(/\.$/, '').replace(/^(circuit\s*)?\d\s*(séries?|tours?)\s*:\s*/i, '').split(/,\s*/).map((s) => s.trim()).filter(Boolean); }
+let HDET = null, RBO = null, RESO = null;
 function heroCard(box, r, date, actions) {
   box.replaceChildren();
   box.className = 'hero ' + (r ? r.type : '') + (r?.e ? ' ev' : '');
@@ -654,13 +644,16 @@ function heroCard(box, r, date, actions) {
   if (!r) { box.append(el('div', 'e', '🗓️'), el('div', 't', date < T ? 'Rien d\'enregistré ce jour-là' : "Rien de prévu pour l'instant")); return; }
   const s3 = r.type === 'renfo' ? exercices(r).map(ex3).filter(Boolean) : r.type === 'course' || runsOn(date).length ? [COURSE3] : r.type === 'cardio' ? [MARCHE3] : [];
   if (s3.length) { const cad = runsOn(date)[0]?.det?.cadence; box.classList.add('a3d'); box.append(corps3({ suite: s3, cad: cad || 0, zoom: 1.12 })); }
-  box.append(el('div', 'e', r.emoji || '•'), el('div', 't', r.titre));
+  box.append(el('div', 'e', r.emoji || '•'));
+  const court = box.id === 'hero', mt = court && /^(.*?)\s*\(((?:si|sauf)\b.*)\)\s*$/i.exec(r.titre); box.append(el('div', 't', mt ? mt[1] : court ? r.titre.replace(/,\s*\d\s*séries.*$/, '') : r.titre)); if (mt) box.append(el('div', 'cond', '⚠️ ' + mt[2].charAt(0).toUpperCase() + mt[2].slice(1)));
   const ph = String(r.detail || '').split(/\.\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
+  const B0 = box; if (court && ph.length) { const d = el('details'); box.append(el('div', 'res1', r.type === 'renfo' ? exercices(r).length + ' exercices' + (ph[1] ? ' · ' + ph[1] : '') : ph[0])); d.open = HDET === T; d.ontoggle = () => HDET = d.open ? T : null; d.append(el('summary', null, r.type === 'renfo' ? 'Voir les exercices' : 'Voir les consignes')); box = d; }
   if (r.type === 'renfo' && ph.length) { const c = el('div', 'chips'); exercices(r).forEach((x) => { const f = fiche(x), b = el(f ? 'button' : 'span', 'chip', x + (f ? ' ⓘ' : '')); if (f) b.onclick = () => ouvrirFiche(x, f); c.append(b); }); box.append(c); ph.shift(); }
   if (ph.length) { const ul = el('ul'); ph.forEach((x) => ul.append(el('li', null, x))); box.append(ul); }
   if (r.e && r.sur) box.append(el('div', 'chips', '🎯 ' + r.e.nom)); if (r.e?.note) box.append(el('div', 'hn', r.e.note));
   if (r.gid && !r.sur && !r.e) box.append(el('div', 'hn', '🔮 Prévision : la séance exacte sera fixée dans ton programme de la semaine.'));
   const gt = r.gid && !(r.e && !/10 km/.test(r.e.nom)) ? GUIDE.find((g) => g.id === r.gid) : r.e ? null : typeDe(r); if (gt && gt.type !== 'repos') { const c = el('div', 'chips'), b = el('button', 'chip', '📖 Comment faire ?'); b.onclick = () => { VSE = 'guide'; GUI = gt.id; show('seances'); }; b.style.border = 0; c.append(b); box.append(c); }
+  if (box !== B0) { const tip = r.type === 'course' ? '🗣️ Le test de la parole passe avant la montre : tu dois pouvoir faire des phrases entières.' : r.type === 'renfo' ? '💪 Mouvements lents et contrôlés. Si une douleur apparaît, arrête l\'exercice.' : ''; if (tip) box.append(el('div', 'hn', tip)); B0.append(box); box = B0; }
   const runs = runsOn(date);
   if (runs.length) {
     const x = runs[0], c = el('div', 'chips');
@@ -672,10 +665,10 @@ function heroCard(box, r, date, actions) {
   if (acts.length) { const c = el('div', 'chips'); acts.forEach((a) => c.append(el('span', 'chip', txtAct(a)))); box.append(c); }
   if (actions) {
     const a = el('div', 'hero-actions');
-    if (r.type === 'renfo') { const b = el('button', 'btn white', '⏱️ Lancer le chrono'); b.onclick = () => openTimer(r); a.append(b); }
+    if (r.type === 'renfo' && !(court && fait(date))) { const b = el('button', 'btn white', '⏱️ Lancer le chrono'); b.onclick = () => openTimer(r); a.append(b); }
     if (actDe(date) && !runs.length) a.append(el('span', 'chip', '✅ Enregistrée par ta montre'));
     else if (r.type !== 'repos' && !runs.length) {
-      const on = !!coches()[date], b = el('button', 'btn ' + (on ? 'done' : 'ghost'), on ? '✓ Séance faite' : 'Marquer comme faite');
+      const on = !!coches()[date], b = el('button', 'btn ' + (on ? 'done' : 'ghost'), on ? '✓ Séance faite' : court && r.type === 'renfo' ? 'Déjà faite' : 'Marquer comme faite');
       b.onclick = () => toggle(date);
       a.append(b);
     }
@@ -702,7 +695,7 @@ function eau(ajout) {
   const k = 'eau-' + T, n = store.get(k, 0), v = $('verre');
   if (!v.firstChild) v.innerHTML = '<svg viewBox="0 0 104 142" aria-hidden="true"><defs><clipPath id="cv"><path d="M15 12L24 128Q25 134 31 134H73Q79 134 80 128L89 12Z"/></clipPath><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc4ff"/><stop offset="1" stop-color="#2f6fe0"/></linearGradient></defs><path class="goutte" d="M52 2q7 10 7 15a7 7 0 0 1-14 0q0-5 7-15z" fill="#6fc4ff"/><g clip-path="url(#cv)"><g class="niv"><path class="v2" d="M0 4q20-8 40 0t40 0t40 0t40 0t40 0V150H0Z" fill="#6fc4ff" opacity=".5"/><path class="v1" d="M0 4q20 7 40 0t40 0t40 0t40 0t40 0V150H0Z" fill="url(#gv)"/><circle class="b" cx="38" cy="104" r="2.6" fill="#fff"/><circle class="b" cx="60" cy="112" r="1.8" fill="#fff"/><circle class="b" cx="50" cy="96" r="2.2" fill="#fff"/></g></g><path d="M12 8L22 129Q23 137 31 137H73Q81 137 82 129L92 8" fill="rgba(255,255,255,.07)" stroke="currentColor" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/><path d="M22 20L30 118" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><ellipse cx="52" cy="8" rx="40" ry="4" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/></svg>';
   v.querySelector('.niv').style.transform = 'translateY(' + (132 - 112 * Math.min(1, n / EAU_OBJ)) + 'px)';
-  $('eau-l').textContent = nf(n * 0.25, 2).replace(/,?0+$/, '') + ' L'; $('eau-t').textContent = n >= EAU_OBJ ? 'Objectif de 2,5 L atteint ✓' : n + ' / ' + EAU_OBJ + ' verres · objectif 2,5 L';
+  $('eau-l').textContent = nf(n * 0.25, 2).replace(/,?0+$/, '') + ' L'; $('eau-t').textContent = n >= EAU_OBJ ? 'objectif ✓' : 'sur 2,5 L';
   if (ajout) { v.classList.remove('plus'); void v.offsetWidth; v.classList.add('plus'); if (n === EAU_OBJ) fete(); }
   const plus = () => { store.set(k, store.get(k, 0) + 1); eau(true); }; $('w-plus').onclick = plus; v.onclick = plus;
   $('w-minus').onclick = () => { store.set(k, Math.max(0, store.get(k, 0) - 1)); eau(); };
@@ -716,11 +709,10 @@ function habitudes(neuf) {
   const box = $('habitudes'), H = habs(), j = H.jours[T] || {}, n = H.liste.filter((x) => j[x[0]]).length; box.replaceChildren();
   const g = el('div', 'hab'), p = el('div', 'habp'), i = el('i'); i.style.width = (H.liste.length ? n / H.liste.length * 100 : 0) + '%'; p.append(i);
   const suite = (id) => { let d = (H.jours[T] || {})[id] ? T : add(T, -1), c = 0; while ((H.jours[d] || {})[id]) { c++; d = add(d, -1); } return c; };
-  H.liste.forEach(([id, e, nom]) => { const on = !!j[id], b = el('button', (on ? 'on' : '') + (neuf === id ? ' neuf' : '')), t = el('span'), c = suite(id); t.append(nom, el('small', null, HABM ? 'Toucher pour retirer' : on ? '✓ Fait' + (c > 1 ? ' · ' + c + ' jours' : '') : c ? c + (c > 1 ? ' jours' : ' jour') + ' de suite' : 'À faire')); b.append(el('span', 'ic', HABM ? '🗑️' : e), t); b.setAttribute('aria-pressed', on);
+  H.liste.forEach(([id, e, nom]) => { const on = !!j[id], b = el('button', (on ? 'on' : '') + (neuf === id ? ' neuf' : '')), t = el('span'), c = suite(id); t.append(nom, el('small', null, HABM ? 'Toucher pour retirer' : on ? '✓ Fait' + (c > 1 ? ' · ' + c + ' jours' : '') : c ? c + (c > 1 ? ' jours' : ' jour') + ' de suite' : 'À faire')); b.append(el('span', 'ic', HABM ? '🗑️' : on ? '✓' : e), t); b.setAttribute('aria-pressed', on);
     b.onclick = () => { const A = habs(); if (HABM) { A.liste = A.liste.filter((x) => x[0] !== id); store.set('habitudes', A); habitudes(); return; } const q = A.jours[T] = { ...(A.jours[T] || {}) }; if (q[id]) delete q[id]; else q[id] = 1; if (!Object.keys(q).length) delete A.jours[T]; store.set('habitudes', A); habitudes(id); if (q[id] && A.liste.every((x) => q[x[0]])) fete(); }; g.append(b); });
-  box.append(el('div', 'muted', !H.liste.length ? 'Ajoute ta première habitude.' : n === H.liste.length ? 'Tout est fait aujourd\'hui, bravo.' : n + ' sur ' + H.liste.length), p, g);
+  $('duo-t').classList.toggle('ed', HABM); const tt = el('div', 'tt'), m = el('button', 'plume', HABM ? 'Terminé' : '✏️'); m.setAttribute('aria-label', HABM ? 'Terminer' : 'Modifier mes habitudes'); m.onclick = () => { HABM = !HABM; habitudes(); }; tt.append(el('b', null, 'Habitudes'), m); box.append(tt); if (HABM) box.append(el('div', 'muted', 'Touche une habitude pour la retirer.')); box.append(p, g);
   if (HABM) { const f = el('form'), a = el('input', 'field'), ok = el('button', 'act2 p', 'Ajouter'); f.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px'; ok.style.width = 'auto'; a.placeholder = 'Nouvelle habitude'; a.maxLength = 30; a.setAttribute('aria-label', 'Nouvelle habitude'); f.append(a, ok); f.onsubmit = (e) => { e.preventDefault(); const t = a.value.trim(), A = habs(); if (!t || A.liste.length >= 8) return; const m = /^(\p{Extended_Pictographic}\uFE0F?)\s*(.+)$/u.exec(t); A.liste = [...A.liste, ['h' + Date.now(), m ? m[1] : '⭐', m ? m[2] : t]]; store.set('habitudes', A); habitudes(); }; box.append(f); }
-  const m = el('button', 'act2', HABM ? 'Terminé' : 'Modifier mes habitudes'); m.style.marginTop = '12px'; m.onclick = () => { HABM = !HABM; habitudes(); }; box.append(m);
 }
 // ===== Confettis =====
 function fete() {
@@ -739,21 +731,22 @@ let p3 = null;
 const charge3 = () => p3 = p3 || new Promise((ok, non) => { const s = el('script'); s.src = 'corps/corps3d.js'; s.onload = ok; s.onerror = () => { p3 = null; s.remove(); non(); }; document.head.append(s); });
 function corps3(o, c) { c = c || el('canvas', 'c3d'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', o.nom || 'Démonstration du mouvement en 3D'); charge3().then(() => { c.v3 = Corps3D.montre(c, o); }).catch(() => c.remove()); return c; }
 
+// ===== Ma semaine en un coup d'œil =====
+function semaine7() {
+  const box = $('sem7'), lun = monday(T), D = [...Array(7)].map((_, i) => add(lun, i)), E = D.map(etatJour), prv = E.filter((s) => s.q && s.q.type !== 'repos'), km = E.reduce((a, s) => a + s.km, 0), t = el('div', 'tt'), js = el('div', 'js'); box.replaceChildren();
+  t.append(el('b', null, 'Ma semaine'), el('span', 'muted', prv.filter((s) => s.fait).length + ' / ' + prv.length + ' séances · ' + nf(km, 1) + ' km'));
+  E.forEach((s, i) => { const d = D[i], r = !s.q || s.q.type === 'repos', x = el('span', (s.fait ? 'ok' : d < T ? 'rat' : '') + (d === T ? ' auj' : ''), 'LMMJVSD'[i]); x.append(el('i', null, s.fait ? '✓' : r ? '😴' : s.e || s.q.emoji || '•')); js.append(x); });
+  const dm = prevu(add(T, 1)), l = el('div', 'dm'); l.append(el('b', null, 'Demain : '), dm ? dm.titre : 'rien de prévu'); box.append(t, js, l);
+  box.onclick = () => { VUE = 'semaine'; LUNV = null; JOUR = T; show('semaine'); render(); };
+}
+
 // ===== Compte à rebours =====
 function countdown() {
   const box = $('countdown'); box.replaceChildren();
   const fut = EVENEMENTS.filter((e) => e.date >= T), j = (e) => Math.round((parse(e.date) - parse(T)) / 864e5);
   if (!fut.length) { box.append(el('div', 'muted', 'Aucun objectif daté pour le moment.')); return; }
-  const e = fut[0], top = el('div', 'cd'), big = el('div', 'big'), txt = el('div');
-  big.append(el('b', null, String(j(e))), el('span', null, j(e) > 1 ? 'jours' : 'jour'));
-  txt.append(el('div', 'n', e.emoji + ' ' + e.nom), el('div', 'muted', quand(e)));
-  top.append(big, txt); box.append(top);
-  if (fut.length > 1) {
-    const m = el('div', 'cd-more');
-    fut.slice(1, 4).forEach((x) => { const r = el('div'); r.append(el('span', null, x.emoji + ' ' + x.nom + (x.note ? ' (' + x.note + ')' : '')), el('b', 'num', dans(x))); m.append(r); });
-    box.append(m);
-  }
-  box.append(el('button', 'act2 cd-go', '🎯 Voir toutes mes échéances'));
+  const e = fut[0], n = el('div', 'j', String(j(e))), t = el('div'); n.append(el('small', null, j(e) > 1 ? 'jours' : 'jour'));
+  t.append(el('b', null, e.emoji + ' ' + e.nom), el('div', 'muted', quand(e))); box.append(n, t, el('span', 'ch', '›'));
 }
 
 // ===== Carte d'une sortie =====
@@ -842,12 +835,14 @@ function resCarte(box, d) {
   box.hidden = !d; if (!d) { box.replaceChildren(); return; }
   if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
   const r = ressentis()[d] || {}, set = (k, v) => { const a = ressentis(), x = a[d] = { ...(a[d] || {}) }; if (x[k] === v) delete x[k]; else x[k] = v; if (k === 'd' && !x.d) delete x.ou; if (!Object.keys(x).length) delete a[d]; store.set('ressenti', a); render(); };
+  if (r.e && r.j != null && r.d != null && r.d !== 2 && RESO !== d) { const g = el('div', 'res-ok'), t = el('div'), b = el('button', 'act2', 'Modifier'); t.append(el('b', null, '✓ Ressenti noté'), el('div', 'muted', resTexte(r))); b.onclick = () => { RESO = d; resCarte(box, d); }; g.append(t, b); box.replaceChildren(g); return; }
   box.replaceChildren(el('b', null, 'Comment s\'est passée la séance ?'));
   const q = (t, cls, labs, k, base) => {
     const g = el('div', 'opts ' + cls); g.setAttribute('role', 'group'); g.setAttribute('aria-label', t);
     labs.forEach((l, i) => { const v = i + base, b = el('button', r[k] === v ? 'on' : '', l); b.setAttribute('aria-pressed', r[k] === v); b.onclick = () => set(k, v); g.append(b); });
     box.append(el('div', 'q', t), g);
   };
+  if (!(r.e && r.j != null && r.d != null)) RESO = d;
   q('Effort (1 = très facile, 10 = à fond)', 'dix', [...Array(10)].map((_, i) => String(i + 1)), 'e', 1);
   q('Jambes', 'tri', JAMBES, 'j', 0); q('Douleurs', 'tri', DOUL, 'd', 0);
   if (r.d) {
@@ -1301,8 +1296,7 @@ function phrase() {
   let a = '', b = '', c = [];
   if (PAGE === 'aujourdhui') {
     const m = matins()[T], n = m ? avis(m, T).n : null, q = prevu(T), N = { longue: 'Sortie longue au programme.', facile: 'Footing au programme.', lignes: 'Lignes droites au programme.', seuil: 'Séance au seuil.', fractionne: 'Fractionné au programme.', dix: 'Jour de course.', renfo: 'Renfo au programme.', cardio: 'Cardio doux au programme.', repos: 'Jour de repos.' };
-    a = fait(T) && q?.type !== 'repos' || runsOn(T).length ? 'Séance faite, bravo.' : n === 2 ? 'On se repose.' : n === 1 ? 'On allège aujourd\'hui.' : q ? (q.e ? q.e.nom + '.' : N[ocat(q.gid)[0]]) : 'Journée libre.'; b = e && e.date !== T ? dansJ(e) : '';
-    c = [nf(km, 1) + ' km cette semaine', reste ? pl(reste, 'séance') + ' à faire' : 'semaine bouclée']; if (m?.h != null) c.push('sommeil ' + Math.floor(m.h) + ' h ' + pad(Math.round(m.h % 1 * 60)));
+    a = fait(T) && q?.type !== 'repos' || runsOn(T).length ? 'Séance faite, bravo.' : n === 2 ? 'On se repose.' : n === 1 ? 'On allège aujourd\'hui.' : q ? (q.e ? q.e.nom + '.' : N[ocat(q.gid)[0]]) : 'Journée libre.'; b = e && e.date === T ? dansJ(e) : ''; c = []; if (m?.h != null) c.push('sommeil ' + Math.floor(m.h) + ' h ' + pad(Math.round(m.h % 1 * 60)));
   } else if (PAGE === 'semaine') {
     if (VUE === 'objectifs') { a = e ? dansJ(e) : 'Pas d\'échéance datée.'; b = fut[1] ? 'Ensuite : ' + fut[1].nom + '.' : ''; const p = phaseDe(T); if (p) c = ['Phase en cours : ' + p.nom]; }
     else { a = nf(km, 1) + ' km cette semaine.'; b = reste ? 'Encore ' + pl(reste, 'séance') + '.' : 'Semaine bouclée.'; const p = prevu(add(T, 1)); if (p) c = ['demain : ' + p.titre.replace(/\s*\(.*$/, '')]; }
@@ -1374,9 +1368,10 @@ function carteMatin() {
     }; a.append(x, ok); box.append(a); return;
   }
   const ouvre = () => { MATIN = m ? { ...m, th: m.h != null ? Math.floor(m.h) + 'h' + pad(Math.round(m.h % 1 * 60)) : '', tvfc: m.vfc != null ? String(m.vfc) : '' } : {}; carteMatin(); };
+  if (!m && new Date().getHours() >= 14) { box.className = ''; box.hidden = true; return; } box.hidden = false;
   if (!m) { const b = el('button', 'act2', '☀️ Faire mon bilan du matin'); b.id = 'mt-go'; b.onclick = ouvre; box.className = ''; box.append(b); return; }
   const A = avis(m, T), [i, t, k] = AVIS[A.n], h = el('div', 'av'), b = el('button', 'act2', 'Modifier'); box.className = 'card stack avis'; box.style.setProperty('--k', k);
-  h.append(el('span', 'ai', i), el('b', null, t), b); b.onclick = ouvre; box.append(h, el('div', null, A.t), signaux()); if (A.pq.length) box.append(el('div', 'muted', 'À cause de : ' + A.pq.join(', ') + '.')); box.append(el('div', 'muted', 'Conseil automatique, pas un avis médical. Écoute d\'abord ton corps.'));
+  h.append(el('span', 'ai', i), el('b', null, t), b); b.onclick = ouvre; const dt = el('details'), D = box; box.append(h, el('div', null, A.t)); dt.append(el('summary', 'muted', 'Pourquoi ce conseil ?'), signaux()); if (A.pq.length) dt.append(el('div', 'muted', 'À cause de : ' + A.pq.join(', ') + '.')); D.append(dt); dt.append(el('div', 'muted', 'Conseil automatique, pas un avis médical. Écoute d\'abord ton corps.'));
 }
 
 // ===== Suivi du renfo : répétitions et charge de chaque série =====
@@ -1420,12 +1415,13 @@ function bilanRenfo(box, d) {
   box.append(el('b', null, '💪 Résumé du renfo'), el('div', 'muted', ph + (r.e ? ' · effort ' + r.e + '/10' : '')));
   const mu = {}; b.L.forEach((e) => { const x = ex3(e.n); if (x) Object.entries(x.m).forEach(([k, v]) => mu[k] = (mu[k] || 0) + v * e.s.length); }); const mx = Math.max(...Object.values(mu), 1); Object.keys(mu).forEach((k) => mu[k] = mu[k] / mx);
   if (Object.keys(mu).length) { const D = el('div', 'duo'), m = el('div', 'musc'), I = {}; Object.entries(mu).forEach(([k, v]) => I[k] = .35 + .65 * v); D.append(corps3({ g: 'debout', m: I, nom: 'Muscles travaillés, de face' }), corps3({ g: 'debout', m: I, dy: Math.PI, nom: 'Muscles travaillés, de dos' })); musTxt(mu).forEach((n) => m.append(el('span', null, n))); box.append(D, m); }
+  const B0 = box; if (box.id === 'rb-auj') { const d = el('details'); d.open = RBO === T; d.ontoggle = () => RBO = d.open ? T : null; d.append(el('summary', null, 'Voir le détail et la prochaine fois')); box = d; }
   b.L.forEach((e) => { const l = el('div', 'rbl'); l.append(el('b', null, e.n), el('span', 'num', e.s.length ? serTxt(e.s, e.x) : 'pas noté')); if (e.avant && e.s.length) l.append(el('span', 'muted', 'Fois d\'avant : ' + e.avant)); if (e.suite && !(r.e >= 8) && r.d !== 2) l.append(el('span', 'rbs', 'Prochaine fois : ' + e.suite.charAt(0).toLowerCase() + e.suite.slice(1))); box.append(l); });
   if (r.d === 2) box.append(el('p', null, 'Tu as signalé une douleur : n\'augmente rien et parles-en à Claude avant la prochaine séance.'));
   else if (r.e >= 8) box.append(el('p', null, 'C\'était dur : garde les mêmes répétitions et charges la prochaine fois.'));
   const g = el('button', 'act2 p', 'Demander le récap à Claude'); g.style.width = '100%'; g.style.marginTop = '12px';
   g.onclick = async () => toast(await copier(texteRenfo(d)) ? 'Copié. Colle-le dans le fil d\'entraînement' : 'La copie n\'a pas marché');
-  box.append(g, el('p', 'muted', r.e ? 'Le texte est copié, tu n\'as plus qu\'à le coller dans la conversation.' : 'Note d\'abord ton ressenti juste en dessous, il sera joint.'));
+  box.append(g, el('p', 'muted', r.e ? 'Le texte est copié, tu n\'as plus qu\'à le coller dans la conversation.' : 'Note d\'abord ton ressenti juste en dessous, il sera joint.')); if (box !== B0) B0.append(box);
 }
 function texteRenfo(d) {
   const b = resumeRenfo(d), r = ressentis()[d];
@@ -1593,26 +1589,11 @@ function render() {
 
   const p = plan(T);
   heroCard($('hero'), prevu(T), T, true); carteMatin(); rappels();
-  const tip = p?.type === 'course' ? '🗣️ Le test de la parole passe avant la montre : tu dois pouvoir faire des phrases entières.'
-    : p?.type === 'renfo' ? '💪 Mouvements lents et contrôlés. Si une douleur apparaît, arrête l\'exercice. Touche un exercice pour voir sa fiche.' : null;
-  $('tip').hidden = !tip; if (tip) $('tip').textContent = tip;
-  eau(); habitudes(); countdown();
+  eau(); habitudes(); countdown(); semaine7();
   bilanRenfo($('rb-auj'), T);
   resCarte($('res-auj'), fait(T) && p?.type !== 'repos' || runsOn(T).length ? T : null);
-  const dm = prevu(add(T, 1)), dbox = $('demain'), dt = el('div');
-  dt.append(el('div', 't', dm ? dm.titre : "Rien de prévu pour l'instant"));
-  if (dm?.type === 'course') dt.append(el('div', 'muted', 'Mange léger 2 à 3 h avant et charge ta montre ce soir.'));
-  dbox.replaceChildren(el('div', 'e', dm?.emoji || '🗓️'), dt);
-
   const lun = monday(T), jours = [...Array(7)].map((_, i) => add(lun, i));
-  const prevus = jours.filter((d) => plan(d) && plan(d).type !== 'repos'), faits = prevus.filter(fait);
-  const kmSem = S.filter((r) => r.date >= lun && r.date <= jours[6]).reduce((s, r) => s + r.distance_km, 0);
-  const fc = S.filter((r) => r.fc_moy), z2 = fc.filter((r) => zone(r.fc_moy) === 2).length;
-  setV('t-sem', faits.length, '/ ' + prevus.length);
-  setV('t-kmsem', nf(kmSem, 1), 'km');
-  setV('t-km', nf(S.reduce((s, r) => s + r.distance_km, 0), 0), 'km');
-  setV('t-z2', z2, '/ ' + fc.length);
-  $('derniere').replaceChildren(); if (S.length) $('derniere').append(carte(S[S.length - 1]));
+  const z2 = S.filter((r) => r.fc_moy && zone(r.fc_moy) === 2).length;
 
   if (VUE !== 'mois' && !JOUR) JOUR = T;
   if (VUE === 'semaine') { if (!LUNV) LUNV = lun; if (JOUR < LUNV || JOUR > add(LUNV, 6)) JOUR = LUNV === lun ? T : LUNV; }
@@ -1716,7 +1697,7 @@ function drawTimer() {
     $('tm-phase').textContent = 'Terminé'; $('tm-ex').textContent = 'Bravo ' + PRENOM + ' ! 🎉'; clk.textContent = '✅';
     $('tm-next').textContent = t.series + ' séries de ' + t.ex.length + ' exercices.' + (t.libre ? '' : ' Séance cochée.'); $('tm-skip').hidden = true;
     const rb = Object.keys(renfos()[T] || {}).length > 0;
-    $('tm-go').textContent = rb ? 'Voir mon résumé' : 'Fermer'; $('tm-go').onclick = () => { closeTimer(); if (rb) { render(); show('aujourdhui'); $('rb-auj').scrollIntoView({ block: 'center' }); } };
+    $('tm-go').textContent = rb ? 'Voir mon résumé' : 'Fermer'; $('tm-go').onclick = () => { closeTimer(); if (rb) { RBO = T; render(); show('aujourdhui'); $('rb-auj').scrollIntoView({ block: 'start' }); } };
   }
 }
 function suivant() {

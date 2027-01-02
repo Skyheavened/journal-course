@@ -1,5 +1,5 @@
 // Réseau d'abord, cache en secours (pour ouvrir l'appli hors connexion)
-const C = 'objectif-s-plus-v13', CORPS = 'corps-1'; // CORPS : à changer si corps.bin change
+const C = 'objectif-s-plus-v14', CORPS = 'corps-1'; // CORPS : à changer si corps.bin change
 self.addEventListener('install', (e) => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n !== C && n !== CORPS).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
