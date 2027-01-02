@@ -426,7 +426,7 @@ apparence(); sysNuit.addEventListener?.('change', apparence);
     <article class="hero" id="jour-choisi"></article>
     <button class="check" id="check"><span class="box">✓</span><span id="check-txt">Marquer comme faite</span></button>
     <div class="card" id="res-jour" hidden></div>
-    <p class="muted" id="cal-aide">Les sorties enregistrées par ta montre se cochent toutes seules. Coche toi-même le renfo, le cardio et la marche. Pense à sauvegarder tes coches de temps en temps (⚙️ en haut).</p>
+    <p class="muted" id="cal-aide">Tout ce que ta montre enregistre se coche tout seul, quelques heures après au plus. Le renfo se coche aussi à la fin du chrono. Tu ne coches à la main que ce que tu fais sans montre ni chrono. Pense à sauvegarder tes coches de temps en temps (⚙️ en haut).</p>
   </section>
 
   <section class="page" id="p-seances" hidden>
@@ -592,7 +592,12 @@ let S = [], P = [], T = iso(new Date()), JOUR = null, FILTRE = 'toutes', VUE = '
 const plan = (d) => P.find((r) => r.date === d);
 const runsOn = (d) => S.filter((r) => r.date === d);
 const coches = () => store.get('coches', {});
-const fait = (d) => runsOn(d).length > 0 || !!coches()[d];
+// activité de la montre (hors course) qui correspond à la séance prévue : elle coche le jour toute seule
+const actDe = (d) => { const p = plan(d); return p && ACT.find((a) => a.date === d && (p.type === 'renfo' ? a.type === 'renfo' : p.type === 'cardio' && a.type !== 'renfo')); };
+const coche = (d) => !!coches()[d] || !!actDe(d);
+const fait = (d) => runsOn(d).length > 0 || coche(d);
+const NOMACT = { renfo: '💪 Renfo', padel: '🎾 Padel', velo: '🚴 Vélo', marche: '🚶 Marche', natation: '🏊 Natation' };
+const txtAct = (a) => (NOMACT[a.type] || '🏅 ' + a.type.charAt(0).toUpperCase() + a.type.slice(1)) + (a.temps ? ' · ' + Math.round(a.temps / 60) + ' min' : '');
 
 // ===== Navigation =====
 function show(p) {
@@ -629,10 +634,13 @@ function heroCard(box, r, date, actions) {
     if (x.fc_moy) c.append(el('span', 'chip', '❤️ ' + x.fc_moy + ' bpm · Z' + zone(x.fc_moy)));
     box.append(c);
   }
+  const acts = ACT.filter((a) => a.date === date);
+  if (acts.length) { const c = el('div', 'chips'); acts.forEach((a) => c.append(el('span', 'chip', txtAct(a)))); box.append(c); }
   if (actions) {
     const a = el('div', 'hero-actions');
     if (r.type === 'renfo') { const b = el('button', 'btn white', '⏱️ Lancer le chrono'); b.onclick = () => openTimer(r); a.append(b); }
-    if (r.type !== 'repos' && !runs.length) {
+    if (actDe(date) && !runs.length) a.append(el('span', 'chip', '✅ Enregistrée par ta montre'));
+    else if (r.type !== 'repos' && !runs.length) {
       const on = !!coches()[date], b = el('button', 'btn ' + (on ? 'done' : 'ghost'), on ? '✓ Séance faite' : 'Marquer comme faite');
       b.onclick = () => toggle(date);
       a.append(b);
@@ -932,7 +940,7 @@ function damier(deb) {
   const g = el('div', 'damier'), det = el('div', 'g-r'), g1 = el('span', null, 'Touche une case'), g2 = el('b'); det.append(g1, g2);
   const l0 = deb < S[0].date ? monday(S[0].date) : deb; ['', 'L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((x) => g.append(el('span', 'h', x)));
   for (let l = l0; l <= T; l = add(l, 7)) { g.append(el('span', 'h g', jm(l))); for (let i = 0; i < 7; i++) {
-    const d = add(l, i), km = runsOn(d).reduce((s, r) => s + r.distance_km, 0), a = ACT.find((x) => x.date === d), p = plan(d), c = !!coches()[d] && p && p.type !== 'repos', b = el('button', d > T ? 'fut' : '');
+    const d = add(l, i), km = runsOn(d).reduce((s, r) => s + r.distance_km, 0), a = ACT.find((x) => x.date === d), p = plan(d), c = coche(d) && p && p.type !== 'repos', b = el('button', d > T ? 'fut' : '');
     if (km) { b.style.background = `color-mix(in srgb, var(--blue) ${Math.round(45 + Math.min(1, km / 10) * 55)}%, var(--panel))`; b.textContent = nf(km, 0); } else if (c) { b.style.background = p.type === 'renfo' ? '#a94b92' : '#c25a22'; b.textContent = '✓'; } else if (a) { b.style.background = '#c25a22'; b.textContent = '•'; }
     const t = km ? nf(km, 2) + ' km' : c ? p.titre : a ? a.type.charAt(0).toUpperCase() + a.type.slice(1) : 'Pas de séance'; b.setAttribute('aria-label', jm(d) + ' : ' + t); b.disabled = d > T; b.onclick = () => { g1.textContent = jm(d); g2.textContent = t; }; g.append(b); } }
   const w = el('div', 'graph'); w.append(det, g); const m = el('div', 'mleg'); [['var(--blue)', 'Course (km)'], ['#a94b92', 'Renfo coché'], ['#c25a22', 'Cardio, padel']].forEach(([c, n]) => { const q = el('span'), i = el('i'); i.style.background = c; q.append(i, n); m.append(q); }); w.append(m); return w;
@@ -1420,9 +1428,9 @@ function prevu(d) { // { id, titre, emoji, type, detail, sur } : programme d'abo
 const quand = (e) => e.flou ? e.note : parse(e.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + (e.note ? ' · ' + e.note : '');
 const dans = (e) => { const j = ecart(T, e.date); return !e.flou ? (j ? 'J-' + j : "aujourd'hui") : j < 60 ? 'bientôt' : 'dans ~' + Math.round(j / 30.4) + ' mois'; };
 function etatJour(d) { // ce qu'on affiche dans une case
-  const q = prevu(d), runs = runsOn(d), km = runs.reduce((s, x) => s + x.distance_km, 0), coche = !runs.length && !!coches()[d] && q && q.type !== 'repos';
+  const q = prevu(d), runs = runsOn(d), km = runs.reduce((s, x) => s + x.distance_km, 0), cochee = !runs.length && coche(d) && q && q.type !== 'repos';
   const id = runs.length && q?.type !== 'course' ? 'facile' : q?.gid, c = id && ocat(id);
-  return { q, runs, km, coche, fait: runs.length > 0 || coche, c, e: q?.e ? q.e.emoji : runs.length && q?.type !== 'course' ? '🏃' : c ? c[1] : '' };
+  return { q, runs, km, coche: cochee, fait: runs.length > 0 || cochee, c, e: q?.e ? q.e.emoji : runs.length && q?.type !== 'course' ? '🏃' : c ? c[1] : '' };
 }
 const vaMois = (m, jour) => { VUE = 'mois'; MOISVU = m; JOUR = jour === undefined ? (m === T.slice(0, 7) ? T : null) : jour; render(); };
 function echeances() {
@@ -1533,12 +1541,12 @@ function render() {
 }
 function jourChoisi() {
   const rj = plan(JOUR); heroCard($('jour-choisi'), prevu(JOUR), JOUR, rj?.type === 'renfo' && JOUR === T);
-  const ck = $('check'), auto = runsOn(JOUR).length > 0, on = fait(JOUR);
+  const ck = $('check'), sortie = runsOn(JOUR).length > 0, auto = sortie || !!actDe(JOUR), on = fait(JOUR);
   ck.hidden = !rj || rj.type === 'repos' || JOUR > T;
   ck.className = 'check' + (on ? ' on' : '') + (auto ? ' auto' : '');
-  $('check-txt').textContent = auto ? 'Sortie enregistrée par ta montre' : on ? 'Séance faite' : 'Marquer comme faite';
+  $('check-txt').textContent = auto ? (sortie ? 'Sortie' : 'Séance') + ' enregistrée par ta montre' : on ? 'Séance faite' : 'Marquer comme faite';
   ck.onclick = auto ? null : () => toggle(JOUR);
-  resCarte($('res-jour'), JOUR <= T && on && (rj?.type !== 'repos' || auto) ? JOUR : null);
+  resCarte($('res-jour'), JOUR <= T && on && (rj?.type !== 'repos' || sortie) ? JOUR : null);
 }
 function journal() {
 
